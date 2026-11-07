@@ -43,7 +43,7 @@ export const SiteHeader: ComponentConfig<SiteHeaderProps> = {
     brand: "Xưởng Mây",
     brandSuffix: "Hà Nội",
     brandHref: "#top",
-    sticky: false,
+    sticky: true,
     nav: [
       { label: "Khám phá", href: "#trai-nghiem" },
       { label: "Về xưởng", href: "#ghe-tham" },

@@ -30,7 +30,7 @@ export const AnnouncementBar: ComponentConfig<AnnouncementBarProps> = {
     href: { type: "text", label: "Liên kết" },
   },
   defaultProps: {
-    enabled: true,
+    enabled: false,
     text: "Khai giảng 12/11 · Còn 3 chỗ",
     linkLabel: "Giữ chỗ",
     href: "#dang-ky",

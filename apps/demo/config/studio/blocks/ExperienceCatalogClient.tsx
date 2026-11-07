@@ -2,8 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 import React, { useState } from "react";
-import { Clock, Users } from "lucide-react";
-import { Cta, Eyebrow, Section, splitLines } from "../components";
+import { Eyebrow, Section, splitLines } from "../components";
 import type { ExperienceCatalogProps } from "./ExperienceCatalog";
 
 const isAllCategory = (cat: string) => {
@@ -20,10 +19,8 @@ export const ExperienceCatalogClient = (
     title,
     lede,
     categories,
-    columns = "1",
     imageRatio = "3:4",
     items = [],
-    isEditing,
   } = props;
 
   const categoryList = splitLines(categories);
@@ -48,26 +45,18 @@ export const ExperienceCatalogClient = (
     );
   });
 
+  const ratio = (imageRatio || "3:4").replace(":", " / ");
+
   return (
     <Section id={anchor}>
-      <div
-        className={[
-          "st-catalog",
-          `st-catalog--cols-${columns || "1"}`,
-          `st-catalog--ratio-${(imageRatio || "3:4").replace(":", "-")}`,
-        ]
-          .filter(Boolean)
-          .join(" ")}
-      >
+      <div className="st-catalog">
         <header className="st-catalog__header">
-          {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-          {title && <h2 className="st-h2">{title}</h2>}
-          {lede && (
-            <p className="st-lede" style={{ marginInline: "auto" }}>
-              {lede}
-            </p>
-          )}
+          <div>
+            {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+            {title && <h2 className="st-h2">{title}</h2>}
+          </div>
         </header>
+        {lede && <p className="st-catalog__lede">{lede}</p>}
 
         {effectiveCategories.length > 1 && (
           <div
@@ -105,105 +94,41 @@ export const ExperienceCatalogClient = (
           </div>
         ) : (
           <div className="st-catalog__grid">
-            {filteredItems.map((item, index) => {
-              const images = [item.image1, item.image2, item.image3];
-              const cardRatioClass = item.imageRatio
-                ? `st-catalog__card--ratio-${item.imageRatio.replace(":", "-")}`
-                : "";
-              return (
-                <article
-                  className={`st-catalog__card ${cardRatioClass}`}
-                  key={`${item.title}-${index}`}
-                >
-                  <div className="st-catalog__images">
-                    {images.map((imgSrc, imgIndex) => (
-                      <div className="st-catalog__image-wrap" key={imgIndex}>
-                        {imgSrc ? (
-                          <img
-                            src={imgSrc}
-                            alt={`${item.title} - ảnh ${imgIndex + 1}`}
-                            className="st-catalog__image"
-                            loading="lazy"
-                          />
-                        ) : (
-                          <div
-                            className="st-catalog__image"
-                            style={{
-                              background: "var(--st-sand)",
-                              display: "flex",
-                              alignItems: "center",
-                              justifyContent: "center",
-                              color: "var(--st-muted)",
-                              fontSize: "12px",
-                            }}
-                            aria-hidden="true"
-                          >
-                            <span>Ảnh {imgIndex + 1}</span>
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
+            {filteredItems.map((item, index) => (
+              <article
+                className="st-catalog__card"
+                key={`${item.title}-${index}`}
+              >
+                {item.image1 ? (
+                  <img
+                    src={item.image1}
+                    alt={item.title}
+                    className="st-catalog__image"
+                    style={{ aspectRatio: ratio }}
+                    loading="lazy"
+                  />
+                ) : (
+                  <div
+                    className="st-catalog__image st-placeholder"
+                    style={{ aspectRatio: ratio }}
+                    role="img"
+                    aria-label={item.title}
+                  />
+                )}
 
-                  <div className="st-catalog__body">
-                    {item.category && (
-                      <span className="st-catalog__category">
-                        {item.category}
-                      </span>
-                    )}
-
-                    <h3 className="st-catalog__title">{item.title}</h3>
-
-                    {item.description && (
-                      <p className="st-catalog__desc">{item.description}</p>
-                    )}
-
-                    <div className="st-catalog__meta">
-                      <div className="st-badge-row">
-                        {item.duration && (
-                          <span className="st-badge">
-                            <span
-                              className="st-badge__icon"
-                              aria-hidden="true"
-                            >
-                              <Clock size={13} strokeWidth={2} />
-                            </span>
-                            {item.duration}
-                          </span>
-                        )}
-                        {item.capacity && (
-                          <span className="st-badge">
-                            <span
-                              className="st-badge__icon"
-                              aria-hidden="true"
-                            >
-                              <Users size={13} strokeWidth={2} />
-                            </span>
-                            {item.capacity}
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="st-catalog__footer">
-                        {item.price && (
-                          <span className="st-catalog__price">
-                            {item.price}
-                          </span>
-                        )}
-                        <Cta
-                          href={item.ctaHref || "#dang-ky"}
-                          variant="primary"
-                          className="st-btn--accent"
-                          editing={isEditing}
-                        >
-                          {item.ctaLabel || "Chi tiết & Đặt chỗ"}
-                        </Cta>
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
+                <div className="st-catalog__body">
+                  {item.category && (
+                    <span className="st-catalog__category">
+                      {item.category}
+                    </span>
+                  )}
+                  <h3 className="st-catalog__title">{item.title}</h3>
+                  {item.price && (
+                    <span className="st-catalog__price">{item.price}</span>
+                  )}
+                </div>
+              </article>
+            ))}
           </div>
         )}
       </div>

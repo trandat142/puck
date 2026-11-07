@@ -1,15 +1,27 @@
-import { Momo_Trust_Sans } from "next/font/google";
+import localFont from "next/font/local";
 
 /**
- * Typefaces must declare the `vietnamese` subset. Outfit (from the original
- * mock-up) only ships `latin` and `latin-ext`, so every Vietnamese diacritic
- * fell back to the system font mid-word. MoMo Trust Sans ships `vietnamese`,
- * `latin-ext` and `latin`, so the whole page stays on one typeface.
+ * MoMo Trust Sans, self-hosted.
  *
- * One superfamily covers both roles: the display face and the body face are
- * the same family at different weights, which avoids two families competing
- * for the same glyphs. Weights 300–600 match what the stylesheet actually
- * uses, so no synthetic bold is ever needed.
+ * Typefaces must carry the `vietnamese` subset. Outfit (from the original
+ * mock-up) only ships `latin` and `latin-ext`, so every Vietnamese diacritic
+ * fell back to the system font mid-word. These three files are Google's own
+ * MoMo Trust Sans subsets, so the whole page stays on one typeface.
+ *
+ * The files are hosted here rather than pulled from `next/font/google` for two
+ * reasons:
+ *
+ * - `next/font/google` derives its fallback metrics from a precalculated
+ *   table that predates this typeface, so it cannot generate a
+ *   metric-matched fallback and the page shifts when the webfont swaps in.
+ *   `next/font/local` measures the actual file and gets it right.
+ * - Self-hosting removes a third-party request on the critical path, which
+ *   matters for a studio whose visitors are mostly in Vietnam.
+ *
+ * All three files are the same variable font covering weights 200–800, so the
+ * stylesheet's 300–600 range is served from one file per subset. The browser
+ * composes the family and falls through to the next file for glyphs a subset
+ * does not carry — that is how the Vietnamese tone marks resolve.
  *
  * MoMo Trust Sans has no italic cut. The hero's accent phrase used to be a
  * real italic; it now stays upright and leans on colour instead, because a
@@ -19,12 +31,28 @@ import { Momo_Trust_Sans } from "next/font/google";
  * The variable is applied on the page wrapper (not `<html>`) so it resolves
  * inside the Puck editor iframe, which renders a detached document.
  */
-export const sans = Momo_Trust_Sans({
-  subsets: ["latin", "latin-ext", "vietnamese"],
-  weight: ["300", "400", "500", "600"],
-  style: "normal",
+export const momoTrustSans = localFont({
+  src: [
+    {
+      path: "./fonts/momo-trust-sans-latin.woff2",
+      weight: "200 800",
+      style: "normal",
+    },
+    {
+      path: "./fonts/momo-trust-sans-latin-ext.woff2",
+      weight: "200 800",
+      style: "normal",
+    },
+    {
+      path: "./fonts/momo-trust-sans-vietnamese.woff2",
+      weight: "200 800",
+      style: "normal",
+    },
+  ],
+  fallback: ["Helvetica Neue", "Arial", "sans-serif"],
+  adjustFontFallback: "Arial",
   variable: "--st-font-family",
   display: "swap",
 });
 
-export const fontVariables = sans.variable;
+export const fontVariables = momoTrustSans.variable;
