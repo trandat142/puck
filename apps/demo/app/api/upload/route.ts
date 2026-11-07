@@ -3,7 +3,8 @@ import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { requireEditor } from "../../../lib/editor-auth";
-import { uploadsDir } from "../../../lib/pages";
+import { put } from "@vercel/blob";
+import { uploadsDir, useBlob } from "../../../lib/pages";
 
 export const runtime = "nodejs";
 
@@ -56,6 +57,21 @@ export async function POST(request: Request) {
   }
 
   const name = `${Date.now()}-${randomUUID().slice(0, 8)}.${extension}`;
+
+  if (useBlob) {
+    const blob = await put(`uploads/${name}`, file, {
+      access: "public",
+      addRandomSuffix: false,
+      contentType: file.type,
+    });
+
+    return NextResponse.json({
+      url: blob.url,
+      name: file.name,
+      size: file.size,
+      type: file.type,
+    });
+  }
 
   await fs.mkdir(uploadsDir, { recursive: true });
   await fs.writeFile(

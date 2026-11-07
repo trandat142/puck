@@ -1,0 +1,19 @@
+# Used instead of .gitignore when deploying with the CLI.
+node_modules
+**/node_modules
+.next
+**/.next
+.turbo
+**/.turbo
+dist
+**/dist
+coverage
+.playwright-mcp
+.claude
+.env*
+**/.env*
+.DS_Store
+CLAUDE.md
+apps/docs
+recipes
+.git

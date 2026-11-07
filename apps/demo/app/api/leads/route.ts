@@ -36,16 +36,24 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Form is empty." }, { status: 400 });
   }
 
-  await fs.mkdir(dataDir, { recursive: true });
-  await fs.appendFile(
-    leadsFile,
-    `${JSON.stringify({
-      at: new Date().toISOString(),
-      path: typeof payload.path === "string" ? payload.path : "/",
-      values: clean,
-    })}\n`,
-    "utf8"
-  );
+  try {
+    await fs.mkdir(dataDir, { recursive: true });
+    await fs.appendFile(
+      leadsFile,
+      `${JSON.stringify({
+        at: new Date().toISOString(),
+        path: typeof payload.path === "string" ? payload.path : "/",
+        values: clean,
+      })}\n`,
+      "utf8"
+    );
+  } catch {
+    // Read-only filesystem (e.g. Vercel): no lead store is configured there.
+    return NextResponse.json(
+      { error: "Lead capture is not configured on this deployment." },
+      { status: 503 }
+    );
+  }
 
   return NextResponse.json({ status: "ok" });
 }
