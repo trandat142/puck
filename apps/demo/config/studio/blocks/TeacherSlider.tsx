@@ -28,11 +28,16 @@ export const TeacherSlider: ComponentConfig<TeacherSliderProps> = {
   fields: {
     anchor: { type: "text", label: "Anchor id" },
     label: { type: "text", contentEditable: true, label: "Tiêu đề mục" },
-    lede: { type: "textarea", contentEditable: true, label: "Mô tả bên phải tiêu đề" },
+    lede: {
+      type: "textarea",
+      contentEditable: true,
+      label: "Mô tả bên phải tiêu đề",
+    },
     items: {
       type: "array",
       label: "Các giáo viên",
-      getItemSummary: (item, index) => item.name || `Giáo viên ${(index ?? 0) + 1}`,
+      getItemSummary: (item, index) =>
+        item.name || `Giáo viên ${(index ?? 0) + 1}`,
       defaultItemProps: {
         name: "Tên giáo viên",
         role: "GIÁO VIÊN",
@@ -46,7 +51,11 @@ export const TeacherSlider: ComponentConfig<TeacherSliderProps> = {
         name: { type: "text", contentEditable: true, label: "Tên" },
         role: { type: "text", contentEditable: true, label: "Nhãn" },
         bio: { type: "textarea", contentEditable: true, label: "Giới thiệu" },
-        linkLabel: { type: "text", contentEditable: true, label: "Chữ liên kết" },
+        linkLabel: {
+          type: "text",
+          contentEditable: true,
+          label: "Chữ liên kết",
+        },
         linkHref: { type: "text", label: "Link liên kết" },
         photo: imageField("Ảnh chân dung (lớn)"),
         accent: imageField("Ảnh tác phẩm (nhỏ)"),
@@ -61,7 +70,7 @@ export const TeacherSlider: ComponentConfig<TeacherSliderProps> = {
       {
         name: "Lê Thu Mây",
         role: "Giáo viên sáng lập",
-        bio: "Tốt nghiệp MFA Painting tại Glasgow. Dẫn hơn 40 khóa nền tảng cho người lớn, tin rằng người mới bắt đầu cần một nhóm nhỏ và sự kiên nhẫn.",
+        bio: "Tốt nghiệp MFA Painting tại Glasgow. Dẫn hơn 40 khóa nền tảng cho người lớn và trẻ em, tin rằng người mới bắt đầu cần một nhóm nhỏ và sự kiên nhẫn.",
         linkLabel: "",
         linkHref: "#giao-vien",
         photo: "/hero-illustration.jpg",
@@ -70,7 +79,7 @@ export const TeacherSlider: ComponentConfig<TeacherSliderProps> = {
       {
         name: "Trần Minh Anh",
         role: "Giáo viên màu nước",
-        bio: "Chuyên về màu nước và phong cảnh Hà Nội. Hướng dẫn học viên kiểm soát độ loang và giữ sự trong trẻo trong từng nét vẽ.",
+        bio: "Chuyên về màu nước và phong cảnh Đà Nẵng, miền Trung. Hướng dẫn học viên kiểm soát độ loang và giữ sự trong trẻo trong từng nét vẽ.",
         linkLabel: "",
         linkHref: "#giao-vien",
         photo: "/oil-painting-easel.jpg",

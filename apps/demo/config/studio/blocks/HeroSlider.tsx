@@ -27,7 +27,11 @@ export const HeroSlider = ({ slides }: { slides: HeroSlide[] }) => {
 
   if (count === 0) {
     return (
-      <div className="st-hero-full__image st-placeholder" role="img" aria-label="Ảnh full-view" />
+      <div
+        className="st-hero-full__image st-placeholder"
+        role="img"
+        aria-label="Ảnh full-view"
+      />
     );
   }
 
@@ -85,7 +89,9 @@ export const HeroSlider = ({ slides }: { slides: HeroSlide[] }) => {
               <button
                 key={i}
                 type="button"
-                className={`st-hero-slider__dot${i === current ? " is-active" : ""}`}
+                className={`st-hero-slider__dot${
+                  i === current ? " is-active" : ""
+                }`}
                 aria-label={`Ảnh ${i + 1}`}
                 aria-current={i === current}
                 onClick={() => setIndex(i)}

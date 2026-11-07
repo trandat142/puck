@@ -51,7 +51,11 @@ export const VisitInfo: ComponentConfig<VisitInfoProps> = {
     },
     ctaLabel: { type: "text", contentEditable: true, label: "Nhãn nút CTA" },
     ctaHref: { type: "text", label: "Link nút CTA" },
-    note: { type: "textarea", contentEditable: true, label: "Ghi chú dưới nút" },
+    note: {
+      type: "textarea",
+      contentEditable: true,
+      label: "Ghi chú dưới nút",
+    },
   },
   defaultProps: {
     anchor: "ghe-tham",
@@ -60,12 +64,17 @@ export const VisitInfo: ComponentConfig<VisitInfoProps> = {
       {
         icon: "MapPin",
         label: "Địa chỉ",
-        value: "28 ngõ 12 Tô Ngọc Vân, Tây Hồ, Hà Nội",
+        value: "51 Xô Viết Nghệ Tĩnh, Đà Nẵng",
       },
       {
         icon: "Clock",
         label: "Giờ mở cửa",
         value: "Thứ Ba – Chủ Nhật · 9:00 – 18:00",
+      },
+      {
+        icon: "Calendar",
+        label: "Lịch học",
+        value: "Thứ Bảy & Chủ Nhật · 9:00 – 11:00",
       },
       {
         icon: "Globe",
@@ -75,22 +84,14 @@ export const VisitInfo: ComponentConfig<VisitInfoProps> = {
       {
         icon: "Mail",
         label: "Liên hệ",
-        value: "xuongmay.art@gmail.com · 0912 xxx xxx",
+        value: "035 905 2044 · Zalo",
       },
     ],
     ctaLabel: "Đặt lịch trải nghiệm",
     ctaHref: "#dang-ky",
     note: "Chọn trải nghiệm và ngày phù hợp. Xưởng sẽ liên hệ xác nhận trong vòng 24 giờ.",
   },
-  render: ({
-    anchor,
-    title,
-    items = [],
-    ctaLabel,
-    ctaHref,
-    note,
-    puck,
-  }) => (
+  render: ({ anchor, title, items = [], ctaLabel, ctaHref, note, puck }) => (
     <Section id={anchor}>
       <div className="st-visit-card">
         {title && <h2 className="st-visit-card__title">{title}</h2>}

@@ -985,7 +985,7 @@
   display: block;
   font-size: 11px;
   letter-spacing: 0.1em;
-  text-transform: uppercase;
+  /* Course names keep their own casing so they match the tab and the footer. */
   color: var(--st-muted);
 }
 

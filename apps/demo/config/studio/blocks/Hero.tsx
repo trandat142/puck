@@ -27,7 +27,8 @@ export const Hero: ComponentConfig<HeroProps> = {
     slides: {
       type: "array",
       label: "Các ảnh (slider)",
-      getItemSummary: (item, index) => item.imageAlt || `Ảnh ${(index ?? 0) + 1}`,
+      getItemSummary: (item, index) =>
+        item.imageAlt || `Ảnh ${(index ?? 0) + 1}`,
       defaultItemProps: { image: "/hero-painting.jpg", imageAlt: "Ảnh banner" },
       arrayFields: {
         image: imageField("Ảnh"),
@@ -37,7 +38,7 @@ export const Hero: ComponentConfig<HeroProps> = {
   },
   defaultProps: {
     anchor: "",
-    eyebrow: "Khai giảng 12.11 · Mọ Studio, Hà Nội",
+    eyebrow: "Mọ Studio · Đà Nẵng",
     title: "Cầm cọ. Chạm vào sắc màu.",
     accent: "Mang câu chuyện về nhà.",
     primaryLabel: "Khám phá các trải nghiệm",

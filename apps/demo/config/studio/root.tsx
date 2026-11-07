@@ -14,7 +14,7 @@ export const Root: RootConfig<{ props: RootProps }> = {
   defaultProps: {
     title: "Mọ Studio — Học vẽ cho người mới bắt đầu",
     description:
-      "Khóa hội họa nền tảng cho người lớn tại Hà Nội. Tám buổi, sĩ số tám, dụng cụ đầy đủ, không cần kinh nghiệm.",
+      "Lớp hội họa và workshop nghệ thuật tại Đà Nẵng cho người lớn và trẻ từ 8 tuổi. Khóa 2 đến 8 buổi, sĩ số tối đa 8 học viên, dụng cụ đầy đủ, không cần kinh nghiệm.",
   },
   fields: {
     title: { type: "text", label: "Tiêu đề trang" },

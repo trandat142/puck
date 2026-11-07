@@ -37,9 +37,9 @@ export const Instructor: ComponentConfig<InstructorProps> = {
     role: "Họa sĩ · Sáng lập xưởng",
     photo: "",
     photoAlt: "Chân dung họa sĩ Lê Thu Mây",
-    bio: "Mây học hội họa tại Đại học Mỹ thuật Việt Nam và hoàn thành MFA ở Glasgow. Chị mở Mọ Studio năm 2019 sau tám năm dạy vẽ cho người lớn, vì tin rằng người mới bắt đầu cần một không gian chậm và tử tế hơn là một lớp học đông người.",
+    bio: "Mây học hội họa tại Đại học Mỹ thuật Việt Nam và hoàn thành MFA ở Glasgow. Chị mở Mọ Studio năm 2019 sau tám năm dạy vẽ cho người lớn và trẻ em, vì tin rằng người mới bắt đầu cần một không gian chậm và tử tế hơn là một lớp học đông người.",
     credentials:
-      "MFA Painting, Glasgow School of Art\n2019 — nay: sáng lập và dẫn lớp tại Mọ Studio\nĐã dẫn hơn 40 khóa nền tảng cho người lớn\nTác phẩm trưng bày tại Hà Nội, Sài Gòn và Glasgow",
+      "MFA Painting, Glasgow School of Art\n2019 — nay: sáng lập và dẫn lớp tại Mọ Studio\nĐã dẫn hơn 40 khóa nền tảng cho người lớn và trẻ em\nTác phẩm trưng bày tại Đà Nẵng, Sài Gòn và Glasgow",
   },
   render: ({
     anchor,
