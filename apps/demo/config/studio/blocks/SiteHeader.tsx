@@ -40,8 +40,8 @@ export const SiteHeader: ComponentConfig<SiteHeaderProps> = {
     ctaHref: { type: "text", label: "Link CTA" },
   },
   defaultProps: {
-    brand: "Xưởng Mây",
-    brandSuffix: "Hà Nội",
+    brand: "Mọ Studio",
+    brandSuffix: "",
     brandHref: "#top",
     sticky: true,
     nav: [

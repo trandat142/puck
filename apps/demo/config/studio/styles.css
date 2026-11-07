@@ -1,5 +1,5 @@
 /*
- * Xưởng Mây — visual language for the studio landing page.
+ * Mọ Studio — visual language for the studio landing page.
  *
  * Warm Blush & Editorial Studio palette:
  * warm cream canvas #FAF7F2, rosewood accent #B88280, charcoal ink #36332E.
@@ -25,11 +25,12 @@
   --st-line: #DDD6C7;
   --st-line-strong: #C9C1B0;
 
-  --st-font-display: var(--st-font-family), "Helvetica Neue", Arial, sans-serif;
+  --st-font-display: var(--st-font-display-family), var(--st-font-family), "Helvetica Neue", Arial, sans-serif;
   --st-font-body: var(--st-font-family), -apple-system, BlinkMacSystemFont,
     "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 
-  --st-wrap: 1200px;
+  /* Whole page shares one width: full width with a 16px inset, like the banner. */
+  --st-wrap: 100%;
   --st-gutter: clamp(20px, 5vw, 56px);
 
   background-color: var(--st-canvas);
@@ -109,7 +110,7 @@
   width: 100%;
   max-width: var(--st-wrap);
   margin-inline: auto;
-  padding-inline: var(--st-gutter);
+  padding-inline: 16px;
 }
 
 .st-sec {
@@ -150,7 +151,7 @@
   display: block;
   width: 9px;
   height: 9px;
-  border-radius: 1px;
+  border-radius: 0;
 }
 
 .st-swatches i:nth-child(1) {
@@ -225,7 +226,7 @@
   min-height: 48px;
   padding: 13px 24px;
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: 0;
   font-family: var(--st-font-body);
   font-size: 13px;
   font-weight: 600;
@@ -322,7 +323,7 @@
 .st-announce__dot {
   width: 6px;
   height: 6px;
-  border-radius: 50%;
+  border-radius: 0;
   background: var(--st-accent);
 }
 
@@ -337,8 +338,8 @@
 .st-header {
   position: relative;
   z-index: 20;
-  padding: 20px clamp(16px, 3vw, 40px) 0;
-  background: transparent;
+  padding: 12px 16px;
+  background: var(--st-canvas);
 }
 
 .st-header--sticky {
@@ -352,13 +353,13 @@
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 24px;
-  min-height: 56px;
-  max-width: 1100px;
-  margin-inline: auto;
-  padding: 8px 8px 8px 24px;
-  background: var(--st-paper);
-  border-radius: 999px;
-  box-shadow: 0 6px 24px rgba(27, 25, 21, 0.08);
+  min-height: 40px;
+  width: 100%;
+  margin-inline: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .st-header__brand {
@@ -406,22 +407,95 @@
   background: var(--st-ink);
   color: var(--st-canvas);
   border-color: var(--st-ink);
-  border-radius: 999px;
-  min-height: 40px;
-  padding: 9px 22px;
+  border-radius: 0;
+  min-height: 36px;
+  padding: 6px 20px;
 }
 
 /* --------------------------------------------------------------- full-view hero */
 
 .st-hero-full {
   position: relative;
-  /* -76px = header height (20px padding + 56px pill), so the pill sits on the image. */
-  margin: -76px clamp(8px, 1vw, 16px) 0;
-  height: min(88vh, 820px);
+  /*
+   * Full width: the banner runs edge to edge, sitting below the header bar.
+   * Its height is the viewport minus the header (64px), so on any device the
+   * first screen is exactly banner + header with nothing spilling over.
+   */
+  margin: 0;
+  height: calc(100vh - 64px);
+  height: calc(100svh - 64px);
   min-height: 460px;
   overflow: hidden;
-  border-radius: 20px;
+  border-radius: 0;
   color: #ffffff;
+}
+
+.st-hero-slider {
+  position: absolute;
+  inset: 0;
+}
+
+.st-hero-slider__slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+
+.st-hero-slider__slide.is-active {
+  opacity: 1;
+}
+
+.st-hero-slider__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: rgba(251, 249, 244, 0.9);
+  color: var(--st-ink);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.st-hero-slider__nav--prev {
+  left: 16px;
+}
+
+.st-hero-slider__nav--next {
+  right: 16px;
+}
+
+.st-hero-slider__dots {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  gap: 10px;
+}
+
+.st-hero-slider__dot {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 1px solid #ffffff;
+  background: transparent;
+  cursor: pointer;
+}
+
+.st-hero-slider__dot.is-active {
+  background: #ffffff;
 }
 
 .st-hero-full__image {
@@ -871,7 +945,7 @@
 .st-quote__avatar {
   width: 40px;
   height: 40px;
-  border-radius: 50%;
+  border-radius: 0;
   object-fit: cover;
   flex: none;
 }
@@ -961,7 +1035,7 @@
   bottom: -120px;
   width: 360px;
   height: 360px;
-  border-radius: 50%;
+  border-radius: 0;
   background: radial-gradient(
     circle at 30% 30%,
     rgba(190, 196, 140, 0.28),
@@ -1188,10 +1262,10 @@
   align-items: center;
   justify-content: center;
   padding: 8px 18px;
-  border-radius: 9999px;
-  border: 1px solid var(--st-line);
-  background: var(--st-paper);
-  color: var(--st-muted);
+  border-radius: 0;
+  border: 1px solid var(--st-ink);
+  background: transparent;
+  color: var(--st-ink);
   font-family: var(--st-font-body);
   font-size: 13px;
   font-weight: 500;
@@ -1205,23 +1279,24 @@
 }
 
 .st-pill:hover {
-  border-color: var(--st-accent);
-  color: var(--st-accent);
+  background: var(--st-badge-bg);
+  border-color: var(--st-ink);
+  color: var(--st-ink);
 }
 
 .st-pill--active,
 .st-pill.is-active,
 .st-pill[aria-pressed="true"] {
-  background: var(--st-accent);
-  border-color: var(--st-accent);
-  color: #ffffff;
+  background: var(--st-ink);
+  border-color: var(--st-ink);
+  color: var(--st-canvas);
 }
 
 .st-pill--active:hover,
 .st-pill.is-active:hover {
-  background: var(--st-accent-hover);
-  border-color: var(--st-accent-hover);
-  color: #ffffff;
+  background: var(--st-ink);
+  border-color: var(--st-ink);
+  color: var(--st-canvas);
 }
 
 /* ------------------------------------------------------------------- badges */
@@ -1239,7 +1314,7 @@
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  border-radius: 4px;
+  border-radius: 0;
   background: var(--st-badge-bg);
   color: var(--st-ink);
   font-size: 12px;
@@ -1268,76 +1343,60 @@
   color: var(--st-ink-soft);
 }
 
-/* ------------------------------------------------------------ value strip */
+/* ------------------------------------------------------------ intro (split) */
 
-.st-value-strip {
+/* Same width as the banner: full page, 16px inset on each side. */
+.st-intro {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  /* Bottom-align the paragraph with the headline so the last lines sit together. */
+  align-items: end;
+  gap: clamp(32px, 5vw, 80px);
+  padding: clamp(40px, 6vw, 80px) 16px clamp(48px, 6vw, 80px);
 }
 
-.st-value-strip__item {
-  padding: 0 clamp(20px, 3vw, 44px);
-  border-left: 1px solid var(--st-line-strong);
-}
-
-.st-value-strip__item:first-child {
-  border-left: 0;
-  padding-left: 0;
-}
-
-.st-value-strip__item:last-child {
-  padding-right: 0;
-}
-
-.st-value-strip__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--st-ink);
-}
-
-.st-value-strip__title {
+.st-intro__title {
   margin: 0;
   font-family: var(--st-font-display);
-  font-size: clamp(20px, 2.2vw, 28px);
-  font-weight: 500;
-  line-height: 1.2;
+  font-size: clamp(32px, 3.6vw, 52px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
   color: var(--st-ink);
 }
 
-.st-value-strip__arrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid var(--st-line-strong);
-  color: var(--st-ink);
-  flex-shrink: 0;
-}
-
-.st-value-strip__image {
-  display: block;
+.st-intro__aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 28px;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  margin-block: 22px;
+  min-width: 0;
+  align-self: stretch;
 }
 
-.st-value-strip__list {
-  list-style: none;
+.st-intro__lede {
   margin: 0;
-  padding: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--st-ink-soft);
 }
 
-.st-value-strip__list li {
-  padding: 14px 0;
-  border-bottom: 1px solid var(--st-line);
-  font-size: 16px;
-  color: var(--st-ink-soft);
+.st-intro__actions {
+  margin-top: 0;
+}
+
+.st-intro__actions .st-btn--secondary {
+  background: var(--st-badge-bg);
+  border-color: transparent;
+  color: var(--st-ink);
+}
+
+@media (max-width: 980px) {
+  .st-intro {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
 }
 
 /* ------------------------------------------------------------ welcome (split) */
@@ -1393,7 +1452,7 @@
   justify-content: center;
   width: 36px;
   height: 36px;
-  border-radius: 50%;
+  border-radius: 0;
   border: 1px solid var(--st-line-strong);
 }
 
@@ -1413,72 +1472,87 @@
 
 /* --------------------------------------------------------- collection grid */
 
-.st-catalog__header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--st-ink);
+/* Filter pills sit on one row and scroll sideways when they run out of room. */
+.st-catalog__filter {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+  margin-bottom: 32px;
 }
 
-.st-catalog__header .st-h2 {
-  margin: 0;
+.st-catalog__filter::-webkit-scrollbar {
+  display: none;
 }
 
-.st-catalog__lede {
-  margin: 16px 0 0;
-  max-width: 60ch;
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--st-muted);
-}
-
+/* Masonry: CSS columns keep each image at its own height, like a gallery wall. */
 .st-catalog__grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 40px 24px;
-  align-items: start;
+  column-count: 3;
+  column-gap: 24px;
 }
 
 .st-catalog__card {
-  min-width: 0;
+  position: relative;
+  break-inside: avoid;
+  margin: 0 0 20px;
+  overflow: hidden;
+  border-radius: 0;
+  background: var(--st-sand);
 }
 
 .st-catalog__image {
   display: block;
   width: 100%;
-  aspect-ratio: var(--st-ratio, 3 / 4);
+  height: auto;
   object-fit: cover;
 }
 
+.st-catalog__image.st-placeholder {
+  min-height: 240px;
+}
+
+/* Title and price appear on hover so the wall stays image-first. */
 .st-catalog__body {
-  padding-top: 16px;
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 48px 18px 16px;
+  background: linear-gradient(180deg, rgba(27, 25, 21, 0) 0%, rgba(27, 25, 21, 0.78) 100%);
+  color: #ffffff;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 200ms ease, transform 200ms ease;
+  pointer-events: none;
+}
+
+.st-catalog__card:hover .st-catalog__body,
+.st-catalog__card:focus-within .st-catalog__body {
+  opacity: 1;
+  transform: none;
 }
 
 .st-catalog__category {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
   font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--st-muted);
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .st-catalog__title {
   margin: 0;
   font-family: var(--st-font-display);
-  font-size: 18px;
-  font-weight: 500;
+  font-size: 17px;
+  font-weight: 400;
   line-height: 1.3;
-  color: var(--st-ink);
+  color: #ffffff;
 }
 
 .st-catalog__price {
   display: block;
-  margin-top: 8px;
+  margin-top: 6px;
   font-size: 13px;
-  color: var(--st-muted);
+  color: rgba(255, 255, 255, 0.85);
 }
 
 /* --------------------------------------------------------------- visit card */
@@ -1489,7 +1563,7 @@
   padding: clamp(32px, 6vw, 56px) clamp(24px, 5vw, 48px);
   background: var(--st-paper);
   border: 1px solid var(--st-line);
-  border-radius: 8px;
+  border-radius: 0;
   box-shadow: 0 12px 32px -16px rgba(54, 51, 46, 0.1);
   text-align: center;
 }
@@ -1519,7 +1593,7 @@
   align-items: flex-start;
   gap: 14px;
   padding: 12px 16px;
-  border-radius: 6px;
+  border-radius: 0;
   background: var(--st-canvas);
   border: 1px solid var(--st-line);
 }
@@ -1530,7 +1604,7 @@
   justify-content: center;
   width: 32px;
   height: 32px;
-  border-radius: 50%;
+  border-radius: 0;
   background: var(--st-badge-bg);
   color: var(--st-accent);
   flex-shrink: 0;
@@ -1616,7 +1690,7 @@
 .st-community__photo {
   position: relative;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: 0;
   aspect-ratio: var(--st-community-ratio, 3 / 4);
   background: var(--st-sand);
   border: 1px solid var(--st-line);
@@ -1731,22 +1805,13 @@
   }
 
   .st-catalog__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-count: 2;
   }
 
   .st-community__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .st-value-strip {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
-  }
-
-  .st-value-strip__item {
-    padding: 0;
-    border-left: 0;
-  }
 }
 
 @media (max-width: 720px) {
@@ -1756,8 +1821,8 @@
   }
 
   .st-catalog__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px 16px;
+    column-count: 2;
+    column-gap: 14px;
   }
 
   .st-visit-card {
@@ -1812,6 +1877,26 @@
   }
 }
 
+/* ------------------------------------------------------- rounded imagery */
+
+/*
+ * Every photo and placeholder gets the same corner radius. `:where()` keeps
+ * the specificity at zero so components that need a circle (avatars, icons)
+ * still override it with their own class.
+ */
+.st-page :where(img, .st-placeholder) {
+  border-radius: 0;
+}
+
+.st-welcome__media {
+  border-radius: 0;
+}
+
+.st-welcome__media :where(img, .st-placeholder),
+.st-hero-full__image {
+  border-radius: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .st-page *,
   .st-page *::before,
@@ -1819,4 +1904,702 @@
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+/* The intro and the student gallery read as one section: no gap between them. */
+.st-catalog-section {
+  padding-top: 0;
+}
+
+/* ------------------------------------------------------------ course cards */
+
+.st-courses {
+  padding: clamp(48px, 6vw, 80px) 16px;
+}
+
+.st-courses__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.st-courses__label,
+.st-courses__link {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--st-ink);
+  text-decoration: none;
+}
+
+/* One course per row. */
+.st-courses__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px;
+}
+
+/* Each course: photo on the left, facts on the right. */
+.st-courses__card {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 24px;
+  align-items: stretch;
+  color: var(--st-ink);
+}
+
+.st-courses__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  object-fit: cover;
+}
+
+.st-courses__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.st-courses__title {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.st-courses__subtitle {
+  margin: 0 0 16px;
+  font-size: 15px;
+  color: var(--st-ink-soft);
+}
+
+.st-courses__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+  margin: 0 0 20px;
+  padding: 16px 0;
+  border-top: 1px solid var(--st-line-strong);
+  border-bottom: 1px solid var(--st-line-strong);
+}
+
+.st-courses__facts div {
+  min-width: 0;
+}
+
+.st-courses__facts dt {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--st-muted);
+}
+
+.st-courses__facts dd {
+  margin: 4px 0 0;
+  font-size: 15px;
+  color: var(--st-ink);
+}
+
+.st-courses__list {
+  margin: 0 0 20px;
+}
+
+.st-courses__list h4 {
+  margin: 0 0 8px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--st-muted);
+}
+
+.st-courses__list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--st-ink-soft);
+}
+
+.st-courses__list li {
+  padding: 2px 0;
+}
+
+.st-courses__foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.st-courses__price {
+  font-family: var(--st-font-display);
+  font-size: 22px;
+  color: var(--st-ink);
+}
+
+.st-courses__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  background: var(--st-ink);
+  color: var(--st-canvas);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+@media (max-width: 980px) {
+  .st-courses__card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .st-courses__image {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+    height: auto;
+  }
+}
+
+@media (max-width: 720px) {
+  .st-courses__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --------------------------------------------------------- teacher slider */
+
+/* The teaching team is its own full section, set apart from what comes before. */
+.st-teacher-section {
+  padding: clamp(72px, 9vw, 120px) 16px;
+  background: var(--st-canvas-deep);
+}
+
+.st-teacher-section .st-courses__head {
+  margin-bottom: 40px;
+}
+
+.st-teacher-section .st-courses__label {
+  font-family: var(--st-font-display);
+  font-size: clamp(28px, 3.4vw, 44px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+/* Simple layout: one portrait beside the teacher's name and bio. */
+.st-teacher {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: clamp(24px, 4vw, 56px);
+}
+
+/* The slide wrapper is transparent to the grid; each column fades in on change. */
+.st-teacher__slide {
+  display: contents;
+}
+
+.st-teacher__photo,
+.st-teacher__copy,
+.st-teacher__accent {
+  animation: st-teacher-in 700ms ease;
+}
+
+@keyframes st-teacher-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.st-teacher__photo {
+  min-height: 420px;
+  overflow: hidden;
+}
+
+.st-teacher__photo img,
+.st-teacher__accent img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.st-teacher__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px 0;
+}
+
+.st-teacher__role {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--st-muted);
+}
+
+.st-teacher__name {
+  margin: 0;
+  font-family: var(--st-font-display);
+  font-size: clamp(32px, 3.4vw, 48px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--st-ink);
+}
+
+.st-teacher__bio {
+  margin: 0;
+  max-width: 48ch;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--st-ink-soft);
+}
+
+.st-teacher__link {
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--st-ink);
+  text-decoration: none;
+}
+
+.st-teacher__dots {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.st-teacher__dot {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 1px solid var(--st-ink);
+  background: transparent;
+  cursor: pointer;
+}
+
+.st-teacher__dot.is-active {
+  background: var(--st-ink);
+}
+
+.st-teacher__accent {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .st-teacher {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .st-teacher__accent {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .st-teacher {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .st-teacher__photo {
+    min-height: 300px;
+  }
+}
+
+/* --------------------------------------------- course info above the gallery */
+
+.st-catalog__course {
+  margin-bottom: 24px;
+  padding: 0;
+}
+
+.st-catalog__course-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  padding-bottom: 24px;
+}
+
+.st-catalog__course-name {
+  margin: 0;
+  font-family: var(--st-font-display);
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--st-ink);
+}
+
+.st-catalog__course-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--st-line-strong);
+}
+
+.st-catalog__course-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 32px;
+  padding-top: 0;
+}
+
+.st-catalog__course-lists {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-content: start;
+}
+
+@media (max-width: 980px) {
+  .st-catalog__course-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .st-catalog__course-lists {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Facts and lists in the course block share one hierarchy: same label and value styles. */
+.st-catalog__course-body .st-courses__facts dt,
+.st-catalog__course-body .st-courses__list h4 {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--st-muted);
+}
+
+.st-catalog__course-body .st-courses__facts dd,
+.st-catalog__course-body .st-courses__list li {
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--st-ink);
+}
+
+.st-catalog__course-body .st-courses__list h4 {
+  margin-bottom: 4px;
+}
+
+.st-catalog__course-body .st-courses__list ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.st-catalog__course-body .st-courses__list li {
+  margin: 0;
+  padding: 0;
+}
+
+/* No divider lines around the facts group inside the course block. */
+.st-catalog__course-body .st-courses__facts {
+  padding: 0;
+  border-top: 0;
+  border-bottom: 0;
+}
+
+/* Teacher text sits on top of the portrait instead of beside it. */
+.st-teacher {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.st-teacher__photo {
+  height: clamp(440px, 62vh, 640px);
+  min-height: 0;
+}
+
+.st-teacher__copy {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: clamp(32px, 5vw, 64px);
+  background: linear-gradient(to top, rgba(20, 18, 14, 0.78) 0%, rgba(20, 18, 14, 0) 100%);
+  color: #ffffff;
+}
+
+.st-teacher__copy .st-teacher__role {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.st-teacher__copy .st-teacher__name {
+  color: #ffffff;
+}
+
+.st-teacher__copy .st-teacher__bio {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.st-teacher__copy .st-teacher__link {
+  color: #ffffff;
+}
+
+.st-teacher__copy .st-teacher__dot {
+  border-color: #ffffff;
+}
+
+.st-teacher__copy .st-teacher__dot.is-active {
+  background: #ffffff;
+}
+
+@media (max-width: 720px) {
+  .st-teacher__photo {
+    height: 420px;
+  }
+}
+
+/* ---------------------------------------------- teacher carousel (3 per row) */
+
+.st-teacher-carousel {
+  position: relative;
+}
+
+.st-teacher-carousel__viewport {
+  overflow: hidden;
+}
+
+.st-teacher-carousel__track {
+  display: flex;
+  transition: transform 600ms ease;
+}
+
+.st-teacher-card {
+  position: relative;
+  flex: 0 0 33.3333%;
+  min-width: 0;
+  padding-right: 48px;
+  box-sizing: border-box;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+/* Portrait photos keep a 2:3 vertical ratio. */
+/* Smaller portrait: the photo frame takes 78% of the card width. */
+.st-teacher-card__frame {
+  position: relative;
+  width: 78%;
+}
+
+.st-teacher-card__media {
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+}
+
+.st-teacher-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.st-teacher-card__copy {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 24px;
+  background: linear-gradient(to top, rgba(20, 18, 14, 0.82) 0%, rgba(20, 18, 14, 0) 100%);
+}
+
+.st-teacher-card__role {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.st-teacher-card__name {
+  margin: 0 0 8px;
+  font-family: var(--st-font-display);
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 400;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.st-teacher-card__bio {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.st-teacher-card__link {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.st-teacher-carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.st-teacher-carousel__nav {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--st-ink);
+  background: transparent;
+  color: var(--st-ink);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.st-teacher-carousel__nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.st-teacher-carousel__dots {
+  display: flex;
+  gap: 10px;
+}
+
+.st-teacher-carousel__dot {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 1px solid var(--st-ink);
+  background: transparent;
+  cursor: pointer;
+}
+
+.st-teacher-carousel__dot.is-active {
+  background: var(--st-ink);
+}
+
+@media (max-width: 980px) {
+  .st-teacher-card {
+    flex-basis: 50%;
+  }
+}
+
+@media (max-width: 720px) {
+  .st-teacher-card {
+    flex-basis: 100%;
+  }
+  .st-teacher-card__frame {
+    width: 100%;
+  }
+}
+
+/* Teacher section header: title on the left, short description on the right. */
+.st-teacher-section__head {
+  align-items: flex-end;
+}
+
+.st-teacher-section__lede {
+  max-width: 42ch;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--st-muted);
+  text-align: right;
+}
+
+/* Teacher section header in the same style as the intro: large title on the left, paragraph on the right. */
+.st-teacher-section .st-courses__head {
+  align-items: flex-end;
+  gap: clamp(32px, 5vw, 80px);
+  margin-bottom: 48px;
+}
+
+.st-teacher-section .st-courses__label {
+  font-family: var(--st-font-display);
+  font-size: clamp(32px, 3.6vw, 52px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: var(--st-ink);
+}
+
+.st-teacher-section .st-teacher-section__lede {
+  max-width: 44ch;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--st-ink-soft);
+  text-align: left;
+}
+
+/* ----------------------- course section: staggered single row, captions above */
+
+.st-courses__grid {
+  display: flex;
+  align-items: flex-end;
+  gap: 32px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: thin;
+}
+
+.st-courses__card {
+  flex: 0 0 auto;
+  width: clamp(280px, 26vw, 380px);
+  display: block;
+}
+
+.st-courses__card:nth-child(3n + 2) {
+  margin-top: 96px;
+}
+
+.st-courses__card:nth-child(3n) {
+  margin-top: 48px;
+}
+
+.st-courses__caption {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--st-ink);
+}
+
+.st-courses__card .st-courses__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.st-courses__card .st-courses__body {
+  padding-top: 16px;
 }

@@ -55,4 +55,33 @@ export const momoTrustSans = localFont({
   display: "swap",
 });
 
-export const fontVariables = momoTrustSans.variable;
+/**
+ * MoMo Trust Display, for headings. Google Fonts publishes only the Regular
+ * (400) cut, so every heading renders at 400: the browser will not fake a
+ * bolder weight because `font-synthesis: none` is set on the page.
+ */
+export const momoTrustDisplay = localFont({
+  src: [
+    {
+      path: "./fonts/momo-trust-display-latin.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/momo-trust-display-latin-ext.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/momo-trust-display-vietnamese.woff2",
+      weight: "400",
+      style: "normal",
+    },
+  ],
+  fallback: ["Helvetica Neue", "Arial", "sans-serif"],
+  adjustFontFallback: "Arial",
+  variable: "--st-font-display-family",
+  display: "swap",
+});
+
+export const fontVariables = `${momoTrustSans.variable} ${momoTrustDisplay.variable}`;

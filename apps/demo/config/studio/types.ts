@@ -12,11 +12,13 @@ import type { InstructorProps } from "./blocks/Instructor";
 import type { LeadFormProps } from "./blocks/LeadForm";
 import type { PricingProps } from "./blocks/Pricing";
 import type { ScenicBannerProps } from "./blocks/ScenicBanner";
+import type { TeacherSliderProps } from "./blocks/TeacherSlider";
+import type { CourseCardsProps } from "./blocks/CourseCards";
 import type { SiteFooterProps } from "./blocks/SiteFooter";
 import type { SiteHeaderProps } from "./blocks/SiteHeader";
 import type { StudentGalleryProps } from "./blocks/StudentGallery";
 import type { TestimonialsProps } from "./blocks/Testimonials";
-import type { ValueStripProps } from "./blocks/ValueStrip";
+import type { IntroSplitProps } from "./blocks/IntroSplit";
 import type { VisitInfoProps } from "./blocks/VisitInfo";
 
 import type { RootProps } from "./root";
@@ -27,7 +29,7 @@ export type Components = {
   AnnouncementBar: AnnouncementBarProps;
   SiteHeader: SiteHeaderProps;
   Hero: HeroProps;
-  ValueStrip: ValueStripProps;
+  IntroSplit: IntroSplitProps;
   CourseFacts: CourseFactsProps;
   ExperienceCatalog: ExperienceCatalogProps;
   Curriculum: CurriculumProps;
@@ -37,6 +39,8 @@ export type Components = {
   StudentGallery: StudentGalleryProps;
   Testimonials: TestimonialsProps;
   ScenicBanner: ScenicBannerProps;
+  TeacherSlider: TeacherSliderProps;
+  CourseCards: CourseCardsProps;
   VisitInfo: VisitInfoProps;
   Faq: FaqProps;
   CtaBanner: CtaBannerProps;

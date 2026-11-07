@@ -1,6 +1,6 @@
 # `next` recipe — studio landing page
 
-This app is a working landing page for a fictional drawing studio ("Xưởng Mây"),
+This app is a working landing page for a fictional drawing studio ("Mọ Studio"),
 built with Puck. It is also a reference for the most common landing-page shape:
 one page, one JSON record, a public SSR route and a protected editor.
 

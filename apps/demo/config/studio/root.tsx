@@ -12,7 +12,7 @@ export type RootProps = {
 
 export const Root: RootConfig<{ props: RootProps }> = {
   defaultProps: {
-    title: "Xưởng Mây — Học vẽ cho người mới bắt đầu",
+    title: "Mọ Studio — Học vẽ cho người mới bắt đầu",
     description:
       "Khóa hội họa nền tảng cho người lớn tại Hà Nội. Tám buổi, sĩ số tám, dụng cụ đầy đủ, không cần kinh nghiệm.",
   },

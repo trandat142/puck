@@ -56,7 +56,7 @@ export const SiteFooter: ComponentConfig<SiteFooterProps> = {
     copyright: { type: "text", contentEditable: true, label: "Dòng bản quyền" },
   },
   defaultProps: {
-    brand: "Xưởng Mây",
+    brand: "Mọ Studio",
     tagline:
       "Lớp hội họa nền tảng cho người lớn, mở tại Hà Nội từ 2019. Sĩ số nhỏ, dụng cụ đầy đủ, không cần kinh nghiệm.",
     columns: [
@@ -95,7 +95,7 @@ export const SiteFooter: ComponentConfig<SiteFooterProps> = {
       { label: "Instagram", href: "https://instagram.com" },
       { label: "Facebook", href: "https://facebook.com" },
     ],
-    copyright: "© 2026 Xưởng Mây · Điều khoản & Chính sách",
+    copyright: "© 2026 Mọ Studio · Điều khoản & Chính sách",
   },
   render: ({
     brand,

@@ -2,7 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 import React, { useState } from "react";
-import { Eyebrow, Section, splitLines } from "../components";
+import { Section, splitLines } from "../components";
 import type { ExperienceCatalogProps } from "./ExperienceCatalog";
 
 const isAllCategory = (cat: string) => {
@@ -15,11 +15,8 @@ export const ExperienceCatalogClient = (
 ) => {
   const {
     anchor,
-    eyebrow,
-    title,
-    lede,
     categories,
-    imageRatio = "3:4",
+    courses = [],
     items = [],
   } = props;
 
@@ -35,6 +32,10 @@ export const ExperienceCatalogClient = (
     ? activeCategory
     : effectiveCategories[0] || "Tất cả";
 
+  const activeCourse = (courses || []).find(
+    (c) => c.name?.trim().toLowerCase() === currentCategory.trim().toLowerCase()
+  );
+
   const filteredItems = (items || []).filter((item) => {
     if (isAllCategory(currentCategory)) {
       return true;
@@ -45,19 +46,9 @@ export const ExperienceCatalogClient = (
     );
   });
 
-  const ratio = (imageRatio || "3:4").replace(":", " / ");
-
   return (
-    <Section id={anchor}>
+    <Section id={anchor} tight className="st-catalog-section">
       <div className="st-catalog">
-        <header className="st-catalog__header">
-          <div>
-            {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-            {title && <h2 className="st-h2">{title}</h2>}
-          </div>
-        </header>
-        {lede && <p className="st-catalog__lede">{lede}</p>}
-
         {effectiveCategories.length > 1 && (
           <div
             className="st-catalog__filter st-pill-list"
@@ -79,6 +70,52 @@ export const ExperienceCatalogClient = (
                 </button>
               );
             })}
+          </div>
+        )}
+
+        {activeCourse && (
+          <div className="st-catalog__course">
+            <div className="st-catalog__course-body">
+              <dl className="st-courses__facts">
+                {activeCourse.sessions && (
+                  <div><dt>Số buổi</dt><dd>{activeCourse.sessions}</dd></div>
+                )}
+                {activeCourse.teacher && (
+                  <div><dt>Giáo viên</dt><dd>{activeCourse.teacher}</dd></div>
+                )}
+                {activeCourse.schedule && (
+                  <div><dt>Thời gian</dt><dd>{activeCourse.schedule}</dd></div>
+                )}
+                {activeCourse.capacity && (
+                  <div><dt>Sĩ số</dt><dd>{activeCourse.capacity}</dd></div>
+                )}
+                {activeCourse.price && (
+                  <div><dt>Học phí</dt><dd>{activeCourse.price}</dd></div>
+                )}
+              </dl>
+              <div className="st-catalog__course-lists">
+                {activeCourse.audience && (
+                  <div className="st-courses__list">
+                    <h4>Dành cho</h4>
+                    <ul>
+                      {splitLines(activeCourse.audience).map((l, i) => (
+                        <li key={`a-${i}`}>{l}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {activeCourse.program && (
+                  <div className="st-courses__list">
+                    <h4>Bạn sẽ học</h4>
+                    <ul>
+                      {splitLines(activeCourse.program).map((l, i) => (
+                        <li key={`p-${i}`}>{l}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
         )}
 
@@ -104,27 +141,19 @@ export const ExperienceCatalogClient = (
                     src={item.image1}
                     alt={item.title}
                     className="st-catalog__image"
-                    style={{ aspectRatio: ratio }}
                     loading="lazy"
                   />
                 ) : (
                   <div
                     className="st-catalog__image st-placeholder"
-                    style={{ aspectRatio: ratio }}
                     role="img"
                     aria-label={item.title}
                   />
                 )}
 
                 <div className="st-catalog__body">
-                  {item.category && (
-                    <span className="st-catalog__category">
-                      {item.category}
-                    </span>
-                  )}
-                  <h3 className="st-catalog__title">{item.title}</h3>
-                  {item.price && (
-                    <span className="st-catalog__price">{item.price}</span>
+                  {item.artist && (
+                    <h3 className="st-catalog__title">{item.artist}</h3>
                   )}
                 </div>
               </article>

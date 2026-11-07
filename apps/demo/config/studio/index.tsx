@@ -10,11 +10,13 @@ import { Instructor } from "./blocks/Instructor";
 import { LeadForm } from "./blocks/LeadForm";
 import { Pricing } from "./blocks/Pricing";
 import { ScenicBanner } from "./blocks/ScenicBanner";
+import { TeacherSlider } from "./blocks/TeacherSlider";
+import { CourseCards } from "./blocks/CourseCards";
 import { SiteFooter } from "./blocks/SiteFooter";
 import { SiteHeader } from "./blocks/SiteHeader";
 import { StudentGallery } from "./blocks/StudentGallery";
 import { Testimonials } from "./blocks/Testimonials";
-import { ValueStrip } from "./blocks/ValueStrip";
+import { IntroSplit } from "./blocks/IntroSplit";
 import { VisitInfo } from "./blocks/VisitInfo";
 import Root from "./root";
 import type { UserConfig } from "./types";
@@ -29,7 +31,7 @@ export const conf: UserConfig = {
     },
     hero: {
       title: "Mở đầu",
-      components: ["Hero", "ValueStrip", "CourseFacts"],
+      components: ["Hero", "IntroSplit", "CourseFacts"],
     },
     course: {
       title: "Khóa học",
@@ -59,7 +61,7 @@ export const conf: UserConfig = {
     AnnouncementBar,
     SiteHeader,
     Hero,
-    ValueStrip,
+    IntroSplit,
     CourseFacts,
     ExperienceCatalog,
     Curriculum,
@@ -69,6 +71,8 @@ export const conf: UserConfig = {
     StudentGallery,
     Testimonials,
     ScenicBanner,
+    TeacherSlider,
+    CourseCards,
     VisitInfo,
     Faq,
     CtaBanner,

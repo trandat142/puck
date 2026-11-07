@@ -1,8 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
 import React from "react";
 import type { ComponentConfig } from "@/core/types";
-import { Cta } from "../components";
 import { imageField } from "../fields/imageField";
+import { HeroSlider, type HeroSlide } from "./HeroSlider";
 
 export type HeroProps = {
   anchor: string;
@@ -11,8 +11,7 @@ export type HeroProps = {
   accent: string;
   primaryLabel: string;
   primaryHref: string;
-  image: string;
-  imageAlt: string;
+  slides: HeroSlide[];
 };
 
 /** Full-view hero: one edge-to-edge image with centred copy on top. */
@@ -25,62 +24,48 @@ export const Hero: ComponentConfig<HeroProps> = {
     accent: { type: "text", contentEditable: true, label: "Dòng phụ (nhấn)" },
     primaryLabel: { type: "text", contentEditable: true, label: "Nút" },
     primaryHref: { type: "text", label: "Link nút" },
-    image: imageField("Ảnh full-view"),
-    imageAlt: { type: "text", label: "Alt" },
+    slides: {
+      type: "array",
+      label: "Các ảnh (slider)",
+      getItemSummary: (item, index) => item.imageAlt || `Ảnh ${(index ?? 0) + 1}`,
+      defaultItemProps: { image: "/hero-painting.jpg", imageAlt: "Ảnh banner" },
+      arrayFields: {
+        image: imageField("Ảnh"),
+        imageAlt: { type: "text", label: "Alt" },
+      },
+    },
   },
   defaultProps: {
     anchor: "",
-    eyebrow: "Khai giảng 12.11 · Xưởng Mây, Hà Nội",
+    eyebrow: "Khai giảng 12.11 · Mọ Studio, Hà Nội",
     title: "Cầm cọ. Chạm vào sắc màu.",
     accent: "Mang câu chuyện về nhà.",
     primaryLabel: "Khám phá các trải nghiệm",
     primaryHref: "#trai-nghiem",
-    image: "/hero-landscape.png",
-    imageAlt: "Góc xưởng vẽ Mây Hà Nội",
+    slides: [
+      { image: "/hero-painting.jpg", imageAlt: "Tranh phong cảnh mùa thu" },
+      { image: "/hero-orchard.jpg", imageAlt: "Tranh vườn cây và bờ biển" },
+    ],
   },
-  render: ({
-    anchor,
-    eyebrow,
-    title,
-    accent,
-    primaryLabel,
-    primaryHref,
-    image,
-    imageAlt,
-    puck,
-  }) => (
+  // Image only: the copy and button fields stay in the editor, but are not rendered.
+  // The title is kept as a visually hidden heading so the page keeps its <h1>.
+  render: ({ anchor, title, slides }) => (
     <section className="st-hero-full" id={anchor || undefined}>
-      {image ? (
-        <img className="st-hero-full__image" src={image} alt={imageAlt} />
-      ) : (
-        <div
-          className="st-hero-full__image st-placeholder"
-          role="img"
-          aria-label={imageAlt || "Ảnh full-view"}
+      <HeroSlider slides={slides} />
+      {title && (
+        <h1
+          style={{
+            position: "absolute",
+            width: 1,
+            height: 1,
+            overflow: "hidden",
+            clip: "rect(0 0 0 0)",
+            whiteSpace: "nowrap",
+          }}
         >
-          Ảnh full-view
-        </div>
-      )}
-      <div className="st-hero-full__overlay" aria-hidden="true" />
-
-      <div className="st-hero-full__content">
-        {eyebrow && <p className="st-hero-full__eyebrow">{eyebrow}</p>}
-        <h1 className="st-hero-full__title">
           {title}
-          {accent && <span className="st-hero-full__accent">{accent}</span>}
         </h1>
-        {primaryLabel && (
-          <div className="st-hero-full__cta">
-            <Cta
-              href={primaryHref}
-              variant="primary"
-              editing={puck.isEditing}
-            >
-              {primaryLabel}
-            </Cta>
-          </div>
-        )}
-      </div>
+      )}
     </section>
   ),
 };

@@ -4,6 +4,7 @@ import { imageField } from "../fields/imageField";
 import { ExperienceCatalogClient } from "./ExperienceCatalogClient";
 
 export type ExperienceItem = {
+  artist?: string;
   category: string;
   title: string;
   description: string;
@@ -18,6 +19,17 @@ export type ExperienceItem = {
   ctaHref?: string;
 };
 
+export type CourseInfo = {
+  name: string;
+  sessions?: string;
+  teacher?: string;
+  schedule?: string;
+  capacity?: string;
+  price?: string;
+  audience?: string;
+  program?: string;
+};
+
 export type ExperienceCatalogProps = {
   anchor?: string;
   eyebrow: string;
@@ -26,6 +38,7 @@ export type ExperienceCatalogProps = {
   categories: string;
   columns?: "1" | "2";
   imageRatio?: "3:4" | "2:3" | "4:5" | "1:1";
+  courses?: CourseInfo[];
   items: ExperienceItem[];
 };
 
@@ -56,7 +69,23 @@ export const ExperienceCatalog: ComponentConfig<ExperienceCatalogProps> = {
     },
     categories: {
       type: "textarea",
-      label: "Danh mục lọc (mỗi dòng một mục)",
+      label: "Tên khóa / tab (mỗi dòng một mục)",
+    },
+    courses: {
+      type: "array",
+      label: "Thông tin khóa học",
+      getItemSummary: (item, index) => item.name || `Khóa ${(index ?? 0) + 1}`,
+      defaultItemProps: { name: "TÊN KHÓA" },
+      arrayFields: {
+        name: { type: "text", contentEditable: true, label: "Tên khóa (trùng tab)" },
+        sessions: { type: "text", contentEditable: true, label: "Số buổi" },
+        teacher: { type: "text", contentEditable: true, label: "Giáo viên" },
+        schedule: { type: "text", contentEditable: true, label: "Thời gian học" },
+        capacity: { type: "text", contentEditable: true, label: "Sĩ số" },
+        price: { type: "text", contentEditable: true, label: "Học phí" },
+        audience: { type: "textarea", contentEditable: true, label: "Dành cho (mỗi dòng một ý)" },
+        program: { type: "textarea", contentEditable: true, label: "Bạn sẽ học (mỗi dòng một ý)" },
+      },
     },
     items: {
       type: "array",
@@ -77,6 +106,11 @@ export const ExperienceCatalog: ComponentConfig<ExperienceCatalogProps> = {
         ctaHref: "#dang-ky",
       },
       arrayFields: {
+        artist: {
+          type: "text",
+          contentEditable: true,
+          label: "Tên người vẽ (hiện khi hover)",
+        },
         category: {
           type: "text",
           contentEditable: true,
@@ -141,7 +175,48 @@ export const ExperienceCatalog: ComponentConfig<ExperienceCatalogProps> = {
     columns: "1",
     imageRatio: "3:4",
     categories:
-      "Tất cả\nSơn dầu & Acrylic\nMàu nước\nWorkshop cuối tuần\nKhóa nền tảng",
+      "Sơn dầu & Acrylic\nMàu nước\nWorkshop cuối tuần\nLỚP CHÌ CƠ BẢN",
+    courses: [
+      {
+        name: "Sơn dầu & Acrylic",
+        sessions: "8 buổi",
+        teacher: "Đội ngũ giảng viên Mọ Studio",
+        schedule: "Thứ 7 · 9:00–11:30",
+        capacity: "Tối đa 8 học viên",
+        price: "2.400.000 VNĐ",
+        audience: "Người muốn học sơn dầu và acrylic từ đầu\nCó sẵn tinh thần tự tay pha màu",
+        program: "Pha màu và độ dày của sơn\nVẽ tĩnh vật bằng sơn dầu\nHoàn thiện một bức tranh 30×40 để mang về",
+      },
+      {
+        name: "Màu nước",
+        sessions: "4 buổi",
+        teacher: "Đội ngũ giảng viên Mọ Studio",
+        schedule: "Thứ 7 · 14:00–16:00",
+        capacity: "Tối đa 8 học viên",
+        price: "1.200.000 VNĐ",
+        audience: "Người thích màu nước và phong cảnh\nChưa từng vẽ màu nước",
+        program: "Kỹ thuật loang nước ướt trên ướt\nKiểm soát sắc độ\nVẽ phong cảnh hoặc tĩnh vật đơn giản",
+      },
+      {
+        name: "Workshop cuối tuần",
+        sessions: "2 buổi cuối tuần",
+        teacher: "Đội ngũ giảng viên Mọ Studio",
+        schedule: "Thứ 7 & Chủ nhật · 9:00–11:00",
+        capacity: "Tối đa 10 học viên",
+        price: "890.000 VNĐ",
+        audience: "Người muốn thử một buổi vẽ ngắn\nPhù hợp cho nhóm bạn",
+        program: "Vẽ nón lá hoặc quạt giấy\nHọa tiết truyền thống\nMang về một món quà tự tay làm",
+      },
+      {
+        name: "LỚP CHÌ CƠ BẢN",
+        sessions: "8 buổi",
+        teacher: "Đội ngũ giảng viên Mọ Studio",
+        schedule: "Tự chọn lịch · 2–3 buổi/tuần",
+        price: "650.000đ / tháng",
+        audience: "Học viên chưa bao giờ học vẽ\nĐam mê vẽ, học cho biết\n8 tuổi trở lên, không cần năng khiếu",
+        program: "Giới thiệu bút chì, giấy vẽ và tẩy\nCách gọt và cầm bút chì đúng chuẩn\nLuyện nét và sắc độ\nÁnh sáng, khối, mảng và vẽ hình khối\nVẽ tĩnh vật và phác thảo ý tưởng",
+      },
+    ],
     items: [
       {
         category: "Sơn dầu & Acrylic",
@@ -189,7 +264,7 @@ export const ExperienceCatalog: ComponentConfig<ExperienceCatalogProps> = {
         ctaHref: "#dang-ky",
       },
       {
-        category: "Khóa nền tảng",
+        category: "LỚP CHÌ CƠ BẢN",
         title: "Khóa Hội Họa Nền Tảng 8 Buổi",
         description:
           "Lộ trình bài bản từ phác thảo hình họa, giải phẫu ánh sáng đến làm chủ màu sắc. Dành cho người muốn tự tin sáng tác độc lập.",
