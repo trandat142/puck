@@ -2379,11 +2379,6 @@
 
 /* Facts and lists in the course block share one hierarchy: same label and value styles. */
 .st-catalog__course-body .st-courses__facts dt,
-/* Tuition stands out from the other facts. */
-.st-catalog__course-body .st-courses__facts dd.st-courses__price {
-  font-weight: 700;
-}
-
 .st-catalog__course-body .st-courses__list h4 {
   margin: 0;
   font-size: 11px;
@@ -2391,6 +2386,11 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--st-muted);
+}
+
+/* Tuition stands out from the other facts. */
+.st-catalog__course-body .st-courses__facts dd.st-courses__price {
+  font-weight: 700;
 }
 
 .st-catalog__course-body .st-courses__facts dd,
