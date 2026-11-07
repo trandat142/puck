@@ -3,6 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 import React from "react";
 import type { TeacherItem } from "./TeacherSlider";
+import { Reveal } from "../Reveal";
 
 /**
  * Teacher row: portraits side by side in one horizontal row, staggered tops,
@@ -15,7 +16,12 @@ export const TeacherSliderClient = ({ items }: { items: TeacherItem[] }) => {
   return (
     <div className="st-teacher-row">
       {list.map((t, i) => (
-        <article key={`${t.name}-${i}`} className="st-teacher-card">
+        <Reveal
+          as="article"
+          key={`${t.name}-${i}`}
+          className="st-teacher-card"
+          delay={i * 0.12}
+        >
           {t.name && <span className="st-teacher-card__caption">{t.name}</span>}
           <div className="st-teacher-card__copy">
             {t.role && <span className="st-teacher-card__role">{t.role}</span>}
@@ -27,7 +33,7 @@ export const TeacherSliderClient = ({ items }: { items: TeacherItem[] }) => {
               <div className="st-placeholder" role="img" aria-label={t.name} />
             )}
           </div>
-        </article>
+        </Reveal>
       ))}
     </div>
   );

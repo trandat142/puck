@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 import React, { useEffect, useState } from "react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 
 export type HeroSlide = { image: string; imageAlt: string };
 
@@ -39,15 +40,28 @@ export const HeroSlider = ({ slides }: { slides: HeroSlide[] }) => {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      {list.map((s, i) => (
-        <img
-          key={`${s.image}-${i}`}
-          className={`st-hero-slider__slide${i === current ? " is-active" : ""}`}
-          src={s.image}
-          alt={s.imageAlt || ""}
-          aria-hidden={i !== current}
-        />
-      ))}
+      <MotionConfig reducedMotion="user">
+        {/* The incoming slide fades in on top while the old one stays put until
+            it is covered, so the background never shows through mid-fade. */}
+        <AnimatePresence initial={false}>
+          <motion.img
+            key={`${list[current].image}-${current}`}
+            className="st-hero-slider__slide"
+            src={list[current].image}
+            alt={list[current].imageAlt || ""}
+            initial={{ opacity: 0, scale: 1.06 }}
+            animate={{
+              opacity: 1,
+              scale: 1,
+              transition: {
+                opacity: { duration: 0.9, ease: "easeOut" },
+                scale: { duration: 7, ease: "linear" },
+              },
+            }}
+            exit={{ opacity: 1, transition: { duration: 0.9 } }}
+          />
+        </AnimatePresence>
+      </MotionConfig>
       {count > 1 && (
         <>
           <button

@@ -1,6 +1,7 @@
 import React from "react";
 import type { ComponentConfig } from "@/core/types";
 import { Cta } from "../components";
+import { Reveal } from "../Reveal";
 
 export type IntroSplitProps = {
   anchor?: string;
@@ -49,7 +50,7 @@ export const IntroSplit: ComponentConfig<IntroSplitProps> = {
     puck,
   }) => (
     <section id={anchor || undefined} className="st-intro-section">
-      <div className="st-intro">
+      <Reveal className="st-intro">
         {headline && <h2 className="st-intro__title">{headline}</h2>}
         <div className="st-intro__aside">
           {lede && <p className="st-intro__lede">{lede}</p>}
@@ -61,7 +62,7 @@ export const IntroSplit: ComponentConfig<IntroSplitProps> = {
             </div>
           )}
         </div>
-      </div>
+      </Reveal>
     </section>
   ),
 };

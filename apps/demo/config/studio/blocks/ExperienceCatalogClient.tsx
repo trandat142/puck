@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 import React, { useState } from "react";
+import { MotionConfig, motion } from "motion/react";
 import { Section, splitLines } from "../components";
 import type { ExperienceCatalogProps } from "./ExperienceCatalog";
 
@@ -48,6 +49,7 @@ export const ExperienceCatalogClient = (
 
   return (
     <Section id={anchor} tight className="st-catalog-section">
+      <MotionConfig reducedMotion="user">
       <div className="st-catalog">
         {effectiveCategories.length > 1 && (
           <div
@@ -74,7 +76,13 @@ export const ExperienceCatalogClient = (
         )}
 
         {activeCourse && (
-          <div className="st-catalog__course">
+          <motion.div
+            key={`course-${activeCourse.name}`}
+            className="st-catalog__course"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          >
             <div className="st-catalog__course-body">
               <dl className="st-courses__facts">
                 {activeCourse.sessions && (
@@ -116,7 +124,7 @@ export const ExperienceCatalogClient = (
                 )}
               </div>
             </div>
-          </div>
+          </motion.div>
         )}
 
         {filteredItems.length === 0 ? (
@@ -130,18 +138,34 @@ export const ExperienceCatalogClient = (
             <p>Chưa có trải nghiệm nào trong danh mục này.</p>
           </div>
         ) : (
-          <div className="st-catalog__grid">
+          <motion.div
+            key={`grid-${currentCategory}`}
+            className="st-catalog__grid"
+            initial="hidden"
+            animate="show"
+            variants={{ show: { transition: { staggerChildren: 0.05 } } }}
+          >
             {filteredItems.map((item, index) => (
-              <article
+              <motion.article
                 className="st-catalog__card"
                 key={`${item.title}-${index}`}
+                variants={{
+                  hidden: { opacity: 0, y: 16 },
+                  show: {
+                    opacity: 1,
+                    y: 0,
+                    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+                  },
+                }}
               >
                 {item.image1 ? (
-                  <img
+                  <motion.img
                     src={item.image1}
                     alt={item.title}
                     className="st-catalog__image"
                     loading="lazy"
+                    whileHover={{ scale: 1.05 }}
+                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                   />
                 ) : (
                   <div
@@ -156,11 +180,12 @@ export const ExperienceCatalogClient = (
                     <h3 className="st-catalog__title">{item.artist}</h3>
                   )}
                 </div>
-              </article>
+              </motion.article>
             ))}
-          </div>
+          </motion.div>
         )}
       </div>
+      </MotionConfig>
     </Section>
   );
 };

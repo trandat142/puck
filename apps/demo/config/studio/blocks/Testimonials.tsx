@@ -2,6 +2,7 @@
 import React from "react";
 import type { ComponentConfig } from "@/core/types";
 import { Eyebrow, Section } from "../components";
+import { Reveal } from "../Reveal";
 import { imageField } from "../fields/imageField";
 
 const initialsOf = (name: string) =>
@@ -83,20 +84,22 @@ export const Testimonials: ComponentConfig<TestimonialsProps> = {
   },
   render: ({ anchor, eyebrow, title, lede, items }) => (
     <Section id={anchor}>
-      <div className="st-testimonials__head">
+      <Reveal className="st-testimonials__head">
         <div>
           {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
           <h2 className="st-h2">{title}</h2>
         </div>
         {lede && <p className="st-lede st-testimonials__lede">{lede}</p>}
-      </div>
+      </Reveal>
 
       <div className="st-quotes">
         {items.map((item, index) => (
-          <blockquote
+          <Reveal
+            as="blockquote"
             className="st-quote"
             key={`${item.name}-${index}`}
             style={{ margin: 0 }}
+            delay={index * 0.1}
           >
             <span className="st-quote__mark" aria-hidden="true">
               “
@@ -125,7 +128,7 @@ export const Testimonials: ComponentConfig<TestimonialsProps> = {
                 <span className="st-quote__course">{item.course}</span>
               </div>
             </footer>
-          </blockquote>
+          </Reveal>
         ))}
       </div>
     </Section>
