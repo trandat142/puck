@@ -1,6 +1,6 @@
 import React from "react";
 import type { ComponentConfig } from "@/core/types";
-import { Cta, Link } from "../components";
+import { SiteHeaderClient } from "./SiteHeaderClient";
 
 export type SiteHeaderProps = {
   brand: string;
@@ -10,6 +10,7 @@ export type SiteHeaderProps = {
   ctaLabel: string;
   ctaHref: string;
   sticky: boolean;
+  formCourses?: string;
 };
 
 export const SiteHeader: ComponentConfig<SiteHeaderProps> = {
@@ -37,6 +38,10 @@ export const SiteHeader: ComponentConfig<SiteHeaderProps> = {
       },
     },
     ctaLabel: { type: "text", contentEditable: true, label: "Nút CTA" },
+    formCourses: {
+      type: "textarea",
+      label: "Các khóa trong form đăng ký (mỗi dòng một khóa)",
+    },
     ctaHref: { type: "text", label: "Link CTA" },
   },
   defaultProps: {
@@ -52,6 +57,8 @@ export const SiteHeader: ComponentConfig<SiteHeaderProps> = {
     ],
     ctaLabel: "Đăng ký",
     ctaHref: "#dang-ky",
+    formCourses:
+      "Sơn dầu & Acrylic\nMàu nước\nWorkshop cuối tuần\nLớp chì cơ bản",
   },
   render: ({
     brand,
@@ -61,46 +68,19 @@ export const SiteHeader: ComponentConfig<SiteHeaderProps> = {
     ctaLabel,
     ctaHref,
     sticky,
+    formCourses,
     puck,
   }) => (
-    <header
-      className={`st-header${sticky ? " st-header--sticky" : ""}`}
-      id="top"
-    >
-      <div className="st-wrap st-header__inner">
-        <Link
-          className="st-header__brand"
-          href={brandHref}
-          editing={puck.isEditing}
-        >
-          {brand}
-          {brandSuffix && <span>{brandSuffix}</span>}
-        </Link>
-
-        <nav className="st-header__nav" aria-label="Chính">
-          {nav.map((item, index) => (
-            <Link
-              key={`${item.label}-${index}`}
-              className="st-header__link"
-              href={item.href}
-              editing={puck.isEditing}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-
-        {ctaLabel && (
-          <Cta
-            href={ctaHref}
-            variant="primary"
-            className="st-header__cta"
-            editing={puck.isEditing}
-          >
-            {ctaLabel}
-          </Cta>
-        )}
-      </div>
-    </header>
+    <SiteHeaderClient
+      brand={brand}
+      brandSuffix={brandSuffix}
+      brandHref={brandHref}
+      nav={nav}
+      ctaLabel={ctaLabel}
+      ctaHref={ctaHref}
+      sticky={sticky}
+      formCourses={formCourses}
+      editing={puck.isEditing}
+    />
   ),
 };

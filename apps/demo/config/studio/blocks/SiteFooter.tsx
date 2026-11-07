@@ -99,15 +99,8 @@ export const SiteFooter: ComponentConfig<SiteFooterProps> = {
     ],
     address: "51 Xô Viết Nghệ Tĩnh, Đà Nẵng, Việt Nam",
     hours: "Thứ Ba – Chủ Nhật · 9:00 – 18:00",
-    socials: [
-      { label: "Zalo", href: "https://zalo.me" },
-      { label: "Instagram", href: "https://instagram.com" },
-      {
-        label: "Facebook",
-        href: "https://www.facebook.com/profile.php?id=61589888953093",
-      },
-    ],
-    copyright: "© 2026 Mọ Studio · Điều khoản & Chính sách",
+    socials: [],
+    copyright: "",
   },
   render: ({
     brand,
@@ -159,20 +152,22 @@ export const SiteFooter: ComponentConfig<SiteFooterProps> = {
           ))}
         </div>
 
-        <div className="st-footer__bottom">
-          <span>{copyright}</span>
-          <nav className="st-footer__socials" aria-label="Mạng xã hội">
-            {socials.map((social, index) => (
-              <Link
-                key={`${social.label}-${index}`}
-                href={social.href}
-                editing={puck.isEditing}
-              >
-                {social.label}
-              </Link>
-            ))}
-          </nav>
-        </div>
+        {(copyright || socials.length > 0) && (
+          <div className="st-footer__bottom">
+            <span>{copyright}</span>
+            <nav className="st-footer__socials" aria-label="Mạng xã hội">
+              {socials.map((social, index) => (
+                <Link
+                  key={`${social.label}-${index}`}
+                  href={social.href}
+                  editing={puck.isEditing}
+                >
+                  {social.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+        )}
       </div>
     </footer>
   ),

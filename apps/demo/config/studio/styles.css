@@ -412,6 +412,12 @@
   padding: 6px 20px;
 }
 
+/* Hamburger: only on small screens (see the 720px block). */
+.st-header__toggle,
+.st-header .st-header__cta--menu {
+  display: none;
+}
+
 /* --------------------------------------------------------------- full-view hero */
 
 .st-hero-full {
@@ -1131,6 +1137,11 @@
   color: var(--st-muted);
 }
 
+/* Required marker (red, same tone as form errors). */
+.st-field__required {
+  color: #c0392b;
+}
+
 .st-field__input,
 .st-field__select,
 .st-field__textarea {
@@ -1148,6 +1159,18 @@
 .st-field__textarea {
   min-height: 96px;
   resize: vertical;
+}
+
+/* Custom chevron so the arrow and text line up with the other inputs. */
+.st-field__select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%231B1915' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 12px 8px;
+  cursor: pointer;
 }
 
 .st-field__input:focus,
@@ -1499,16 +1522,11 @@
 /* --------------------------------------------------------- collection grid */
 
 /* Filter pills sit on one row and scroll sideways when they run out of room. */
+/* Tabs wrap onto extra rows on small screens instead of scrolling sideways. */
 .st-catalog__filter {
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  scrollbar-width: none;
+  flex-wrap: wrap;
   padding-bottom: 4px;
   margin-bottom: 32px;
-}
-
-.st-catalog__filter::-webkit-scrollbar {
-  display: none;
 }
 
 /* Masonry: CSS columns keep each image at its own height, like a gallery wall. */
@@ -1858,7 +1876,6 @@
   .st-header__inner {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 12px;
-    padding-block: 14px;
   }
 
   .st-header__brand {
@@ -1866,24 +1883,76 @@
     justify-self: start;
   }
 
-  .st-header .st-header__cta {
-    grid-column: 2;
+  .st-header .st-header__cta--bar {
+    display: none;
   }
 
+  .st-header__toggle {
+    grid-column: 2;
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 0 9px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .st-header__toggle span {
+    display: block;
+    height: 2px;
+    background: var(--st-ink);
+    transition: transform 200ms ease, opacity 200ms ease;
+  }
+
+  .st-header.is-menu-open .st-header__toggle span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .st-header.is-menu-open .st-header__toggle span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .st-header.is-menu-open .st-header__toggle span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* Menu panel: drops below the bar, full width. */
   .st-header__nav {
-    grid-column: 1 / -1;
-    order: 3;
-    gap: 8px 18px;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    grid-column: auto;
+    justify-self: stretch;
+    width: auto;
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 16px 20px;
+    background: var(--st-canvas);
+    border-top: 1px solid var(--st-line);
+    box-shadow: 0 12px 24px rgba(27, 25, 21, 0.08);
+  }
+
+  .st-header__nav.is-open {
+    display: flex;
   }
 
   .st-header__link {
-    font-size: 10px;
-    letter-spacing: 0.1em;
+    padding: 14px 0;
+    font-size: 16px;
+    border-bottom: 1px solid var(--st-line);
   }
 
-  .st-header .st-header__cta {
-    min-height: 40px;
-    padding: 9px 16px;
+  .st-header .st-header__cta--menu {
+    display: inline-flex;
+    justify-content: center;
+    margin-top: 16px;
+    min-height: 44px;
   }
 
   .st-hero-full__title {
@@ -2310,6 +2379,11 @@
 
 /* Facts and lists in the course block share one hierarchy: same label and value styles. */
 .st-catalog__course-body .st-courses__facts dt,
+/* Tuition stands out from the other facts. */
+.st-catalog__course-body .st-courses__facts dd.st-courses__price {
+  font-weight: 700;
+}
+
 .st-catalog__course-body .st-courses__list h4 {
   margin: 0;
   font-size: 11px;
@@ -2669,6 +2743,14 @@
   align-items: start;
 }
 
+/* Same breakpoint as the intro: stack the title above the paragraph. */
+@media (max-width: 980px) {
+  .st-teacher-section .st-teacher-section__head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
 /* ------------------------------- teacher row: staggered portraits, captions above */
 
 .st-teacher-row {
@@ -2760,4 +2842,84 @@
 
 .st-teacher-section .st-teacher-card__copy {
   padding-bottom: 8px;
+}
+
+/* ------------------------------------------------- registration popup (dialog) */
+
+.st-modal {
+  width: min(560px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: var(--st-canvas);
+  color: var(--st-ink);
+  overflow: auto;
+}
+
+.st-modal::backdrop {
+  background: rgba(27, 25, 21, 0.6);
+}
+
+.st-modal[open] {
+  animation: st-modal-in 220ms ease;
+}
+
+@keyframes st-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.st-modal__panel {
+  position: relative;
+  padding: clamp(24px, 4vw, 36px);
+}
+
+.st-modal__close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--st-ink);
+  cursor: pointer;
+}
+
+.st-modal__title {
+  margin: 0 40px 8px 0;
+  font-family: var(--st-font-display);
+  font-size: clamp(26px, 4vw, 34px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.st-modal__lede {
+  margin: 0 0 20px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--st-ink-soft);
+}
+
+.st-modal .st-form__card {
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+@media (max-width: 560px) {
+  .st-modal .st-form__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-modal[open] {
+    animation: none;
+  }
 }

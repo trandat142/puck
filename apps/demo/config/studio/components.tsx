@@ -81,17 +81,20 @@ export const Link = ({
   href,
   editing,
   className,
+  onClick,
   children,
 }: {
   href: string;
   editing?: boolean;
   className?: string;
+  onClick?: React.MouseEventHandler<HTMLAnchorElement>;
   children: ReactNode;
 }) => (
   <a
     className={className}
     href={editing ? undefined : href || "#"}
     tabIndex={editing ? -1 : undefined}
+    onClick={onClick}
   >
     {children}
   </a>
@@ -102,17 +105,20 @@ export const Cta = ({
   variant = "primary",
   className,
   editing,
+  onClick,
   children,
 }: {
   href: string;
   variant?: "primary" | "secondary" | "light" | "on-ink";
   className?: string;
   editing?: boolean;
+  onClick?: React.MouseEventHandler<HTMLAnchorElement>;
   children: ReactNode;
 }) => (
   <Link
     href={href}
     editing={editing}
+    onClick={onClick}
     className={["st-btn", `st-btn--${variant}`, className || ""]
       .filter(Boolean)
       .join(" ")}

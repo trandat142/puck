@@ -335,8 +335,8 @@ export const ExperienceCatalog: ComponentConfig<ExperienceCatalogProps> = {
       },
       {
         category: "Lớp chì cơ bản",
-        title: "Bướm",
-        description: "Tác phẩm của học viên trong lớp chì cơ bản.",
+        title: "Mùa thu",
+        description: "Tác phẩm mùa thu của học viên trong lớp chì cơ bản.",
         image1: "/student-art-3.png",
         image2: "",
         image3: "",

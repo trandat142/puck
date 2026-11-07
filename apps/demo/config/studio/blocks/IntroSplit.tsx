@@ -36,7 +36,7 @@ export const IntroSplit: ComponentConfig<IntroSplitProps> = {
     anchor: "",
     headline: "Học vẽ từ nét cọ đầu tiên, cùng một nhóm nhỏ",
     lede: "Khóa hội họa nền tảng và workshop cuối tuần cho người lớn và trẻ từ 8 tuổi. Dụng cụ đầy đủ, không cần kinh nghiệm. Lớp nhỏ không quá tám học viên để giảng viên theo sát từng nét vẽ của bạn. Sau mỗi khóa, bạn sẽ mang về ít nhất một bức tranh tự tay hoàn thiện.",
-    primaryLabel: "Đặt chỗ",
+    primaryLabel: "",
     primaryHref: "#dang-ky",
     secondaryLabel: "Xem lịch xưởng",
     secondaryHref: "#ghe-tham",

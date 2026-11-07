@@ -107,7 +107,7 @@ export const ExperienceCatalogClient = (
                   {activeCourse.price && (
                     <div>
                       <dt>Học phí</dt>
-                      <dd>{activeCourse.price}</dd>
+                      <dd className="st-courses__price">{activeCourse.price}</dd>
                     </div>
                   )}
                 </dl>
