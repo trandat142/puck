@@ -33,4 +33,11 @@ yarn-error.log*
 # vercel
 .vercel
 
+# typescript incremental build info
+*.tsbuildinfo
+
+# local JSON page store, uploads and lead capture
+/.data/*
+!/.data/pages.json
+
 database.json

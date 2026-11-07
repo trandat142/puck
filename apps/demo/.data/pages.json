@@ -1,0 +1,435 @@
+{
+  "/": {
+    "root": {
+      "props": {
+        "title": "Xưởng Mây — Học vẽ cho người mới bắt đầu",
+        "description": "Khóa hội họa nền tảng & workshop nghệ thuật cho người lớn tại Hà Nội. Tám buổi, sĩ số tám, dụng cụ đầy đủ, không cần kinh nghiệm."
+      }
+    },
+    "content": [
+      {
+        "type": "AnnouncementBar",
+        "props": {
+          "enabled": true,
+          "text": "Khai giảng 12/11 · Còn 3 chỗ",
+          "linkLabel": "Giữ chỗ",
+          "href": "#dang-ky",
+          "id": "AnnouncementBar-seed"
+        }
+      },
+      {
+        "type": "SiteHeader",
+        "props": {
+          "brand": "Xưởng Mây",
+          "brandSuffix": "Hà Nội",
+          "brandHref": "#top",
+          "sticky": false,
+          "nav": [
+            {
+              "label": "Khám phá",
+              "href": "#trai-nghiem"
+            },
+            {
+              "label": "Về xưởng",
+              "href": "#ghe-tham"
+            },
+            {
+              "label": "Kỷ niệm",
+              "href": "#cong-dong"
+            },
+            {
+              "label": "Hỏi đáp",
+              "href": "#hoi-dap"
+            }
+          ],
+          "ctaLabel": "Đăng ký",
+          "ctaHref": "#dang-ky",
+          "id": "SiteHeader-seed"
+        }
+      },
+      {
+        "type": "Hero",
+        "props": {
+          "anchor": "",
+          "eyebrow": "Xưởng vẽ Mây · Hà Nội",
+          "title": "Cầm cọ. Chạm vào sắc màu.",
+          "accent": "Mang câu chuyện về nhà.",
+          "lede": "Khóa hội họa nền tảng & workshop nghệ thuật cho người lớn. Tám buổi, sĩ số tám, dụng cụ đầy đủ, không cần kinh nghiệm.",
+          "primaryLabel": "Khám phá các trải nghiệm",
+          "primaryHref": "#trai-nghiem",
+          "secondaryLabel": "Ghé thăm xưởng",
+          "secondaryHref": "#ghe-tham",
+          "image": "/hero-illustration.jpg",
+          "imageAlt": "Góc xưởng vẽ Mây Hà Nội",
+          "imageCaption": "Không gian xưởng vẽ Mây · Tây Hồ",
+          "ticketLabel": "Khai giảng",
+          "ticketValue": "12.11 · còn 3 chỗ",
+          "id": "Hero-seed"
+        }
+      },
+      {
+        "type": "ValueStrip",
+        "props": {
+          "anchor": "",
+          "items": [
+            {
+              "icon": "Palette",
+              "title": "SÁNG TẠO",
+              "description": "Tự tay hoàn thiện tác phẩm từ nét cọ đầu tiên"
+            },
+            {
+              "icon": "Users",
+              "title": "KẾT NỐI",
+              "description": "Không gian nhóm nhỏ ấm cúng, thân tình"
+            },
+            {
+              "icon": "Gift",
+              "title": "MANG VỀ",
+              "description": "Đóng khung tranh mang về làm kỷ niệm ngay sau buổi học"
+            }
+          ],
+          "id": "ValueStrip-seed"
+        }
+      },
+      {
+        "type": "ExperienceCatalog",
+        "props": {
+          "anchor": "trai-nghiem",
+          "eyebrow": "CÁC TRẢI NGHIỆM TẠI XƯỞNG",
+          "title": "Chọn một trải nghiệm và biến nó thành một phần ký ức Hà Nội",
+          "lede": "Mỗi buổi trải nghiệm được thiết kế trọn gói từ dụng cụ, màu vẽ cao cấp đến đóng khung tranh mang về.",
+          "categories": "Tất cả\nSơn dầu & Acrylic\nMàu nước\nWorkshop cuối tuần\nKhóa nền tảng",
+          "items": [
+            {
+              "category": "Sơn dầu & Acrylic",
+              "title": "Trải nghiệm Vẽ Tranh Sơn Dầu & Acrylic",
+              "description": "Tự tay pha màu, cảm nhận độ dày của từng vệt sơn dầu hoặc acrylic trên toan canvas. Mang về một bức tranh khổ 30×40 đóng khung trang trọng.",
+              "image1": "/hero-illustration.jpg",
+              "image2": "/hero-illustration.jpg",
+              "image3": "/hero-illustration.jpg",
+              "duration": "2.5 giờ",
+              "capacity": "4–8 người",
+              "price": "Từ 350.000 VNĐ",
+              "ctaLabel": "Chi tiết & Đặt chỗ",
+              "ctaHref": "#dang-ky"
+            },
+            {
+              "category": "Màu nước",
+              "title": "Trải nghiệm Màu Nước Trong Trẻo",
+              "description": "Kỹ thuật loang nước ướt trên ướt, kiểm soát sắc độ và vẽ phong cảnh phố cổ Hà Nội hoặc tĩnh vật hoa lá thanh khiết.",
+              "image1": "/hero-illustration.jpg",
+              "image2": "/hero-illustration.jpg",
+              "image3": "/hero-illustration.jpg",
+              "duration": "2 giờ",
+              "capacity": "4–8 người",
+              "price": "Từ 280.000 VNĐ",
+              "ctaLabel": "Chi tiết & Đặt chỗ",
+              "ctaHref": "#dang-ky"
+            },
+            {
+              "category": "Workshop cuối tuần",
+              "title": "Workshop Cuối Tuần: Vẽ Nón Lá & Quạt Giấy",
+              "description": "Sáng tạo hoa văn truyền thống trên chất liệu nón lá làng Chuông hoặc quạt giấy Chàng Sơn. Món quà kỷ niệm mang đậm dấu ấn Hà thành.",
+              "image1": "/hero-illustration.jpg",
+              "image2": "/hero-illustration.jpg",
+              "image3": "/hero-illustration.jpg",
+              "duration": "2 giờ",
+              "capacity": "6–10 người",
+              "price": "Từ 250.000 VNĐ",
+              "ctaLabel": "Chi tiết & Đặt chỗ",
+              "ctaHref": "#dang-ky"
+            },
+            {
+              "category": "Khóa nền tảng",
+              "title": "Khóa Hội Họa Nền Tảng 8 Buổi",
+              "description": "Lộ trình bài bản từ phác thảo hình họa, giải phẫu ánh sáng đến làm chủ màu sắc. Dành cho người muốn tự tin sáng tác độc lập.",
+              "image1": "/hero-illustration.jpg",
+              "image2": "/hero-illustration.jpg",
+              "image3": "/hero-illustration.jpg",
+              "duration": "8 buổi (16h)",
+              "capacity": "Tối đa 8 người",
+              "price": "2.400.000 VNĐ",
+              "ctaLabel": "Chi tiết & Đặt chỗ",
+              "ctaHref": "#dang-ky"
+            }
+          ],
+          "id": "ExperienceCatalog-seed"
+        }
+      },
+      {
+        "type": "ScenicBanner",
+        "props": {
+          "anchor": "",
+          "bgImage": "/hero-illustration.jpg",
+          "title": "MỘT CÁCH SÁNG TẠO ĐỂ CHẬM LẠI GIỮA HÀ NỘI",
+          "description": "Gặp gỡ những người bạn mới, lắng nghe những câu chuyện đời thường và tạo nên một tác phẩm ý nghĩa mang về nhà.",
+          "badges": [
+            {
+              "icon": "Users",
+              "label": "Nhóm nhỏ 4–8 người"
+            },
+            {
+              "icon": "MapPin",
+              "label": "Xưởng vẽ Tây Hồ"
+            },
+            {
+              "icon": "Heart",
+              "label": "Dành cho người mới bắt đầu"
+            }
+          ],
+          "id": "ScenicBanner-seed"
+        }
+      },
+      {
+        "type": "VisitInfo",
+        "props": {
+          "anchor": "ghe-tham",
+          "title": "GHÉ THĂM XƯỞNG",
+          "items": [
+            {
+              "icon": "MapPin",
+              "label": "Địa chỉ",
+              "value": "28 ngõ 12 Tô Ngọc Vân, Tây Hồ, Hà Nội"
+            },
+            {
+              "icon": "Clock",
+              "label": "Giờ mở cửa",
+              "value": "Thứ Ba – Chủ Nhật · 9:00 – 18:00"
+            },
+            {
+              "icon": "Globe",
+              "label": "Ngôn ngữ",
+              "value": "Tiếng Việt · English"
+            },
+            {
+              "icon": "Mail",
+              "label": "Liên hệ",
+              "value": "xuongmay.art@gmail.com · 0912 xxx xxx"
+            }
+          ],
+          "ctaLabel": "Đặt lịch trải nghiệm",
+          "ctaHref": "#dang-ky",
+          "note": "Chọn trải nghiệm và ngày phù hợp. Xưởng sẽ liên hệ xác nhận trong vòng 24 giờ.",
+          "id": "VisitInfo-seed"
+        }
+      },
+      {
+        "type": "LeadForm",
+        "props": {
+          "anchor": "dang-ky",
+          "eyebrow": "Đăng ký",
+          "title": "Giữ một chỗ trong lớp tới.",
+          "lede": "Điền thông tin, xưởng sẽ gọi lại trong vòng một ngày làm việc để xác nhận lịch và gửi hướng dẫn chuẩn bị.",
+          "bullets": "Tư vấn miễn phí, không chèo kéo\nGiữ chỗ 48 giờ trước khi cần đóng phí\nCó thể đổi sang lớp khác một lần",
+          "submitLabel": "Gửi đăng ký",
+          "note": "Xưởng chỉ dùng thông tin để liên hệ về khóa học.",
+          "successTitle": "Đã nhận đăng ký.",
+          "successText": "Cảm ơn bạn. Xưởng sẽ gọi lại trong vòng một ngày làm việc. Nếu cần gấp, nhắn Zalo cho xưởng.",
+          "fields": [
+            {
+              "label": "Họ và tên",
+              "name": "name",
+              "type": "text",
+              "required": true,
+              "placeholder": "Nguyễn An",
+              "options": ""
+            },
+            {
+              "label": "Số điện thoại",
+              "name": "phone",
+              "type": "tel",
+              "required": true,
+              "placeholder": "09xx xxx xxx",
+              "options": ""
+            },
+            {
+              "label": "Email",
+              "name": "email",
+              "type": "email",
+              "required": false,
+              "placeholder": "ban@email.com",
+              "options": ""
+            },
+            {
+              "label": "Khóa quan tâm",
+              "name": "course",
+              "type": "select",
+              "required": true,
+              "placeholder": "Chọn trải nghiệm / khóa học",
+              "options": "Sơn dầu & Acrylic · 2.5 giờ\nMàu nước · 2 giờ\nWorkshop cuối tuần: Nón lá & Quạt giấy\nKhóa nền tảng · 8 buổi"
+            },
+            {
+              "label": "Bạn muốn bắt đầu khi nào?",
+              "name": "note",
+              "type": "textarea",
+              "required": false,
+              "placeholder": "Ví dụ: tối thứ Ba hoặc cuối tuần",
+              "options": ""
+            }
+          ],
+          "id": "LeadForm-seed"
+        }
+      },
+      {
+        "type": "CommunityShare",
+        "props": {
+          "anchor": "cong-dong",
+          "title": "TỪNG ĐẾN VỚI XƯỞNG MÂY?",
+          "description": "Hãy chia sẻ cảm nhận và hình ảnh về buổi vẽ của bạn. Mỗi câu chuyện đều giúp xưởng hoàn thiện hơn mỗi ngày.",
+          "photo1": "/hero-illustration.jpg",
+          "photo2": "/hero-illustration.jpg",
+          "photo3": "/hero-illustration.jpg",
+          "photo4": "/hero-illustration.jpg",
+          "ctaLabel": "Chia sẻ cảm nhận của bạn",
+          "ctaHref": "#dang-ky",
+          "socials": [
+            {
+              "label": "Instagram",
+              "href": "https://instagram.com",
+              "icon": "Instagram"
+            },
+            {
+              "label": "Facebook",
+              "href": "https://facebook.com",
+              "icon": "Facebook"
+            },
+            {
+              "label": "TikTok",
+              "href": "https://tiktok.com",
+              "icon": "Share2"
+            },
+            {
+              "label": "Zalo",
+              "href": "https://zalo.me",
+              "icon": "MessageCircle"
+            }
+          ],
+          "id": "CommunityShare-seed"
+        }
+      },
+      {
+        "type": "Faq",
+        "props": {
+          "anchor": "hoi-dap",
+          "eyebrow": "Hỏi đáp",
+          "title": "Những điều hay được hỏi.",
+          "lede": "Chưa thấy câu trả lời? Nhắn Zalo cho xưởng, thường trả lời trong ngày.",
+          "items": [
+            {
+              "question": "Tôi chưa từng vẽ, có học được không?",
+              "answer": "Đây là lớp dành cho người bắt đầu. Bạn không cần biết pha màu hay dựng hình trước. Buổi đầu tiên bắt đầu từ cách cầm cọ và cách đo tỉ lệ."
+            },
+            {
+              "question": "Tôi bận, có thể học bù không?",
+              "answer": "Gói Nền tảng được học bù 1 buổi trong cùng khóa nếu báo trước 24 giờ. Gói Chuyên sâu linh hoạt chọn lịch từng tuần."
+            },
+            {
+              "question": "Học phí đã gồm dụng cụ chưa?",
+              "answer": "Đã gồm toa, màu, cọ và khung cơ bản tại xưởng. Bạn chỉ cần mang sổ ghi chép và quần áo có thể dính màu."
+            },
+            {
+              "question": "Có lớp cho trẻ em không?",
+              "answer": "Hiện xưởng chỉ nhận học viên từ 16 tuổi. Lớp thiếu nhi sẽ mở vào năm sau, bạn có thể để lại email để nhận thông báo."
+            },
+            {
+              "question": "Hủy khóa thì có được hoàn tiền?",
+              "answer": "Hoàn 100% nếu báo trước 7 ngày khai giảng, 50% nếu báo trước 48 giờ. Sau khi khóa bắt đầu, xưởng giữ học phí và hỗ trợ chuyển sang khóa sau."
+            }
+          ],
+          "id": "Faq-seed"
+        }
+      },
+      {
+        "type": "SiteFooter",
+        "props": {
+          "brand": "Xưởng Mây",
+          "tagline": "Lớp hội họa nền tảng cho người lớn, mở tại Hà Nội từ 2019. Sĩ số nhỏ, dụng cụ đầy đủ, không cần kinh nghiệm.",
+          "columns": [
+            {
+              "title": "Khóa học",
+              "links": [
+                {
+                  "label": "Sơn dầu & Acrylic",
+                  "href": "#trai-nghiem"
+                },
+                {
+                  "label": "Màu nước trong trẻo",
+                  "href": "#trai-nghiem"
+                },
+                {
+                  "label": "Workshop cuối tuần",
+                  "href": "#trai-nghiem"
+                },
+                {
+                  "label": "Khóa nền tảng · 8 buổi",
+                  "href": "#trai-nghiem"
+                }
+              ]
+            },
+            {
+              "title": "Xưởng",
+              "links": [
+                {
+                  "label": "Về xưởng vẽ",
+                  "href": "#ghe-tham"
+                },
+                {
+                  "label": "Kỷ niệm học viên",
+                  "href": "#cong-dong"
+                },
+                {
+                  "label": "Hỏi đáp",
+                  "href": "#hoi-dap"
+                },
+                {
+                  "label": "Liên hệ đặt lịch",
+                  "href": "#dang-ky"
+                }
+              ]
+            },
+            {
+              "title": "Ghé xưởng",
+              "links": [
+                {
+                  "label": "Zalo",
+                  "href": "https://zalo.me"
+                },
+                {
+                  "label": "Instagram",
+                  "href": "https://instagram.com"
+                },
+                {
+                  "label": "Facebook",
+                  "href": "https://facebook.com"
+                },
+                {
+                  "label": "Google Maps",
+                  "href": "https://maps.google.com"
+                }
+              ]
+            }
+          ],
+          "address": "28 ngõ 12 Tô Ngọc Vân, Tây Hồ, Hà Nội",
+          "hours": "Thứ Ba – Chủ Nhật · 9:00 – 18:00",
+          "socials": [
+            {
+              "label": "Zalo",
+              "href": "https://zalo.me"
+            },
+            {
+              "label": "Instagram",
+              "href": "https://instagram.com"
+            },
+            {
+              "label": "Facebook",
+              "href": "https://facebook.com"
+            }
+          ],
+          "copyright": "© 2026 Xưởng Mây · Điều khoản & Chính sách",
+          "id": "SiteFooter-seed"
+        }
+      }
+    ],
+    "zones": {}
+  }
+}
