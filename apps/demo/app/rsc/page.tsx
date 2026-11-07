@@ -1,29 +1,28 @@
 import { Metadata } from "next";
 import config from "../../config/server";
-import { initialData } from "../../config/initial-data";
-import { Components, RootProps } from "../../config/types";
+import { homeData } from "../../config/studio/initial-data";
+import { Components, RootProps } from "../../config/studio/types";
 
 import { Config } from "@/core";
 import { Render, resolveAllData } from "@/core/bundle/rsc";
 
-// NB This is only necessary for this demo app, as the `@/core/bundle/rsc` path does not resolve to dist but the type for Config does
-// This will be resolved once the RSC package is merged with the regular package after DropZone support is dropped
+// NB This demo route renders a Puck page fully on the server. It exists to
+// verify the studio blocks work without a client bundle.
 const conf = config as unknown as Config;
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: initialData["/"].root.title,
+    title: homeData.root.props?.title,
   };
 }
 
 export default async function Page() {
-  const data = initialData["/"];
   const metadata = {
     example: "Hello, world",
   };
 
   const resolvedData = await resolveAllData<Components, RootProps>(
-    data,
+    homeData,
     conf,
     metadata
   );

@@ -1,88 +1,12 @@
 import React from "react";
 import type { ComponentConfig } from "@/core/types";
-import {
-  Award,
-  Brush,
-  Coffee,
-  Compass,
-  Feather,
-  Gift,
-  Heart,
-  Palette,
-  ShieldCheck,
-  Smile,
-  Sparkles,
-  Star,
-  Sun,
-  Users,
-  type LucideIcon,
-} from "lucide-react";
-import * as LucideIcons from "lucide-react";
 import { Section } from "../components";
-
-const ICON_MAP: Record<string, LucideIcon> = {
-  Palette,
-  Users,
-  Gift,
-  Sparkles,
-  Heart,
-  Brush,
-  Star,
-  Coffee,
-  Feather,
-  Sun,
-  Award,
-  ShieldCheck,
-  Smile,
-  Compass,
-};
-
-function resolveIcon(name?: string): LucideIcon {
-  if (!name) return Sparkles;
-
-  if (ICON_MAP[name]) {
-    return ICON_MAP[name];
-  }
-
-  const pascalName = name
-    .split(/[-_\s]+/)
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase())
-    .join("");
-
-  if (ICON_MAP[pascalName]) {
-    return ICON_MAP[pascalName];
-  }
-
-  const anyIcons = LucideIcons as unknown as Record<
-    string,
-    LucideIcon | undefined
-  >;
-  const dynamicIcon = anyIcons[pascalName] || anyIcons[name];
-  if (
-    dynamicIcon &&
-    (typeof dynamicIcon === "function" || typeof dynamicIcon === "object")
-  ) {
-    return dynamicIcon;
-  }
-
-  return Sparkles;
-}
+import { resolveLucideIcon } from "../icons";
 
 const ValueIcon = ({ icon }: { icon?: string }) => {
-  if (icon && icon.trim().startsWith("<svg")) {
-    return (
-      <span
-        className="st-value-strip__icon"
-        aria-hidden="true"
-        dangerouslySetInnerHTML={{ __html: icon }}
-      />
-    );
-  }
-
-  const IconComponent = resolveIcon(icon);
   return (
     <span className="st-value-strip__icon" aria-hidden="true">
-      <IconComponent size={22} strokeWidth={1.75} />
+      {resolveLucideIcon(icon, "Sparkles", { size: 22, strokeWidth: 1.75 })}
     </span>
   );
 };

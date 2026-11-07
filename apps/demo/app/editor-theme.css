@@ -1,0 +1,52 @@
+/*
+ * Studio palette for the Puck chrome, so the editor does not look like a
+ * different product from the page it edits.
+ *
+ * Uses a double `:root` selector so it wins over the dark-mode block in
+ * styles.css regardless of stylesheet order.
+ */
+:root:root {
+  --puck-color-surface: #fffdf6;
+  --puck-color-surface-subtle: #f6f5e9;
+  --puck-color-surface-muted: #eceadb;
+  --puck-color-surface-inverse: #3c3d30;
+
+  --puck-color-border: #d9d7c2;
+  --puck-color-border-hover: #b6b49b;
+  --puck-color-border-muted: #e4e2d2;
+  --puck-color-border-inverse: #55563f;
+
+  --puck-color-text: #3c3d30;
+  --puck-color-text-secondary: #55563f;
+  --puck-color-text-muted: #6f705c;
+  --puck-color-text-subtle: #8a8b76;
+  --puck-color-text-inverse: #f6f5e9;
+  --puck-opacity-text-inverse: 0.8;
+
+  --puck-color-interactive: #2f4b8f;
+  --puck-color-interactive-hover: #263d75;
+  --puck-color-interactive-active: #1e315e;
+  --puck-color-interactive-subtle: #e6e9dd;
+  --puck-color-interactive-soft: #eef0e3;
+  --puck-color-interactive-soft-hover: #e7ead9;
+  --puck-color-interactive-neutral-hover: #efeee0;
+  --puck-color-interactive-inverse-hover: #55563f;
+  --puck-color-interactive-inverse-active: #2f4b8f;
+
+  --puck-color-focus-ring: #2f4b8f;
+  --puck-color-selection-bg: rgba(47, 75, 143, 0.12);
+  --puck-color-selection-border: #2f4b8f;
+  --puck-color-line-placeholder: #a4ad68;
+  --puck-color-highlight: #a4ad68;
+
+  --puck-color-bg-disabled: #eceadb;
+  --puck-color-text-disabled: #a3a48f;
+  --puck-color-overlay-backdrop: rgba(60, 61, 48, 0.75);
+
+  --puck-button-primary-color-text: #f6f5e9;
+  --puck-field-checkbox-color-check: #f6f5e9;
+
+  --puck-radius-s: 1px;
+  --puck-radius-m: 2px;
+  --puck-radius-l: 3px;
+}

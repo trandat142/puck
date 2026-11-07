@@ -178,7 +178,7 @@ export const ExperienceCatalogClient = (
                           </span>
                         )}
                         <Cta
-                          href={item.ctaHref || "#dat-cho"}
+                          href={item.ctaHref || "#dang-ky"}
                           variant="primary"
                           className="st-btn--accent"
                           editing={isEditing}

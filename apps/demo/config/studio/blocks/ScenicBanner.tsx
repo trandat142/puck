@@ -1,77 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
 import React from "react";
 import type { ComponentConfig, CustomField } from "@/core/types";
-import {
-  Award,
-  Brush,
-  Clock,
-  Coffee,
-  Compass,
-  Feather,
-  Gift,
-  Heart,
-  MapPin,
-  Palette,
-  ShieldCheck,
-  Smile,
-  Sparkles,
-  Star,
-  Sun,
-  Users,
-  type LucideIcon,
-} from "lucide-react";
-import * as LucideIcons from "lucide-react";
 import { imageField } from "../fields/imageField";
-
-const ICON_MAP: Record<string, LucideIcon> = {
-  Users,
-  MapPin,
-  Heart,
-  Sparkles,
-  Palette,
-  Brush,
-  Gift,
-  Star,
-  Coffee,
-  Feather,
-  Sun,
-  Award,
-  ShieldCheck,
-  Smile,
-  Compass,
-  Clock,
-};
-
-function resolveIcon(name?: string): LucideIcon {
-  if (!name) return Sparkles;
-
-  if (ICON_MAP[name]) {
-    return ICON_MAP[name];
-  }
-
-  const pascalName = name
-    .split(/[-_\s]+/)
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase())
-    .join("");
-
-  if (ICON_MAP[pascalName]) {
-    return ICON_MAP[pascalName];
-  }
-
-  const anyIcons = LucideIcons as unknown as Record<
-    string,
-    LucideIcon | undefined
-  >;
-  const dynamicIcon = anyIcons[pascalName] || anyIcons[name];
-  if (
-    dynamicIcon &&
-    (typeof dynamicIcon === "function" || typeof dynamicIcon === "object")
-  ) {
-    return dynamicIcon;
-  }
-
-  return Sparkles;
-}
+import { resolveLucideIcon } from "../icons";
 
 export type ScenicBadge = {
   icon?: string;
@@ -147,30 +78,20 @@ export const ScenicBanner: ComponentConfig<ScenicBannerProps> = {
         <div className="st-scenic__badges">
           <div className="st-wrap">
             <div className="st-scenic__badges-inner">
-              {badges.map((badge, index) => {
-                const isSvg =
-                  badge.icon && badge.icon.trim().startsWith("<svg");
-                const IconComponent = resolveIcon(badge.icon);
-
-                return (
-                  <div
-                    key={`${badge.label || "badge"}-${index}`}
-                    className="st-scenic__badge-item"
-                  >
-                    <span className="st-scenic__badge-icon" aria-hidden="true">
-                      {isSvg ? (
-                        <span
-                          dangerouslySetInnerHTML={{ __html: badge.icon! }}
-                          style={{ display: "inline-flex" }}
-                        />
-                      ) : (
-                        <IconComponent size={16} strokeWidth={2} />
-                      )}
-                    </span>
-                    <span>{badge.label}</span>
-                  </div>
-                );
-              })}
+              {badges.map((badge, index) => (
+                <div
+                  key={`${badge.label || "badge"}-${index}`}
+                  className="st-scenic__badge-item"
+                >
+                  <span className="st-scenic__badge-icon" aria-hidden="true">
+                    {resolveLucideIcon(badge.icon, "Sparkles", {
+                      size: 16,
+                      strokeWidth: 2,
+                    })}
+                  </span>
+                  <span>{badge.label}</span>
+                </div>
+              ))}
             </div>
           </div>
         </div>

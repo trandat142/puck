@@ -1,80 +1,12 @@
 import React from "react";
 import type { ComponentConfig } from "@/core/types";
-import {
-  Calendar,
-  Clock,
-  Compass,
-  Globe,
-  Heart,
-  Mail,
-  MapPin,
-  MessageCircle,
-  Phone,
-  Sparkles,
-  type LucideIcon,
-} from "lucide-react";
-import * as LucideIcons from "lucide-react";
 import { Cta, Section } from "../components";
-
-const ICON_MAP: Record<string, LucideIcon> = {
-  MapPin,
-  Clock,
-  Globe,
-  Mail,
-  Phone,
-  Sparkles,
-  Calendar,
-  Compass,
-  Heart,
-  MessageCircle,
-};
-
-function resolveIcon(name?: string): LucideIcon {
-  if (!name) return MapPin;
-
-  if (ICON_MAP[name]) {
-    return ICON_MAP[name];
-  }
-
-  const pascalName = name
-    .split(/[-_\s]+/)
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase())
-    .join("");
-
-  if (ICON_MAP[pascalName]) {
-    return ICON_MAP[pascalName];
-  }
-
-  const anyIcons = LucideIcons as unknown as Record<
-    string,
-    LucideIcon | undefined
-  >;
-  const dynamicIcon = anyIcons[pascalName] || anyIcons[name];
-  if (
-    dynamicIcon &&
-    (typeof dynamicIcon === "function" || typeof dynamicIcon === "object")
-  ) {
-    return dynamicIcon;
-  }
-
-  return MapPin;
-}
+import { resolveLucideIcon } from "../icons";
 
 const VisitIcon = ({ icon }: { icon?: string }) => {
-  if (icon && icon.trim().startsWith("<svg")) {
-    return (
-      <span
-        className="st-visit-card__icon"
-        aria-hidden="true"
-        dangerouslySetInnerHTML={{ __html: icon }}
-      />
-    );
-  }
-
-  const IconComponent = resolveIcon(icon);
   return (
     <span className="st-visit-card__icon" aria-hidden="true">
-      <IconComponent size={16} strokeWidth={1.75} />
+      {resolveLucideIcon(icon, "MapPin", { size: 16, strokeWidth: 1.75 })}
     </span>
   );
 };
@@ -147,7 +79,7 @@ export const VisitInfo: ComponentConfig<VisitInfoProps> = {
       },
     ],
     ctaLabel: "Đặt lịch trải nghiệm",
-    ctaHref: "#dat-cho",
+    ctaHref: "#dang-ky",
     note: "Chọn trải nghiệm và ngày phù hợp. Xưởng sẽ liên hệ xác nhận trong vòng 24 giờ.",
   },
   render: ({

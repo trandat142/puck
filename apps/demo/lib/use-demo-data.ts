@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import config, { componentKey } from "../config";
-import { getInitialData, initialData } from "../config/initial-data";
+import { getInitialData, initialData } from "../config/studio/initial-data";
 import { Metadata, resolveAllData } from "@/core";
-import { Components, UserData } from "../config/types";
-import { RootProps } from "../config/root";
+import { Components, UserData } from "../config/studio/types";
+import { RootProps } from "../config/studio/root";
 
 const isBrowser = typeof window !== "undefined";
 

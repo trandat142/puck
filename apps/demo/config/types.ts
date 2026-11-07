@@ -10,11 +10,11 @@ import { StatsProps } from "./blocks/Stats";
 import { TemplateProps } from "./blocks/Template";
 import { TextProps } from "./blocks/Text";
 import { SpaceProps } from "./blocks/Space";
-
-import { RootProps } from "./root";
 import { RichTextProps } from "./blocks/RichText";
 
-export type { RootProps } from "./root";
+// These types describe the original Puck demo blocks, kept for reference.
+// The live page config lives in ./studio/types.ts.
+export type RootProps = { title?: string };
 
 export type Components = {
   Button: ButtonProps;

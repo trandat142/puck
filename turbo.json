@@ -8,7 +8,10 @@
     "NEXT_PUBLIC_IS_CANARY",
     "VERCEL_GIT_COMMIT_REF",
     "NEXT_PUBLIC_BASE_URL",
-    "NODE_ENV"
+    "NODE_ENV",
+    "PUCK_EDITOR_PASSWORD",
+    "PUCK_EDITOR_USERNAME",
+    "PUCK_DATA_DIR"
   ],
   "tasks": {
     "build": {

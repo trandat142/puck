@@ -53,7 +53,7 @@ export const ExperienceCatalog: ComponentConfig<ExperienceCatalogProps> = {
         capacity: "4–8 người",
         price: "Từ 350.000 VNĐ",
         ctaLabel: "Chi tiết & Đặt chỗ",
-        ctaHref: "#dat-cho",
+        ctaHref: "#dang-ky",
       },
       arrayFields: {
         category: {
@@ -121,7 +121,7 @@ export const ExperienceCatalog: ComponentConfig<ExperienceCatalogProps> = {
         capacity: "4–8 người",
         price: "Từ 350.000 VNĐ",
         ctaLabel: "Chi tiết & Đặt chỗ",
-        ctaHref: "#dat-cho",
+        ctaHref: "#dang-ky",
       },
       {
         category: "Màu nước",
@@ -135,7 +135,7 @@ export const ExperienceCatalog: ComponentConfig<ExperienceCatalogProps> = {
         capacity: "4–8 người",
         price: "Từ 280.000 VNĐ",
         ctaLabel: "Chi tiết & Đặt chỗ",
-        ctaHref: "#dat-cho",
+        ctaHref: "#dang-ky",
       },
       {
         category: "Workshop cuối tuần",
@@ -149,7 +149,7 @@ export const ExperienceCatalog: ComponentConfig<ExperienceCatalogProps> = {
         capacity: "6–10 người",
         price: "Từ 250.000 VNĐ",
         ctaLabel: "Chi tiết & Đặt chỗ",
-        ctaHref: "#dat-cho",
+        ctaHref: "#dang-ky",
       },
       {
         category: "Khóa nền tảng",
@@ -163,7 +163,7 @@ export const ExperienceCatalog: ComponentConfig<ExperienceCatalogProps> = {
         capacity: "Tối đa 8 người",
         price: "2.400.000 VNĐ",
         ctaLabel: "Chi tiết & Đặt chỗ",
-        ctaHref: "#dat-cho",
+        ctaHref: "#dang-ky",
       },
     ],
   },

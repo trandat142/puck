@@ -3,31 +3,15 @@
 
 "use client";
 
-import {
-  ActionBar,
-  AutoField,
-  Button,
-  Data,
-  FieldLabel,
-  Puck,
-  Render,
-  useGetPuck,
-} from "@/core";
+import { ActionBar, Button, Data, Puck, Render, useGetPuck } from "@/core";
 import { HeadingAnalyzer } from "@/plugin-heading-analyzer/src/HeadingAnalyzer";
 import config from "../../../config";
-import { UserConfig } from "../../../config/types";
+import { UserConfig } from "../../../config/studio/types";
 import { useDemoData } from "../../../lib/use-demo-data";
 import { IconButton, createUsePuck } from "@/core";
 import { ReactNode, useEffect, useRef, useState } from "react";
 import { Drawer } from "@/core/components/Drawer";
-import {
-  ChevronUp,
-  ChevronDown,
-  Globe,
-  Lock,
-  Unlock,
-  Type,
-} from "lucide-react";
+import { ChevronUp, ChevronDown, Globe, Lock, Unlock } from "lucide-react";
 
 const usePuck = createUsePuck<UserConfig>();
 
@@ -402,22 +386,6 @@ export function Client({ path, isEdit }: { path: string; isEdit: boolean }) {
           lockable: true,
         }}
         overrides={{
-          fieldTypes: {
-            userField: ({ readOnly, field, name, value, onChange }) => (
-              <FieldLabel
-                label={field.label || name}
-                readOnly={readOnly}
-                icon={<Type size={16} />}
-              >
-                <AutoField
-                  readOnly={readOnly}
-                  field={{ type: "text" }}
-                  onChange={onChange}
-                  value={value}
-                />
-              </FieldLabel>
-            ),
-          },
           outline: ({ children }) => (
             <div style={{ padding: 16 }}>{children}</div>
           ),

@@ -20,7 +20,7 @@ async function createComponent<T extends keyof Components>(
   return {
     type: component,
     props: {
-      ...config.components[component].defaultProps,
+      ...(config.components as any)[component]?.defaultProps,
       ...props,
     },
   } as ComponentDataOptionalId<Components[T]>;

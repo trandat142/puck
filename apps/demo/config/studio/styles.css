@@ -1,9 +1,8 @@
 /*
  * Xưởng Mây — visual language for the studio landing page.
  *
- * Palette and type are taken from the studio's existing print identity:
- * a warm paper cream, olive-black ink, a sage accent used for strips and
- * chips, and one painter's ultramarine reserved for prices and links.
+ * Warm Blush & Editorial Studio palette:
+ * warm cream canvas #FAF7F2, rosewood accent #B88280, charcoal ink #36332E.
  *
  * Fonts are loaded through `next/font` in `fonts.ts`; the family variables are
  * set on the page wrapper by `root.tsx`.

@@ -1,80 +1,12 @@
 /* eslint-disable @next/next/no-img-element */
 import React from "react";
 import type { ComponentConfig, CustomField } from "@/core/types";
-import {
-  Facebook,
-  Globe,
-  Instagram,
-  Mail,
-  MessageCircle,
-  Phone,
-  Send,
-  Share2,
-  Twitter,
-  Youtube,
-  type LucideIcon,
-} from "lucide-react";
-import * as LucideIcons from "lucide-react";
 import { Cta, Link, Section } from "../components";
 import { imageField } from "../fields/imageField";
-
-const ICON_MAP: Record<string, LucideIcon> = {
-  Instagram,
-  Facebook,
-  Share2,
-  MessageCircle,
-  Globe,
-  Youtube,
-  Twitter,
-  Send,
-  Phone,
-  Mail,
-};
-
-function resolveSocialIcon(name?: string): LucideIcon {
-  if (!name) return Share2;
-
-  if (ICON_MAP[name]) {
-    return ICON_MAP[name];
-  }
-
-  const pascalName = name
-    .split(/[-_\s]+/)
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase())
-    .join("");
-
-  if (ICON_MAP[pascalName]) {
-    return ICON_MAP[pascalName];
-  }
-
-  const anyIcons = LucideIcons as unknown as Record<
-    string,
-    LucideIcon | undefined
-  >;
-  const dynamicIcon = anyIcons[pascalName] || anyIcons[name];
-  if (
-    dynamicIcon &&
-    (typeof dynamicIcon === "function" || typeof dynamicIcon === "object")
-  ) {
-    return dynamicIcon;
-  }
-
-  return Share2;
-}
+import { resolveLucideIcon } from "../icons";
 
 const SocialIcon = ({ icon }: { icon?: string }) => {
-  if (icon && icon.trim().startsWith("<svg")) {
-    return (
-      <span
-        aria-hidden="true"
-        style={{ display: "inline-flex", width: 14, height: 14 }}
-        dangerouslySetInnerHTML={{ __html: icon }}
-      />
-    );
-  }
-
-  const IconComponent = resolveSocialIcon(icon);
-  return <IconComponent size={14} strokeWidth={1.75} aria-hidden="true" />;
+  return resolveLucideIcon(icon, "Share2", { size: 14, strokeWidth: 1.75 });
 };
 
 export type CommunitySocial = {
@@ -135,7 +67,7 @@ export const CommunityShare: ComponentConfig<CommunityShareProps> = {
     photo3: "/hero-illustration.jpg",
     photo4: "/hero-illustration.jpg",
     ctaLabel: "Chia sẻ cảm nhận của bạn",
-    ctaHref: "#dat-cho",
+    ctaHref: "#dang-ky",
     socials: [
       { label: "Instagram", href: "https://instagram.com", icon: "Instagram" },
       { label: "Facebook", href: "https://facebook.com", icon: "Facebook" },

@@ -1,4 +1,5 @@
 import "./styles.css";
+import "./editor-theme.css";
 
 export default function RootLayout({
   children,
@@ -6,7 +7,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="vi">
       <head>
         {process.env.NEXT_PUBLIC_PLAUSIBLE_DATA_DOMAIN && (
           <script
