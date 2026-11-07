@@ -440,6 +440,14 @@
               "title": "Liên hệ",
               "links": [
                 {
+                  "label": "035 905 2044",
+                  "href": "tel:0359052044"
+                },
+                {
+                  "label": "ha264059@gmail.com",
+                  "href": "mailto:ha264059@gmail.com"
+                },
+                {
                   "label": "Zalo",
                   "href": "https://zalo.me"
                 },
@@ -449,7 +457,7 @@
                 },
                 {
                   "label": "Facebook",
-                  "href": "https://facebook.com"
+                  "href": "https://www.facebook.com/profile.php?id=61589888953093"
                 },
                 {
                   "label": "Google Maps",
@@ -458,7 +466,7 @@
               ]
             }
           ],
-          "address": "28 ngõ 12 Tô Ngọc Vân, Tây Hồ, Hà Nội",
+          "address": "51 Xô Viết Nghệ Tĩnh, Đà Nẵng, Việt Nam",
           "hours": "Thứ Ba – Chủ Nhật · 9:00 – 18:00",
           "socials": [
             {
@@ -471,7 +479,7 @@
             },
             {
               "label": "Facebook",
-              "href": "https://facebook.com"
+              "href": "https://www.facebook.com/profile.php?id=61589888953093"
             }
           ],
           "copyright": "© 2026 Mọ Studio · Điều khoản & Chính sách",
