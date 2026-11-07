@@ -100,7 +100,7 @@
           "lede": "Mỗi buổi trải nghiệm được thiết kế trọn gói từ dụng cụ, màu vẽ cao cấp đến đóng khung tranh mang về.",
           "columns": "1",
           "imageRatio": "3:4",
-          "categories": "Sơn dầu & Acrylic\nMàu nước\nWorkshop cuối tuần\nLỚP CHÌ CƠ BẢN",
+          "categories": "Sơn dầu & Acrylic\nMàu nước\nWorkshop cuối tuần\nLớp chì cơ bản",
           "items": [
             {
               "category": "Sơn dầu & Acrylic",
@@ -148,7 +148,7 @@
               "artist": "Lê Quốc Bảo"
             },
             {
-              "category": "LỚP CHÌ CƠ BẢN",
+              "category": "Lớp chì cơ bản",
               "title": "Khóa Hội Họa Nền Tảng 8 Buổi",
               "description": "Lộ trình bài bản từ phác thảo hình họa, giải phẫu ánh sáng đến làm chủ màu sắc. Dành cho người muốn tự tin sáng tác độc lập.",
               "image1": "/sketch-sculptures.jpg",
@@ -177,7 +177,7 @@
               "artist": "Hoàng Đức Minh"
             },
             {
-              "category": "LỚP CHÌ CƠ BẢN",
+              "category": "Lớp chì cơ bản",
               "title": "Tranh học viên 1",
               "description": "Tác phẩm của học viên trong khóa nền tảng.",
               "image1": "/student-art-1.png",
@@ -191,7 +191,7 @@
               "artist": "Vũ Khánh Vy"
             },
             {
-              "category": "LỚP CHÌ CƠ BẢN",
+              "category": "Lớp chì cơ bản",
               "title": "Tranh học viên 2",
               "description": "Tác phẩm của học viên trong khóa nền tảng.",
               "image1": "/student-art-2.png",
@@ -205,7 +205,7 @@
               "artist": "Đặng Gia Huy"
             },
             {
-              "category": "LỚP CHÌ CƠ BẢN",
+              "category": "Lớp chì cơ bản",
               "title": "Mùa thu",
               "description": "Tác phẩm của học viên: Mùa thu.",
               "image1": "/student-art-3.png",
@@ -219,7 +219,7 @@
               "artist": "Bùi Thảo Nhi"
             },
             {
-              "category": "LỚP CHÌ CƠ BẢN",
+              "category": "Lớp chì cơ bản",
               "title": "Tĩnh vật chì",
               "description": "Tác phẩm của học viên: tĩnh vật bằng chì.",
               "image1": "/student-art-4.png",
@@ -277,7 +277,7 @@
               "artist": ""
             },
             {
-              "category": "LỚP CHÌ CƠ BẢN",
+              "category": "Lớp chì cơ bản",
               "title": "Ngôi làng bên dòng sông",
               "description": "",
               "image1": "/student/lang-ben-song.jpg",
@@ -307,7 +307,7 @@
               "artist": ""
             },
             {
-              "category": "LỚP CHÌ CƠ BẢN",
+              "category": "Lớp chì cơ bản",
               "title": "Phác thảo than: đường rừng và mây",
               "description": "",
               "image1": "/student/than-duong-rung-may.jpg",
@@ -352,7 +352,7 @@
               "artist": ""
             },
             {
-              "category": "LỚP CHÌ CƠ BẢN",
+              "category": "Lớp chì cơ bản",
               "title": "Phác thảo đồi và những bóng người xa",
               "description": "",
               "image1": "/student/phac-thao-doi-nguoi-xa.jpg",
@@ -367,7 +367,7 @@
               "artist": ""
             },
             {
-              "category": "LỚP CHÌ CƠ BẢN",
+              "category": "Lớp chì cơ bản",
               "title": "Phác thảo nhà và đồi vùng quê",
               "description": "",
               "image1": "/student/phac-thao-nha-doi.jpg",
@@ -382,7 +382,7 @@
               "artist": ""
             },
             {
-              "category": "LỚP CHÌ CƠ BẢN",
+              "category": "Lớp chì cơ bản",
               "title": "Phác thảo cây và tán lá trong rừng",
               "description": "",
               "image1": "/student/phac-thao-cay-rung.jpg",
@@ -505,7 +505,7 @@
               "program": "Vẽ nón lá hoặc quạt giấy\nHọa tiết truyền thống\nMang về một món quà tự tay làm"
             },
             {
-              "name": "LỚP CHÌ CƠ BẢN",
+              "name": "Lớp chì cơ bản",
               "sessions": "8 buổi",
               "teacher": "Đội ngũ giảng viên Mọ Studio",
               "schedule": "Tự chọn lịch · 2–3 buổi/tuần",
