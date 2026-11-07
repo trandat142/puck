@@ -56,11 +56,11 @@ export const TeacherSlider: ComponentConfig<TeacherSliderProps> = {
   defaultProps: {
     anchor: "giao-vien",
     label: "ĐỘI NGŨ GIẢNG VIÊN",
-    lede: "Những người hướng dẫn bạn từ nét cọ đầu tiên đến khi tự tin vẽ một mình.",
+    lede: "Những người hướng dẫn bạn từ nét cọ đầu tiên đến khi tự tin vẽ một mình. Mỗi giảng viên đều có hồ sơ giảng dạy riêng, từ hội họa nền tảng đến màu nước và chân dung. Lớp nhỏ để mỗi học viên được góp ý trực tiếp trên từng bài vẽ.",
     items: [
       {
         name: "Lê Thu Mây",
-        role: "GIÁO VIÊN SÁNG LẬP",
+        role: "Giáo viên sáng lập",
         bio: "Tốt nghiệp MFA Painting tại Glasgow. Dẫn hơn 40 khóa nền tảng cho người lớn, tin rằng người mới bắt đầu cần một nhóm nhỏ và sự kiên nhẫn.",
         linkLabel: "",
         linkHref: "#giao-vien",
@@ -69,7 +69,7 @@ export const TeacherSlider: ComponentConfig<TeacherSliderProps> = {
       },
       {
         name: "Trần Minh Anh",
-        role: "GIÁO VIÊN MÀU NƯỚC",
+        role: "Giáo viên màu nước",
         bio: "Chuyên về màu nước và phong cảnh Hà Nội. Hướng dẫn học viên kiểm soát độ loang và giữ sự trong trẻo trong từng nét vẽ.",
         linkLabel: "",
         linkHref: "#giao-vien",
