@@ -23,6 +23,7 @@ export type CommunityShareProps = {
   photo2: string;
   photo3: string;
   photo4: string;
+  photoRatio?: "3:4" | "1:1" | "4:5" | "2:3";
   ctaLabel: string;
   ctaHref: string;
   socials: CommunitySocial[];
@@ -34,6 +35,16 @@ export const CommunityShare: ComponentConfig<CommunityShareProps> = {
     anchor: { type: "text", label: "Anchor id" },
     title: { type: "text", contentEditable: true, label: "Tiêu đề" },
     description: { type: "textarea", contentEditable: true, label: "Mô tả" },
+    photoRatio: {
+      type: "select",
+      label: "Tỉ lệ ảnh kỷ niệm",
+      options: [
+        { label: "3:4 (Dọc chuẩn Editorial)", value: "3:4" },
+        { label: "2:3 (Dọc cao)", value: "2:3" },
+        { label: "4:5 (Dọc vừa)", value: "4:5" },
+        { label: "1:1 (Vuông)", value: "1:1" },
+      ],
+    },
     photo1: imageField("Ảnh 1") as CustomField<any>,
     photo2: imageField("Ảnh 2") as CustomField<any>,
     photo3: imageField("Ảnh 3") as CustomField<any>,
@@ -66,6 +77,7 @@ export const CommunityShare: ComponentConfig<CommunityShareProps> = {
     photo2: "/hero-illustration.jpg",
     photo3: "/hero-illustration.jpg",
     photo4: "/hero-illustration.jpg",
+    photoRatio: "3:4",
     ctaLabel: "Chia sẻ cảm nhận của bạn",
     ctaHref: "#dang-ky",
     socials: [
@@ -83,15 +95,20 @@ export const CommunityShare: ComponentConfig<CommunityShareProps> = {
     photo2,
     photo3,
     photo4,
+    photoRatio = "3:4",
     ctaLabel,
     ctaHref,
     socials = [],
     puck,
   }) => {
     const photos = [photo1, photo2, photo3, photo4];
+    const ratioClass = `st-community--ratio-${(photoRatio || "3:4").replace(
+      ":",
+      "-"
+    )}`;
 
     return (
-      <Section id={anchor} className="st-community">
+      <Section id={anchor} className={`st-community ${ratioClass}`}>
         {(title || description) && (
           <div className="st-community__header">
             {title && <h2 className="st-community__title">{title}</h2>}

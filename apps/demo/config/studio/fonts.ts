@@ -1,25 +1,28 @@
-import { Be_Vietnam_Pro } from "next/font/google";
+import { Momo_Trust_Sans } from "next/font/google";
 
 /**
  * Typefaces must declare the `vietnamese` subset. Outfit (from the original
  * mock-up) only ships `latin` and `latin-ext`, so every Vietnamese diacritic
- * fell back to the system font mid-word.
+ * fell back to the system font mid-word. MoMo Trust Sans ships `vietnamese`,
+ * `latin-ext` and `latin`, so the whole page stays on one typeface.
  *
- * One superfamily covers both roles: Be Vietnam Pro is drawn for Vietnamese
- * and its 300–600 weights carry the page, while 400–500 keeps body copy
- * legible. Using a single loader also avoids two families competing for the
- * same glyphs.
+ * One superfamily covers both roles: the display face and the body face are
+ * the same family at different weights, which avoids two families competing
+ * for the same glyphs. Weights 300–600 match what the stylesheet actually
+ * uses, so no synthetic bold is ever needed.
  *
- * Italic is loaded explicitly because the hero uses `<em>` for its accent
- * phrase: a synthesised slant distorts Vietnamese tone marks.
+ * MoMo Trust Sans has no italic cut. The hero's accent phrase used to be a
+ * real italic; it now stays upright and leans on colour instead, because a
+ * synthesised slant skews Vietnamese tone marks. `font-synthesis: none` in
+ * `styles.css` stops the browser faking a slant for stray `<em>` markup.
  *
  * The variable is applied on the page wrapper (not `<html>`) so it resolves
  * inside the Puck editor iframe, which renders a detached document.
  */
-export const sans = Be_Vietnam_Pro({
-  subsets: ["latin", "vietnamese"],
+export const sans = Momo_Trust_Sans({
+  subsets: ["latin", "latin-ext", "vietnamese"],
   weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
+  style: "normal",
   variable: "--st-font-family",
   display: "swap",
 });

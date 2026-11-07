@@ -17,6 +17,7 @@ export type HeroProps = {
   image: string;
   imageAlt: string;
   imageCaption: string;
+  imageRatio?: "3:4" | "2:3" | "4:5" | "1:1";
   ticketLabel: string;
   ticketValue: string;
 };
@@ -40,6 +41,16 @@ export const Hero: ComponentConfig<HeroProps> = {
       contentEditable: true,
       label: "Chú thích ảnh",
     },
+    imageRatio: {
+      type: "select",
+      label: "Tỉ lệ ảnh hero",
+      options: [
+        { label: "3:4 (Dọc chuẩn)", value: "3:4" },
+        { label: "2:3 (Dọc cao)", value: "2:3" },
+        { label: "4:5 (Dọc vừa)", value: "4:5" },
+        { label: "1:1 (Vuông)", value: "1:1" },
+      ],
+    },
     ticketLabel: { type: "text", contentEditable: true, label: "Nhãn vé" },
     ticketValue: { type: "text", contentEditable: true, label: "Giá trị vé" },
   },
@@ -56,6 +67,7 @@ export const Hero: ComponentConfig<HeroProps> = {
     image: "/hero-illustration.jpg",
     imageAlt: "Góc xưởng vẽ Mây Hà Nội",
     imageCaption: "Xưởng Mây · Tây Hồ, Hà Nội",
+    imageRatio: "3:4",
     ticketLabel: "Khai giảng",
     ticketValue: "12.11 · còn 3 chỗ",
   },
@@ -72,6 +84,7 @@ export const Hero: ComponentConfig<HeroProps> = {
     image,
     imageAlt,
     imageCaption,
+    imageRatio = "3:4",
     ticketLabel,
     ticketValue,
     puck,
@@ -108,7 +121,11 @@ export const Hero: ComponentConfig<HeroProps> = {
         </div>
 
         <figure style={{ margin: 0 }}>
-          <div className="st-hero__frame">
+          <div
+            className={`st-hero__frame st-hero--ratio-${(
+              imageRatio || "3:4"
+            ).replace(":", "-")}`}
+          >
             {image ? (
               <img className="st-hero__image" src={image} alt={imageAlt} />
             ) : (

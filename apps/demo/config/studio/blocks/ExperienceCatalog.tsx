@@ -10,6 +10,7 @@ export type ExperienceItem = {
   image1: string;
   image2: string;
   image3: string;
+  imageRatio?: "3:4" | "2:3" | "4:5" | "1:1";
   duration: string;
   capacity: string;
   price: string;
@@ -23,6 +24,8 @@ export type ExperienceCatalogProps = {
   title: string;
   lede: string;
   categories: string;
+  columns?: "1" | "2";
+  imageRatio?: "3:4" | "2:3" | "4:5" | "1:1";
   items: ExperienceItem[];
 };
 
@@ -33,6 +36,24 @@ export const ExperienceCatalog: ComponentConfig<ExperienceCatalogProps> = {
     eyebrow: { type: "text", contentEditable: true, label: "Eyebrow" },
     title: { type: "text", contentEditable: true, label: "Tiêu đề" },
     lede: { type: "textarea", contentEditable: true, label: "Mô tả ngắn" },
+    columns: {
+      type: "radio",
+      label: "Bố cục cột",
+      options: [
+        { label: "1 cột (To lớn chuẩn WELLO)", value: "1" },
+        { label: "2 cột (Lưới song song)", value: "2" },
+      ],
+    },
+    imageRatio: {
+      type: "select",
+      label: "Tỉ lệ ảnh mặc định",
+      options: [
+        { label: "3:4 (Dọc chuẩn Editorial)", value: "3:4" },
+        { label: "2:3 (Dọc cao / Poster)", value: "2:3" },
+        { label: "4:5 (Dọc vừa)", value: "4:5" },
+        { label: "1:1 (Vuông)", value: "1:1" },
+      ],
+    },
     categories: {
       type: "textarea",
       label: "Danh mục lọc (mỗi dòng một mục)",
@@ -74,6 +95,17 @@ export const ExperienceCatalog: ComponentConfig<ExperienceCatalogProps> = {
         image1: imageField("Ảnh 1 (Trái)"),
         image2: imageField("Ảnh 2 (Giữa)"),
         image3: imageField("Ảnh 3 (Phải)"),
+        imageRatio: {
+          type: "select",
+          label: "Tỉ lệ ảnh thẻ này (tùy chọn)",
+          options: [
+            { label: "Theo tỉ lệ chung", value: "" },
+            { label: "3:4 (Dọc chuẩn)", value: "3:4" },
+            { label: "2:3 (Dọc cao)", value: "2:3" },
+            { label: "4:5 (Dọc vừa)", value: "4:5" },
+            { label: "1:1 (Vuông)", value: "1:1" },
+          ],
+        },
         duration: {
           type: "text",
           contentEditable: true,
@@ -106,6 +138,8 @@ export const ExperienceCatalog: ComponentConfig<ExperienceCatalogProps> = {
     eyebrow: "CÁC TRẢI NGHIỆM TẠI XƯỞNG",
     title: "Chọn một trải nghiệm và biến nó thành một phần ký ức Hà Nội",
     lede: "Mỗi buổi trải nghiệm được thiết kế trọn gói từ dụng cụ, hướng dẫn chi tiết đến đóng khung tranh mang về.",
+    columns: "1",
+    imageRatio: "3:4",
     categories:
       "Tất cả\nSơn dầu & Acrylic\nMàu nước\nWorkshop cuối tuần\nKhóa nền tảng",
     items: [

@@ -39,6 +39,12 @@
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   scroll-behavior: smooth;
+  /*
+   * MoMo Trust Sans has no italic cut. Without this the browser would skew
+   * the outlines for any `<em>`, which shears Vietnamese tone marks sitting
+   * above the letters. Every weight the page uses is loaded as a real cut.
+   */
+  font-synthesis: none;
 }
 
 .st-page *,
@@ -164,7 +170,7 @@
 .st-h3 {
   margin: 0;
   font-family: var(--st-font-display);
-  /* 300, not 200: Be Vietnam Pro's diacritics get too thin to read below 300. */
+  /* 300, not 200: the face's diacritics get too thin to read below 300. */
   font-weight: 300;
   letter-spacing: -0.02em;
   text-wrap: balance;
@@ -410,11 +416,13 @@
 }
 
 /*
- * The accent phrase in the hero thesis. Italic stays: it is the one place the
- * display face slants, and it separates the promise from the qualifier.
+ * The accent phrase in the hero thesis. The face has no italic cut, so the
+ * phrase stays upright and the colour carries the separation between the
+ * promise and the qualifier.
  */
 .st-h1 em {
-  font-style: italic;
+  font-style: normal;
+  font-weight: 400;
   color: var(--st-blue);
 }
 
@@ -428,9 +436,14 @@
 
 .st-hero__image {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: var(--st-hero-ratio, 3 / 4);
   object-fit: cover;
 }
+
+.st-hero--ratio-3-4 { --st-hero-ratio: 3 / 4; }
+.st-hero--ratio-2-3 { --st-hero-ratio: 2 / 3; }
+.st-hero--ratio-4-5 { --st-hero-ratio: 4 / 5; }
+.st-hero--ratio-1-1 { --st-hero-ratio: 1 / 1; }
 
 .st-hero__caption {
   display: flex;
@@ -1306,6 +1319,30 @@
   width: 100%;
 }
 
+.st-catalog--cols-1 {
+  --st-catalog-cols: 1;
+}
+
+.st-catalog--cols-2 {
+  --st-catalog-cols: 2;
+}
+
+.st-catalog--cols-1 .st-catalog__card {
+  max-width: 920px;
+  margin-inline: auto;
+  width: 100%;
+}
+
+.st-catalog--ratio-3-4 { --st-card-ratio: 3 / 4; }
+.st-catalog--ratio-2-3 { --st-card-ratio: 2 / 3; }
+.st-catalog--ratio-4-5 { --st-card-ratio: 4 / 5; }
+.st-catalog--ratio-1-1 { --st-card-ratio: 1 / 1; }
+
+.st-catalog__card--ratio-3-4 { --st-card-ratio: 3 / 4; }
+.st-catalog__card--ratio-2-3 { --st-card-ratio: 2 / 3; }
+.st-catalog__card--ratio-4-5 { --st-card-ratio: 4 / 5; }
+.st-catalog__card--ratio-1-1 { --st-card-ratio: 1 / 1; }
+
 .st-catalog__header {
   text-align: center;
   max-width: 64ch;
@@ -1327,8 +1364,8 @@
 
 .st-catalog__grid {
   display: grid;
-  grid-template-columns: repeat(var(--st-catalog-cols, 2), minmax(0, 1fr));
-  gap: clamp(24px, 4vw, 40px);
+  grid-template-columns: repeat(var(--st-catalog-cols, 1), minmax(0, 1fr));
+  gap: clamp(28px, 4.5vw, 48px);
 }
 
 .st-catalog__card {
@@ -1351,8 +1388,8 @@
 .st-catalog__images {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
-  padding: 8px;
+  gap: clamp(6px, 1.2vw, 12px);
+  padding: clamp(8px, 1.5vw, 14px);
   background: var(--st-canvas);
   border-bottom: 1px solid var(--st-line);
 }
@@ -1360,7 +1397,7 @@
 .st-catalog__images img,
 .st-catalog__image {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: var(--st-card-ratio, 3 / 4);
   object-fit: cover;
   border-radius: 4px;
   display: block;
@@ -1371,7 +1408,7 @@
   position: relative;
   overflow: hidden;
   border-radius: 4px;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: var(--st-card-ratio, 3 / 4);
 }
 
 .st-catalog__card:hover img,
@@ -1654,10 +1691,15 @@
   color: var(--st-muted);
 }
 
+.st-community--ratio-3-4 { --st-community-ratio: 3 / 4; }
+.st-community--ratio-2-3 { --st-community-ratio: 2 / 3; }
+.st-community--ratio-4-5 { --st-community-ratio: 4 / 5; }
+.st-community--ratio-1-1 { --st-community-ratio: 1 / 1; }
+
 .st-community__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(10px, 1.8vw, 20px);
+  gap: clamp(12px, 2vw, 24px);
   margin-bottom: clamp(28px, 4vw, 40px);
 }
 
@@ -1666,7 +1708,7 @@
   position: relative;
   overflow: hidden;
   border-radius: 6px;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: var(--st-community-ratio, 3 / 4);
   background: var(--st-sand);
   border: 1px solid var(--st-line);
   box-shadow: 0 4px 14px -6px rgba(54, 51, 46, 0.08);

@@ -20,6 +20,8 @@ export const ExperienceCatalogClient = (
     title,
     lede,
     categories,
+    columns = "1",
+    imageRatio = "3:4",
     items = [],
     isEditing,
   } = props;
@@ -48,7 +50,15 @@ export const ExperienceCatalogClient = (
 
   return (
     <Section id={anchor}>
-      <div className="st-catalog">
+      <div
+        className={[
+          "st-catalog",
+          `st-catalog--cols-${columns || "1"}`,
+          `st-catalog--ratio-${(imageRatio || "3:4").replace(":", "-")}`,
+        ]
+          .filter(Boolean)
+          .join(" ")}
+      >
         <header className="st-catalog__header">
           {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
           {title && <h2 className="st-h2">{title}</h2>}
@@ -97,9 +107,12 @@ export const ExperienceCatalogClient = (
           <div className="st-catalog__grid">
             {filteredItems.map((item, index) => {
               const images = [item.image1, item.image2, item.image3];
+              const cardRatioClass = item.imageRatio
+                ? `st-catalog__card--ratio-${item.imageRatio.replace(":", "-")}`
+                : "";
               return (
                 <article
-                  className="st-catalog__card"
+                  className={`st-catalog__card ${cardRatioClass}`}
                   key={`${item.title}-${index}`}
                 >
                   <div className="st-catalog__images">
