@@ -1,8 +1,16 @@
 /* eslint-disable @next/next/no-img-element */
 import React from "react";
 import type { ComponentConfig } from "@/core/types";
-import { Section, SectionHead } from "../components";
+import { Eyebrow, Section } from "../components";
 import { imageField } from "../fields/imageField";
+
+const initialsOf = (name: string) =>
+  name
+    .trim()
+    .split(/\s+/)
+    .slice(-2)
+    .map((w) => w[0]?.toUpperCase() ?? "")
+    .join("");
 
 export type TestimonialsProps = {
   anchor: string;
@@ -45,9 +53,10 @@ export const Testimonials: ComponentConfig<TestimonialsProps> = {
   },
   defaultProps: {
     anchor: "cam-nhan",
-    eyebrow: "Học viên nói gì",
+    eyebrow: "",
     title: "Điều các bạn mang về.",
-    lede: "Không phải lời khen, mà là thứ các bạn làm được sau khóa học.",
+    lede:
+      "Không phải lời khen, mà là thứ các bạn làm được sau khóa học. Mỗi học viên rời xưởng với một bức tranh tự tay hoàn thiện, một cách nhìn mới về màu sắc và sự tự tin khi cầm cọ. Lớp nhỏ, giảng viên theo sát từng nét, nên mỗi tiến bộ đều đến từ chính những buổi vẽ của bạn.",
     items: [
       {
         quote:
@@ -74,7 +83,13 @@ export const Testimonials: ComponentConfig<TestimonialsProps> = {
   },
   render: ({ anchor, eyebrow, title, lede, items }) => (
     <Section id={anchor}>
-      <SectionHead eyebrow={eyebrow} title={title} lede={lede} />
+      <div className="st-testimonials__head">
+        <div>
+          {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+          <h2 className="st-h2">{title}</h2>
+        </div>
+        {lede && <p className="st-lede st-testimonials__lede">{lede}</p>}
+      </div>
 
       <div className="st-quotes">
         {items.map((item, index) => (
@@ -96,11 +111,9 @@ export const Testimonials: ComponentConfig<TestimonialsProps> = {
                   alt={item.name}
                 />
               ) : (
-                <span
-                  className="st-quote__avatar"
-                  style={{ background: "var(--st-sage)" }}
-                  aria-hidden="true"
-                />
+                <span className="st-quote__avatar st-quote__avatar--initials" aria-hidden="true">
+                  {initialsOf(item.name)}
+                </span>
               )}
               <div>
                 <cite

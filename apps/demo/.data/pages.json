@@ -303,7 +303,7 @@
               "bio": "Tốt nghiệp MFA Painting tại Glasgow. Dẫn hơn 40 khóa nền tảng cho người lớn, tin rằng người mới bắt đầu cần một nhóm nhỏ và sự kiên nhẫn.",
               "linkLabel": "",
               "linkHref": "#giao-vien",
-              "photo": "/hero-illustration.jpg",
+              "photo": "/teacher-le-thu-may.png",
               "accent": "/still-life-wine.jpg"
             },
             {
@@ -331,48 +331,40 @@
         "id": "TeacherSlider-seed"
       },
       {
-        "type": "CommunityShare",
+        "type": "Testimonials",
         "props": {
-          "anchor": "cong-dong",
-          "title": "TỪNG ĐẾN VỚI XƯỞNG MÂY?",
-          "description": "Hãy chia sẻ cảm nhận và hình ảnh về buổi vẽ của bạn. Mỗi câu chuyện đều giúp xưởng hoàn thiện hơn mỗi ngày.",
-          "photoRatio": "3:4",
-          "photo1": "/oil-painting-easel.jpg",
-          "photo2": "/sketch-sculptures.jpg",
-          "photo3": "/still-life-wine.jpg",
-          "photo4": "/city-rain-illustration.jpg",
-          "ctaLabel": "Chia sẻ cảm nhận của bạn",
-          "ctaHref": "#dang-ky",
-          "socials": [
+          "anchor": "cam-nhan",
+          "eyebrow": "",
+          "title": "Điều các bạn mang về.",
+          "lede": "Không phải lời khen, mà là thứ các bạn làm được sau khóa học. Mỗi học viên rời xưởng với một bức tranh tự tay hoàn thiện, một cách nhìn mới về màu sắc và sự tự tin khi cầm cọ. Lớp nhỏ, giảng viên theo sát từng nét, nên mỗi tiến bộ đều đến từ chính những buổi vẽ của bạn.",
+          "items": [
             {
-              "label": "Instagram",
-              "href": "https://instagram.com",
-              "icon": "Instagram"
+              "quote": "Mình đăng ký vì muốn có một buổi tối không nhìn màn hình. Sau buổi thứ ba thì nhận ra mình thật sự có thể vẽ. Quan trọng hơn là cách Mây sửa bài: chỉ đúng chỗ sai, không làm hộ.",
+              "name": "Ngọc Anh",
+              "course": "Nền tảng · K12",
+              "avatar": ""
             },
             {
-              "label": "Facebook",
-              "href": "https://facebook.com",
-              "icon": "Facebook"
+              "quote": "Lớp tám người nên không ai bị bỏ lại. Mình vẽ chậm, được chờ, được hỏi lại. Tác phẩm cuối khóa đang treo ở phòng khách và mình vẫn thấy tự hào.",
+              "name": "Minh Quân",
+              "course": "Nền tảng · K18",
+              "avatar": ""
             },
             {
-              "label": "TikTok",
-              "href": "https://tiktok.com",
-              "icon": "Share2"
-            },
-            {
-              "label": "Zalo",
-              "href": "https://zalo.me",
-              "icon": "MessageCircle"
+              "quote": "Điều mình không ngờ là phần màu nước. Trước đây mình sợ nước vì nó loang. Giờ mình biết cách để nó loang đúng ý. Ba tháng mentoring sau khóa vẫn rất đáng.",
+              "name": "Hà Linh",
+              "course": "Chuyên sâu · K15",
+              "avatar": ""
             }
           ],
-          "id": "CommunityShare-seed"
+          "id": "Testimonials-seed"
         }
       },
       {
         "type": "Faq",
         "props": {
           "anchor": "hoi-dap",
-          "eyebrow": "Hỏi đáp",
+          "eyebrow": "",
           "title": "Những điều hay được hỏi.",
           "lede": "Chưa thấy câu trả lời? Nhắn Zalo cho xưởng, thường trả lời trong ngày.",
           "items": [
@@ -404,7 +396,7 @@
         "type": "SiteFooter",
         "props": {
           "brand": "Mọ Studio",
-          "tagline": "Lớp hội họa nền tảng cho người lớn, mở tại Hà Nội từ 2019. Sĩ số nhỏ, dụng cụ đầy đủ, không cần kinh nghiệm.",
+          "tagline": "Lớp hội họa nền tảng cho người lớn tại Mọ Studio. Lớp nhỏ, dụng cụ đầy đủ, không cần kinh nghiệm.",
           "columns": [
             {
               "title": "Khóa học",
@@ -414,7 +406,7 @@
                   "href": "#trai-nghiem"
                 },
                 {
-                  "label": "Màu nước trong trẻo",
+                  "label": "Màu nước",
                   "href": "#trai-nghiem"
                 },
                 {
@@ -422,7 +414,7 @@
                   "href": "#trai-nghiem"
                 },
                 {
-                  "label": "Khóa nền tảng · 8 buổi",
+                  "label": "Lớp chì cơ bản",
                   "href": "#trai-nghiem"
                 }
               ]
@@ -431,25 +423,21 @@
               "title": "Xưởng",
               "links": [
                 {
-                  "label": "Về xưởng vẽ",
-                  "href": "#ghe-tham"
+                  "label": "Giảng viên",
+                  "href": "#giao-vien"
                 },
                 {
-                  "label": "Kỷ niệm học viên",
-                  "href": "#cong-dong"
+                  "label": "Cảm nhận học viên",
+                  "href": "#cam-nhan"
                 },
                 {
                   "label": "Hỏi đáp",
                   "href": "#hoi-dap"
-                },
-                {
-                  "label": "Liên hệ đặt lịch",
-                  "href": "#dang-ky"
                 }
               ]
             },
             {
-              "title": "Ghé xưởng",
+              "title": "Liên hệ",
               "links": [
                 {
                   "label": "Zalo",

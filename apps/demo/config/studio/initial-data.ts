@@ -15,7 +15,7 @@ const BLOCK_ORDER: (keyof Components)[] = [
   "IntroSplit",
   "TeacherSlider",
   "ExperienceCatalog",
-  "CommunityShare",
+  "Testimonials",
   "Faq",
   "SiteFooter",
 ];

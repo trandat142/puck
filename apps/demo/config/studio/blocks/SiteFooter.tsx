@@ -58,28 +58,27 @@ export const SiteFooter: ComponentConfig<SiteFooterProps> = {
   defaultProps: {
     brand: "Mọ Studio",
     tagline:
-      "Lớp hội họa nền tảng cho người lớn, mở tại Hà Nội từ 2019. Sĩ số nhỏ, dụng cụ đầy đủ, không cần kinh nghiệm.",
+      "Lớp hội họa nền tảng cho người lớn tại Mọ Studio. Lớp nhỏ, dụng cụ đầy đủ, không cần kinh nghiệm.",
     columns: [
       {
         title: "Khóa học",
         links: [
           { label: "Sơn dầu & Acrylic", href: "#trai-nghiem" },
-          { label: "Màu nước trong trẻo", href: "#trai-nghiem" },
+          { label: "Màu nước", href: "#trai-nghiem" },
           { label: "Workshop cuối tuần", href: "#trai-nghiem" },
-          { label: "Khóa nền tảng · 8 buổi", href: "#trai-nghiem" },
+          { label: "Lớp chì cơ bản", href: "#trai-nghiem" },
         ],
       },
       {
         title: "Xưởng",
         links: [
-          { label: "Về xưởng vẽ", href: "#ghe-tham" },
-          { label: "Kỷ niệm học viên", href: "#cong-dong" },
+          { label: "Giảng viên", href: "#giao-vien" },
+          { label: "Cảm nhận học viên", href: "#cam-nhan" },
           { label: "Hỏi đáp", href: "#hoi-dap" },
-          { label: "Liên hệ đặt lịch", href: "#dang-ky" },
         ],
       },
       {
-        title: "Ghé xưởng",
+        title: "Liên hệ",
         links: [
           { label: "Zalo", href: "https://zalo.me" },
           { label: "Instagram", href: "https://instagram.com" },

@@ -31,7 +31,7 @@ export const Faq: ComponentConfig<FaqProps> = {
   },
   defaultProps: {
     anchor: "hoi-dap",
-    eyebrow: "Hỏi đáp",
+    eyebrow: "",
     title: "Những điều hay được hỏi.",
     lede: "Chưa thấy câu trả lời? Nhắn Zalo cho xưởng, thường trả lời trong ngày.",
     items: [

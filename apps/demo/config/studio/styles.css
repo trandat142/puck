@@ -903,6 +903,27 @@
 
 /* ------------------------------------------------------------- testimonials */
 
+.st-testimonials__head {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(24px, 5vw, 64px);
+  align-items: start;
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+
+.st-testimonials__lede {
+  max-width: none;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+@media (max-width: 980px) {
+  .st-testimonials__head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .st-quotes {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -922,7 +943,7 @@
   font-size: 44px;
   font-weight: 300;
   line-height: 0.6;
-  color: var(--st-sage-deep);
+  color: var(--st-ink);
 }
 
 .st-quote__body {
@@ -948,6 +969,17 @@
   border-radius: 0;
   object-fit: cover;
   flex: none;
+  background: var(--st-ink);
+}
+
+.st-quote__avatar--initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #fff;
 }
 
 .st-quote__name {
