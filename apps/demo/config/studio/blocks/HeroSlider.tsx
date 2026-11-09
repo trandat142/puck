@@ -36,6 +36,7 @@ export const HeroSlider = ({ slides }: { slides: HeroSlide[] }) => {
   }
 
   const current = Math.min(index, count - 1);
+  const go = (n: number) => setIndex((current + n + count) % count);
 
   return (
     <div
@@ -67,6 +68,22 @@ export const HeroSlider = ({ slides }: { slides: HeroSlide[] }) => {
       </MotionConfig>
       {count > 1 && (
         <>
+          <button
+            type="button"
+            className="st-hero-slider__nav st-hero-slider__nav--prev"
+            aria-label="Ảnh trước"
+            onClick={() => go(-1)}
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            className="st-hero-slider__nav st-hero-slider__nav--next"
+            aria-label="Ảnh tiếp theo"
+            onClick={() => go(1)}
+          >
+            →
+          </button>
           <div className="st-hero-slider__dots">
             {list.map((_, i) => (
               <button

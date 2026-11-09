@@ -97,7 +97,6 @@ export const Testimonials: ComponentConfig<TestimonialsProps> = {
             as="blockquote"
             className="st-quote"
             key={`${item.name}-${index}`}
-            style={{ margin: 0 }}
             delay={index * 0.1}
           >
             <span className="st-quote__mark" aria-hidden="true">

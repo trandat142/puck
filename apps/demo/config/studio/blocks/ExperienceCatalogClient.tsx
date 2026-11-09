@@ -10,6 +10,13 @@ import type {
   ExperienceCatalogProps,
 } from "./ExperienceCatalog";
 
+/**
+ * In the editor Puck swaps inline-editable text for a React element, so only
+ * use a value as plain text (alt, aria-label) when it really is a string.
+ */
+const plainText = (value: unknown, fallback: string) =>
+  typeof value === "string" && value ? value : fallback;
+
 const norm = (v?: string) => (v ?? "").trim().toLowerCase();
 
 const isAllCategory = (cat: string) => {
@@ -99,7 +106,7 @@ const Lightbox = ({
       className="st-lightbox"
       role="dialog"
       aria-modal="true"
-      aria-label={work.artist || label}
+      aria-label={plainText(work.artist, label)}
       onClick={onClose}
     >
       <button
@@ -141,7 +148,7 @@ const Lightbox = ({
         className="st-lightbox__figure"
         onClick={(e) => e.stopPropagation()}
       >
-        <img src={work.image} alt={work.artist || label} />
+        <img src={work.image} alt={plainText(work.artist, label)} />
         {(work.artist || count > 1) && (
           <figcaption>
             {work.artist}
@@ -307,7 +314,7 @@ export const ExperienceCatalogClient = (
                   {work.image ? (
                     <motion.img
                       src={work.image}
-                      alt={work.artist || currentCategory}
+                      alt={plainText(work.artist, currentCategory)}
                       className="st-catalog__image"
                       style={
                         work.ratio ? { aspectRatio: work.ratio } : undefined
@@ -320,7 +327,7 @@ export const ExperienceCatalogClient = (
                     <div
                       className="st-catalog__image st-placeholder"
                       role="img"
-                      aria-label={work.artist || currentCategory}
+                      aria-label={plainText(work.artist, currentCategory)}
                     />
                   )}
 

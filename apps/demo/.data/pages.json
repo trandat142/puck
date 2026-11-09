@@ -90,8 +90,6 @@
           "lede": "Khóa hội họa nền tảng và workshop cuối tuần cho người lớn. Dụng cụ đầy đủ, không cần kinh nghiệm. Lớp nhỏ không quá tám học viên để giảng viên theo sát từng nét vẽ của bạn. Sau mỗi khóa, bạn sẽ mang về ít nhất một bức tranh tự tay hoàn thiện.",
           "primaryLabel": "",
           "primaryHref": "#dang-ky",
-          "secondaryLabel": "Xem lịch",
-          "secondaryHref": "#trai-nghiem",
           "id": "IntroSplit-seed"
         }
       },
@@ -220,6 +218,36 @@
               "quote": "Điều mình không ngờ là phần màu nước. Trước đây mình sợ nước vì nó loang. Giờ mình biết cách để nó loang đúng ý. Ba tháng mentoring sau khóa vẫn rất đáng.",
               "name": "Hà Linh",
               "course": "Chuyên sâu · K15",
+              "avatar": ""
+            },
+            {
+              "quote": "Mình chưa từng cầm Photoshop, vậy mà sau vài buổi đã tự dựng được một bức background hoàn chỉnh. Thầy chia nhỏ từng bước nên không bị ngợp.",
+              "name": "Thu Trang",
+              "course": "Background Digital Painting",
+              "avatar": ""
+            },
+            {
+              "quote": "Rất đáng tiền!",
+              "name": "Quốc Bảo",
+              "course": "Lớp chì",
+              "avatar": ""
+            },
+            {
+              "quote": "Mình vẽ cho vui nhưng bị cuốn luôn. Cách thầy giảng về ánh sáng và khối khiến mình nhìn mọi thứ xung quanh khác hẳn. Giờ đi đâu mình cũng mang theo cuốn sổ phác thảo, thấy gì đẹp là ngồi vẽ lại ngay.",
+              "name": "Phương Thảo",
+              "course": "Lớp chì",
+              "avatar": ""
+            },
+            {
+              "quote": "Lớp nhỏ nên thầy xem bài của từng người rất kỹ. Mình hợp nhất là phần phối màu, trước đây mình hay bị bẩn màu, giờ đã biết cách giữ cho bức tranh sạch và tươi.",
+              "name": "Đức Anh",
+              "course": "Trang trí màu",
+              "avatar": ""
+            },
+            {
+              "quote": "Buổi nào mình cũng ra về với tâm trạng nhẹ nhõm. Acrylic và gouache hóa ra không khó như mình nghĩ, miễn là có người chỉ đúng cách ngay từ đầu.",
+              "name": "Mai Chi",
+              "course": "Acrylic và Gouache",
               "avatar": ""
             }
           ],
