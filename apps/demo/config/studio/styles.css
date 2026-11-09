@@ -142,6 +142,12 @@
   color: var(--st-muted);
 }
 
+/* In the editor Puck wraps an empty eyebrow in an empty inline-edit span, so
+   the swatches would show with no label. Hide the label until it has text. */
+.st-eyebrow:has(> .st-swatches + :empty) {
+  display: none;
+}
+
 .st-swatches {
   display: inline-flex;
   gap: 3px;
@@ -448,31 +454,6 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
-}
-
-.st-hero-slider__nav {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 3;
-  width: 48px;
-  height: 48px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 0;
-  background: rgba(251, 249, 244, 0.9);
-  color: var(--st-ink);
-  font-size: 20px;
-  cursor: pointer;
-}
-
-.st-hero-slider__nav--prev {
-  left: 16px;
-}
-
-.st-hero-slider__nav--next {
-  right: 16px;
 }
 
 .st-hero-slider__dots {
@@ -1549,6 +1530,113 @@
   width: 100%;
   height: auto;
   object-fit: cover;
+}
+
+/* Invisible button over the whole card: opens the lightbox. */
+.st-catalog__open {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.st-catalog__open:focus-visible {
+  outline: 2px solid var(--st-ink);
+  outline-offset: -4px;
+}
+
+.st-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 56px 72px;
+  background: rgba(27, 25, 21, 0.9);
+  animation: st-lightbox-in 200ms ease;
+}
+
+@keyframes st-lightbox-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.st-lightbox__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  cursor: default;
+}
+
+.st-lightbox__figure img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 160px);
+  object-fit: contain;
+}
+
+.st-lightbox__figure figcaption {
+  display: flex;
+  gap: 12px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.st-lightbox__figure figcaption span {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.st-lightbox__close,
+.st-lightbox__nav {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  font-size: 34px;
+  line-height: 1;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.st-lightbox__close {
+  top: 12px;
+  right: 16px;
+}
+
+.st-lightbox__nav {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.st-lightbox__nav--prev {
+  left: 12px;
+}
+
+.st-lightbox__nav--next {
+  right: 12px;
+}
+
+.st-lightbox__close:focus-visible,
+.st-lightbox__nav:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .st-lightbox {
+    padding: 56px 12px;
+  }
 }
 
 .st-catalog__image.st-placeholder {
@@ -2762,9 +2850,20 @@
   scrollbar-width: thin;
 }
 
+/* Auto margins centre a short row (1–2 teachers) but, unlike
+   justify-content: center, never clip the first card when the row overflows
+   and scrolls. */
+.st-teacher-row > :first-child {
+  margin-left: auto;
+}
+
+.st-teacher-row > :last-child {
+  margin-right: auto;
+}
+
 .st-teacher-section .st-teacher-card {
   flex: 0 0 auto;
-  width: clamp(260px, 24vw, 340px);
+  width: clamp(235px, 21.5vw, 305px);
   padding: 0;
   color: var(--st-ink);
   overflow: visible;
@@ -2772,11 +2871,11 @@
 
 /* Bottoms share one line; the photo heights differ so the tops stagger. */
 .st-teacher-section .st-teacher-card:nth-child(3n + 2) .st-teacher-card__media {
-  aspect-ratio: 2 / 3;
+  aspect-ratio: 3 / 4;
 }
 
 .st-teacher-section .st-teacher-card:nth-child(3n) .st-teacher-card__media {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1;
 }
 
 .st-teacher-card__caption {
@@ -2792,7 +2891,7 @@
 .st-teacher-section .st-teacher-card__media {
   position: static;
   height: auto;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
 }
 
