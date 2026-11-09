@@ -26,16 +26,16 @@
           "sticky": true,
           "nav": [
             {
-              "label": "Khám phá",
+              "label": "Khóa học",
               "href": "#trai-nghiem"
             },
             {
-              "label": "Về xưởng",
-              "href": "#ghe-tham"
+              "label": "Giáo viên",
+              "href": "#giao-vien"
             },
             {
-              "label": "Kỷ niệm",
-              "href": "#cong-dong"
+              "label": "Cảm nhận",
+              "href": "#cam-nhan"
             },
             {
               "label": "Hỏi đáp",
@@ -55,10 +55,10 @@
           "title": "Cầm cọ. Chạm vào sắc màu.",
           "accent": "Mang câu chuyện về nhà.",
           "lede": "Khóa hội họa nền tảng & workshop nghệ thuật cho người lớn. Tám buổi, sĩ số tám, dụng cụ đầy đủ, không cần kinh nghiệm.",
-          "primaryLabel": "Khám phá các trải nghiệm",
+          "primaryLabel": "Xem các khóa học",
           "primaryHref": "#trai-nghiem",
-          "secondaryLabel": "Ghé thăm xưởng",
-          "secondaryHref": "#ghe-tham",
+          "secondaryLabel": "Gặp giáo viên",
+          "secondaryHref": "#giao-vien",
           "image": "/hero-painting.jpg",
           "imageAlt": "Góc Mọ Studio Hà Nội",
           "imageCaption": "Không gian Mọ Studio · Tây Hồ",
@@ -68,12 +68,16 @@
           "id": "Hero-seed",
           "slides": [
             {
-              "image": "/hero-painting.jpg",
-              "imageAlt": "Tranh phong cảnh mùa thu"
+              "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794052502333-5aea42bc.jpg",
+              "imageAlt": "Tranh phong cảnh "
             },
             {
-              "image": "/hero-orchard.jpg",
-              "imageAlt": "Tranh vườn cây và bờ biển"
+              "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794052533240-8fcfc218.jpg",
+              "imageAlt": "Thu Hà Nội"
+            },
+            {
+              "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794052571651-0402fd04.jpg",
+              "imageAlt": "Ảnh banner"
             }
           ]
         }
@@ -87,7 +91,7 @@
           "primaryLabel": "",
           "primaryHref": "#dang-ky",
           "secondaryLabel": "Xem lịch",
-          "secondaryHref": "#ghe-tham",
+          "secondaryHref": "#trai-nghiem",
           "id": "IntroSplit-seed"
         }
       },
@@ -95,424 +99,69 @@
         "type": "ExperienceCatalog",
         "props": {
           "anchor": "trai-nghiem",
-          "eyebrow": "CÁC TRẢI NGHIỆM TẠI XƯỞNG",
-          "title": "Chọn một trải nghiệm và biến nó thành một phần ký ức Hà Nội",
-          "lede": "Mỗi buổi trải nghiệm được thiết kế trọn gói từ dụng cụ, màu vẽ cao cấp đến đóng khung tranh mang về.",
-          "columns": "1",
-          "imageRatio": "3:4",
-          "categories": "Sơn dầu & Acrylic\nMàu nước\nWorkshop cuối tuần\nLớp chì cơ bản",
-          "items": [
-            {
-              "category": "Sơn dầu & Acrylic",
-              "title": "Trải nghiệm Vẽ Tranh Sơn Dầu & Acrylic",
-              "description": "Tự tay pha màu, cảm nhận độ dày của từng vệt sơn dầu hoặc acrylic trên toan canvas. Mang về một bức tranh khổ 30×40 đóng khung trang trọng.",
-              "image1": "/oil-painting-easel.jpg",
-              "image2": "/still-life-wine.jpg",
-              "image3": "/hero-illustration.jpg",
-              "imageRatio": "3:4",
-              "duration": "2.5 giờ",
-              "capacity": "4–8 người",
-              "price": "Từ 350.000 VNĐ",
-              "ctaLabel": "Chi tiết & Đặt chỗ",
-              "ctaHref": "#dang-ky",
-              "artist": "Nguyễn Minh Anh"
-            },
-            {
-              "category": "Màu nước",
-              "title": "Trải nghiệm Màu Nước Trong Trẻo",
-              "description": "Kỹ thuật loang nước ướt trên ướt, kiểm soát sắc độ và vẽ phong cảnh phố cổ Hà Nội hoặc tĩnh vật hoa lá thanh khiết.",
-              "image1": "/hanoi-street.jpg",
-              "image2": "/city-rain-illustration.jpg",
-              "image3": "/hero-illustration.jpg",
-              "imageRatio": "2:3",
-              "duration": "2 giờ",
-              "capacity": "4–8 người",
-              "price": "Từ 280.000 VNĐ",
-              "ctaLabel": "Chi tiết & Đặt chỗ",
-              "ctaHref": "#dang-ky",
-              "artist": "Trần Thu Hà"
-            },
-            {
-              "category": "Workshop cuối tuần",
-              "title": "Workshop Cuối Tuần: Vẽ Nón Lá & Quạt Giấy",
-              "description": "Sáng tạo hoa văn truyền thống trên chất liệu nón lá làng Chuông hoặc quạt giấy Chàng Sơn. Món quà kỷ niệm mang đậm dấu ấn Hà thành.",
-              "image1": "/illustration-mario.jpg",
-              "image2": "/city-rain-illustration.jpg",
-              "image3": "/hanoi-street.jpg",
-              "imageRatio": "3:4",
-              "duration": "2 giờ",
-              "capacity": "6–10 người",
-              "price": "Từ 250.000 VNĐ",
-              "ctaLabel": "Chi tiết & Đặt chỗ",
-              "ctaHref": "#dang-ky",
-              "artist": "Lê Quốc Bảo"
-            },
-            {
-              "category": "Lớp chì cơ bản",
-              "title": "Khóa Hội Họa Nền Tảng 8 Buổi",
-              "description": "Lộ trình bài bản từ phác thảo hình họa, giải phẫu ánh sáng đến làm chủ màu sắc. Dành cho người muốn tự tin sáng tác độc lập.",
-              "image1": "/sketch-sculptures.jpg",
-              "image2": "/still-life-wine.jpg",
-              "image3": "/oil-painting-easel.jpg",
-              "imageRatio": "4:5",
-              "duration": "8 buổi (16h)",
-              "capacity": "Tối đa 8 người",
-              "price": "2.400.000 VNĐ",
-              "ctaLabel": "Chi tiết & Đặt chỗ",
-              "ctaHref": "#dang-ky",
-              "artist": "Phạm Ngọc Linh"
-            },
-            {
-              "category": "Workshop cuối tuần",
-              "title": "START!",
-              "description": "Sản phẩm của học viên trong buổi workshop cuối tuần.",
-              "image1": "/student-start.png",
-              "image2": "",
-              "image3": "",
-              "duration": "",
-              "capacity": "",
-              "price": "",
-              "ctaLabel": "",
-              "ctaHref": "",
-              "artist": "Hoàng Đức Minh"
-            },
-            {
-              "category": "Lớp chì cơ bản",
-              "title": "Tranh học viên 1",
-              "description": "Tác phẩm của học viên trong khóa nền tảng.",
-              "image1": "/student-art-1.png",
-              "image2": "",
-              "image3": "",
-              "duration": "",
-              "capacity": "",
-              "price": "",
-              "ctaLabel": "",
-              "ctaHref": "",
-              "artist": "Vũ Khánh Vy"
-            },
-            {
-              "category": "Lớp chì cơ bản",
-              "title": "Tranh học viên 2",
-              "description": "Tác phẩm của học viên trong khóa nền tảng.",
-              "image1": "/student-art-2.png",
-              "image2": "",
-              "image3": "",
-              "duration": "",
-              "capacity": "",
-              "price": "",
-              "ctaLabel": "",
-              "ctaHref": "",
-              "artist": "Đặng Gia Huy"
-            },
-            {
-              "category": "Lớp chì cơ bản",
-              "title": "Mùa thu",
-              "description": "Tác phẩm của học viên: Mùa thu.",
-              "image1": "/student-art-3.png",
-              "image2": "",
-              "image3": "",
-              "duration": "",
-              "capacity": "",
-              "price": "",
-              "ctaLabel": "",
-              "ctaHref": "",
-              "artist": "Bùi Thảo Nhi"
-            },
-            {
-              "category": "Lớp chì cơ bản",
-              "title": "Tĩnh vật chì",
-              "description": "Tác phẩm của học viên: tĩnh vật bằng chì.",
-              "image1": "/student-art-4.png",
-              "image2": "",
-              "image3": "",
-              "duration": "",
-              "capacity": "",
-              "price": "",
-              "ctaLabel": "",
-              "ctaHref": "",
-              "artist": "Đỗ Tuấn Kiệt"
-            },
-            {
-              "category": "Sơn dầu & Acrylic",
-              "title": "Đồng quê",
-              "description": "Tác phẩm của học viên: phong cảnh đồng quê.",
-              "image1": "/student-art-5.png",
-              "image2": "",
-              "image3": "",
-              "duration": "",
-              "capacity": "",
-              "price": "",
-              "ctaLabel": "",
-              "ctaHref": "",
-              "artist": "Ngô Mai Phương"
-            },
-            {
-              "category": "Sơn dầu & Acrylic",
-              "title": "Con đường rừng trong ánh sáng",
-              "description": "",
-              "image1": "/student/duong-rung-anh-sang.jpg",
-              "image2": "/student/duong-rung-anh-sang.jpg",
-              "image3": "/student/duong-rung-anh-sang.jpg",
-              "imageRatio": "3:4",
-              "duration": "",
-              "capacity": "",
-              "price": "",
-              "ctaLabel": "",
-              "ctaHref": "#dang-ky",
-              "artist": ""
-            },
-            {
-              "category": "Màu nước",
-              "title": "Người cưỡi lừa trên con đường đá",
-              "description": "",
-              "image1": "/student/co-nuoi-tren-duong-da.jpg",
-              "image2": "/student/co-nuoi-tren-duong-da.jpg",
-              "image3": "/student/co-nuoi-tren-duong-da.jpg",
-              "imageRatio": "3:4",
-              "duration": "",
-              "capacity": "",
-              "price": "",
-              "ctaLabel": "",
-              "ctaHref": "#dang-ky",
-              "artist": ""
-            },
-            {
-              "category": "Lớp chì cơ bản",
-              "title": "Ngôi làng bên dòng sông",
-              "description": "",
-              "image1": "/student/lang-ben-song.jpg",
-              "image2": "/student/lang-ben-song.jpg",
-              "image3": "/student/lang-ben-song.jpg",
-              "imageRatio": "3:4",
-              "duration": "",
-              "capacity": "",
-              "price": "",
-              "ctaLabel": "",
-              "ctaHref": "#dang-ky",
-              "artist": ""
-            },
-            {
-              "category": "Sơn dầu & Acrylic",
-              "title": "Con đường đất giữa đồi xanh",
-              "description": "",
-              "image1": "/student/duong-dat-doi-xanh.jpg",
-              "image2": "/student/duong-dat-doi-xanh.jpg",
-              "image3": "/student/duong-dat-doi-xanh.jpg",
-              "imageRatio": "3:4",
-              "duration": "",
-              "capacity": "",
-              "price": "",
-              "ctaLabel": "",
-              "ctaHref": "#dang-ky",
-              "artist": ""
-            },
-            {
-              "category": "Lớp chì cơ bản",
-              "title": "Phác thảo than: đường rừng và mây",
-              "description": "",
-              "image1": "/student/than-duong-rung-may.jpg",
-              "image2": "/student/than-duong-rung-may.jpg",
-              "image3": "/student/than-duong-rung-may.jpg",
-              "imageRatio": "3:4",
-              "duration": "",
-              "capacity": "",
-              "price": "",
-              "ctaLabel": "",
-              "ctaHref": "#dang-ky",
-              "artist": ""
-            },
-            {
-              "category": "Workshop cuối tuần",
-              "title": "Tranh mực nước: núi và cây",
-              "description": "",
-              "image1": "/student/muc-nuoc-nui-cay.jpg",
-              "image2": "/student/muc-nuoc-nui-cay.jpg",
-              "image3": "/student/muc-nuoc-nui-cay.jpg",
-              "imageRatio": "3:4",
-              "duration": "",
-              "capacity": "",
-              "price": "",
-              "ctaLabel": "",
-              "ctaHref": "#dang-ky",
-              "artist": ""
-            },
-            {
-              "category": "Sơn dầu & Acrylic",
-              "title": "Đồi xanh dưới bầu trời nhiều mây",
-              "description": "",
-              "image1": "/student/doi-xanh-troi-may.jpg",
-              "image2": "/student/doi-xanh-troi-may.jpg",
-              "image3": "/student/doi-xanh-troi-may.jpg",
-              "imageRatio": "3:4",
-              "duration": "",
-              "capacity": "",
-              "price": "",
-              "ctaLabel": "",
-              "ctaHref": "#dang-ky",
-              "artist": ""
-            },
-            {
-              "category": "Lớp chì cơ bản",
-              "title": "Phác thảo đồi và những bóng người xa",
-              "description": "",
-              "image1": "/student/phac-thao-doi-nguoi-xa.jpg",
-              "image2": "/student/phac-thao-doi-nguoi-xa.jpg",
-              "image3": "/student/phac-thao-doi-nguoi-xa.jpg",
-              "imageRatio": "3:4",
-              "duration": "",
-              "capacity": "",
-              "price": "",
-              "ctaLabel": "",
-              "ctaHref": "#dang-ky",
-              "artist": ""
-            },
-            {
-              "category": "Lớp chì cơ bản",
-              "title": "Phác thảo nhà và đồi vùng quê",
-              "description": "",
-              "image1": "/student/phac-thao-nha-doi.jpg",
-              "image2": "/student/phac-thao-nha-doi.jpg",
-              "image3": "/student/phac-thao-nha-doi.jpg",
-              "imageRatio": "3:4",
-              "duration": "",
-              "capacity": "",
-              "price": "",
-              "ctaLabel": "",
-              "ctaHref": "#dang-ky",
-              "artist": ""
-            },
-            {
-              "category": "Lớp chì cơ bản",
-              "title": "Phác thảo cây và tán lá trong rừng",
-              "description": "",
-              "image1": "/student/phac-thao-cay-rung.jpg",
-              "image2": "/student/phac-thao-cay-rung.jpg",
-              "image3": "/student/phac-thao-cay-rung.jpg",
-              "imageRatio": "3:4",
-              "duration": "",
-              "capacity": "",
-              "price": "",
-              "ctaLabel": "",
-              "ctaHref": "#dang-ky",
-              "artist": ""
-            },
-            {
-              "category": "Màu nước",
-              "title": "Màu nước: vịnh biển và bãi cát",
-              "description": "",
-              "image1": "/student/mau-nuoc-bien.jpg",
-              "image2": "/student/mau-nuoc-bien.jpg",
-              "image3": "/student/mau-nuoc-bien.jpg",
-              "imageRatio": "3:4",
-              "duration": "",
-              "capacity": "",
-              "price": "",
-              "ctaLabel": "",
-              "ctaHref": "#dang-ky",
-              "artist": ""
-            },
-            {
-              "category": "Workshop cuối tuần",
-              "title": "Bút chì: dãy núi",
-              "description": "",
-              "image1": "/student/but-chi-day-nui.jpg",
-              "image2": "/student/but-chi-day-nui.jpg",
-              "image3": "/student/but-chi-day-nui.jpg",
-              "imageRatio": "3:4",
-              "duration": "",
-              "capacity": "",
-              "price": "",
-              "ctaLabel": "",
-              "ctaHref": "#dang-ky",
-              "artist": ""
-            },
-            {
-              "category": "Màu nước",
-              "title": "Ngọn núi đơn sắc xám",
-              "description": "",
-              "image1": "/student/nui-don-sac-xam.jpg",
-              "image2": "/student/nui-don-sac-xam.jpg",
-              "image3": "/student/nui-don-sac-xam.jpg",
-              "imageRatio": "3:4",
-              "duration": "",
-              "capacity": "",
-              "price": "",
-              "ctaLabel": "",
-              "ctaHref": "#dang-ky",
-              "artist": ""
-            },
-            {
-              "category": "Workshop cuối tuần",
-              "title": "Làng quê đen trắng",
-              "description": "",
-              "image1": "/student/lang-que-den-trang.jpg",
-              "image2": "/student/lang-que-den-trang.jpg",
-              "image3": "/student/lang-que-den-trang.jpg",
-              "imageRatio": "3:4",
-              "duration": "",
-              "capacity": "",
-              "price": "",
-              "ctaLabel": "",
-              "ctaHref": "#dang-ky",
-              "artist": ""
-            },
-            {
-              "category": "Workshop cuối tuần",
-              "title": "Mảng cây và bụi đen trắng",
-              "description": "",
-              "image1": "/student/mang-cay-den-trang.jpg",
-              "image2": "/student/mang-cay-den-trang.jpg",
-              "image3": "/student/mang-cay-den-trang.jpg",
-              "imageRatio": "3:4",
-              "duration": "",
-              "capacity": "",
-              "price": "",
-              "ctaLabel": "",
-              "ctaHref": "#dang-ky",
-              "artist": ""
-            }
-          ],
+          "eyebrow": "CÁC KHÓA HỌC",
+          "title": "Chọn khóa học phù hợp và bắt đầu vẽ cùng một nhóm nhỏ",
+          "lede": "Mỗi khóa gồm dụng cụ, màu vẽ và hướng dẫn trực tiếp từ giáo viên. Bạn chỉ cần mang theo sự tò mò.",
           "id": "ExperienceCatalog-seed",
           "courses": [
             {
-              "name": "Sơn dầu & Acrylic",
-              "sessions": "8 buổi",
-              "teacher": "Đội ngũ giảng viên Mọ Studio",
-              "schedule": "Thứ 7 · 9:00–11:30",
-              "capacity": "Tối đa 8 học viên",
-              "price": "2.400.000 VNĐ",
-              "audience": "Người muốn học sơn dầu và acrylic từ đầu\nCó sẵn tinh thần tự tay pha màu",
-              "program": "Pha màu và độ dày của sơn\nVẽ tĩnh vật bằng sơn dầu\nHoàn thiện một bức tranh 30×40 để mang về"
+              "name": "Background Digital Painting",
+              "sessions": "12-16 buổi",
+              "teacher": "Đức Bùi",
+              "price": "3.000.000 VNĐ",
+              "audience": "Người mới muốn tiếp xúc với vẽ máy hoặc đã biết vẽ cơ bản và muốn nâng cao kĩ năng.",
+              "program": "Phần nội dung trong khoá Newbie sẽ bao gồm các kiến thức sau:\n1, Hướng dẫn công cụ phần mềm Photoshop cần thiết để áp dụng trong Digital Painting\n2, Cách tạo Moodboard và bắt đầu thực hành quy trình cơ bản để tạo nên một bức Digital Background Painting\n3, Phương pháp dựng hình, đi nét, phác thảo ý tưởng từ Moodboard\n4, Hướng dẫn về những phối cảnh cơ bản trong digital background painting \n5, Hướng dẫn về các phương pháp đi màu, các khái niệm cần biết về màu sắc \n6, Thực hành vẽ vật liệu, chủ thể hay được sử dụng trong chủ đề phong cảnh, nội thất, đô thị\n",
+              "works": [
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794052344388-2447232b.jpg",
+                  "artist": "Đức Bùi"
+                }
+              ]
             },
             {
-              "name": "Màu nước",
-              "sessions": "4 buổi",
-              "teacher": "Đội ngũ giảng viên Mọ Studio",
-              "schedule": "Thứ 7 · 14:00–16:00",
-              "capacity": "Tối đa 8 học viên",
-              "price": "1.200.000 VNĐ",
-              "audience": "Người thích màu nước và phong cảnh\nChưa từng vẽ màu nước",
-              "program": "Kỹ thuật loang nước ướt trên ướt\nKiểm soát sắc độ\nVẽ phong cảnh hoặc tĩnh vật đơn giản"
-            },
-            {
-              "name": "Workshop cuối tuần",
-              "sessions": "2 buổi cuối tuần",
-              "teacher": "Đội ngũ giảng viên Mọ Studio",
-              "schedule": "Thứ 7 & Chủ nhật · 9:00–11:00",
-              "capacity": "Tối đa 10 học viên",
-              "price": "890.000 VNĐ",
-              "audience": "Người muốn thử một buổi vẽ ngắn\nPhù hợp cho nhóm bạn",
-              "program": "Vẽ nón lá hoặc quạt giấy\nHọa tiết truyền thống\nMang về một món quà tự tay làm"
-            },
-            {
-              "name": "Lớp chì cơ bản",
+              "name": "Lớp chì",
               "sessions": "8 buổi",
               "teacher": "Đội ngũ giảng viên Mọ Studio",
               "schedule": "Tự chọn lịch · 2–3 buổi/tuần",
               "capacity": "",
               "price": "650.000đ / tháng",
               "audience": "Học viên chưa bao giờ học vẽ\nĐam mê vẽ, học cho biết\n8 tuổi trở lên, không cần năng khiếu",
-              "program": "Giới thiệu bút chì, giấy vẽ và tẩy\nCách gọt và cầm bút chì đúng chuẩn\nLuyện nét và sắc độ\nÁnh sáng, khối, mảng và vẽ hình khối\nVẽ tĩnh vật và phác thảo ý tưởng"
+              "program": "Giới thiệu bút chì, giấy vẽ và tẩy\nCách gọt và cầm bút chì đúng chuẩn\nLuyện nét và sắc độ\nÁnh sáng, khối, mảng và vẽ hình khối\nVẽ tĩnh vật và phác thảo ý tưởng",
+              "works": [
+                {
+                  "image": "/oil-painting-easel.jpg"
+                }
+              ]
+            },
+            {
+              "name": "Trang trí màu",
+              "sessions": "2 buổi cuối tuần",
+              "teacher": "Đội ngũ giảng viên Mọ Studio",
+              "schedule": "Thứ 7 & Chủ nhật · 9:00–11:00",
+              "capacity": "Tối đa 10 học viên",
+              "price": "890.000 VNĐ",
+              "audience": "Người muốn thử một buổi vẽ ngắn\nPhù hợp cho nhóm bạn",
+              "program": "Vẽ nón lá hoặc quạt giấy\nHọa tiết truyền thống\nMang về một món quà tự tay làm",
+              "works": [
+                {
+                  "image": "/oil-painting-easel.jpg"
+                }
+              ]
+            },
+            {
+              "name": "Acrylic và Gouache",
+              "sessions": "2-3 Buổi mỗi tuần",
+              "teacher": "Đội ngũ giảng viên Mọ Studio",
+              "schedule": "8:30–11:00",
+              "capacity": "",
+              "price": "2.400.000 VNĐ",
+              "audience": "Người muốn học sơn dầu và acrylic từ đầu\nCó sẵn tinh thần tự tay pha màu",
+              "program": "Pha màu và độ dày của sơn\nVẽ tĩnh vật bằng sơn dầu\nHoàn thiện một bức tranh 30×40 để mang về",
+              "works": [
+                {
+                  "image": "/oil-painting-easel.jpg"
+                }
+              ]
             }
           ]
         }
@@ -523,30 +172,21 @@
           "anchor": "giao-vien",
           "items": [
             {
-              "name": "Lê Thu Mây",
-              "role": "Giáo viên sáng lập",
-              "bio": "Tốt nghiệp MFA Painting tại Glasgow. Dẫn hơn 40 khóa nền tảng cho người lớn, tin rằng người mới bắt đầu cần một nhóm nhỏ và sự kiên nhẫn.",
-              "linkLabel": "",
-              "linkHref": "#giao-vien",
-              "photo": "/teacher-le-thu-may.png",
+              "name": "Nguyễn Thị Thu Hà",
+              "role": "GIÁO VIÊN",
+              "bio": "Giới thiệu ngắn về giáo viên.",
+              "linkLabel": "Xem hồ sơ",
+              "linkHref": "#",
+              "photo": "/hero-illustration.jpg",
               "accent": "/still-life-wine.jpg"
             },
             {
-              "name": "Trần Minh Anh",
+              "name": "Bùi Minh Đức",
               "role": "Giáo viên màu nước",
               "bio": "Chuyên về màu nước và phong cảnh Hà Nội. Hướng dẫn học viên kiểm soát độ loang và giữ sự trong trẻo trong từng nét vẽ.",
               "linkLabel": "",
               "linkHref": "#giao-vien",
               "photo": "/oil-painting-easel.jpg",
-              "accent": "/sketch-sculptures.jpg"
-            },
-            {
-              "name": "Đặng Hải Yến",
-              "role": "Giáo viên sơn dầu",
-              "bio": "Tốt nghiệp Đại học Mỹ thuật, nhiều năm vẽ tĩnh vật và chân dung sơn dầu. Dạy học viên quan sát ánh sáng trước khi vào màu.",
-              "linkLabel": "",
-              "linkHref": "#giao-vien",
-              "photo": "/hero-orchard.jpg",
               "accent": "/sketch-sculptures.jpg"
             }
           ],
@@ -562,7 +202,7 @@
           "anchor": "cam-nhan",
           "eyebrow": "",
           "title": "Điều các bạn mang về.",
-          "lede": "Không phải lời khen, mà là thứ các bạn làm được sau khóa học. Mỗi học viên rời xưởng với một bức tranh tự tay hoàn thiện, một cách nhìn mới về màu sắc và sự tự tin khi cầm cọ. Lớp nhỏ, giảng viên theo sát từng nét, nên mỗi tiến bộ đều đến từ chính những buổi vẽ của bạn.",
+          "lede": "Không phải lời khen, mà là thứ các bạn làm được sau khóa học. Mỗi học viên rời lớp với một bức tranh tự tay hoàn thiện, một cách nhìn mới về màu sắc và sự tự tin khi cầm cọ. Lớp nhỏ, giảng viên theo sát từng nét, nên mỗi tiến bộ đều đến từ chính những buổi vẽ của bạn.",
           "items": [
             {
               "quote": "Mình đăng ký vì muốn có một buổi tối không nhìn màn hình. Sau buổi thứ ba thì nhận ra mình thật sự có thể vẽ. Quan trọng hơn là cách Mây sửa bài: chỉ đúng chỗ sai, không làm hộ.",
@@ -572,7 +212,7 @@
             },
             {
               "quote": "Lớp tám người nên không ai bị bỏ lại. Mình vẽ chậm, được chờ, được hỏi lại. Tác phẩm cuối khóa đang treo ở phòng khách và mình vẫn thấy tự hào.",
-              "name": "Minh Quân",
+              "name": "Minh Hoàng",
               "course": "Nền tảng · K18",
               "avatar": ""
             },
@@ -592,7 +232,7 @@
           "anchor": "hoi-dap",
           "eyebrow": "",
           "title": "Những điều hay được hỏi.",
-          "lede": "Chưa thấy câu trả lời? Nhắn Zalo cho xưởng, thường trả lời trong ngày.",
+          "lede": "Chưa thấy câu trả lời? Nhắn Zalo cho Mọ Studio, thường trả lời trong ngày.",
           "items": [
             {
               "question": "Tôi chưa từng vẽ, có học được không?",
@@ -604,15 +244,15 @@
             },
             {
               "question": "Học phí đã gồm dụng cụ chưa?",
-              "answer": "Đã gồm toa, màu, cọ và khung cơ bản tại xưởng. Bạn chỉ cần mang sổ ghi chép và quần áo có thể dính màu."
+              "answer": "Đã gồm toa, màu, cọ và khung cơ bản tại lớp. Bạn chỉ cần mang sổ ghi chép và quần áo có thể dính màu."
             },
             {
               "question": "Có lớp cho trẻ em không?",
-              "answer": "Hiện xưởng chỉ nhận học viên từ 16 tuổi. Lớp thiếu nhi sẽ mở vào năm sau, bạn có thể để lại email để nhận thông báo."
+              "answer": "Hiện lớp chỉ nhận học viên từ 16 tuổi. Lớp thiếu nhi sẽ mở vào năm sau, bạn có thể để lại email để nhận thông báo."
             },
             {
               "question": "Hủy khóa thì có được hoàn tiền?",
-              "answer": "Hoàn 100% nếu báo trước 7 ngày khai giảng, 50% nếu báo trước 48 giờ. Sau khi khóa bắt đầu, xưởng giữ học phí và hỗ trợ chuyển sang khóa sau."
+              "answer": "Hoàn 100% nếu báo trước 7 ngày khai giảng, 50% nếu báo trước 48 giờ. Sau khi khóa bắt đầu, Mọ Studio giữ học phí và hỗ trợ chuyển sang khóa sau."
             }
           ],
           "id": "Faq-seed"
@@ -646,7 +286,7 @@
               ]
             },
             {
-              "title": "Xưởng",
+              "title": "Mọ Studio",
               "links": [
                 {
                   "label": "Giảng viên",
