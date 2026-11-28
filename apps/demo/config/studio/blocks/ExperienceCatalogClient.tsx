@@ -50,7 +50,11 @@ const buildTabs = ({ courses, categories, items }: ExperienceCatalogProps) => {
       tabs.push({ name, course, works: [...(course.works ?? [])] });
     }
   }
-  for (const item of items ?? []) {
+  // Legacy `items` are only a fallback for pages that predate `courses`;
+  // once courses exist they own the artworks, and stale items would add
+  // placeholder images to matching tabs.
+  const hasCourses = tabs.some((t) => t.course);
+  for (const item of hasCourses ? [] : (items ?? [])) {
     find(item.category)?.works.push({
       image: item.image1,
       artist: item.artist,

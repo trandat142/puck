@@ -3,7 +3,7 @@
     "root": {
       "props": {
         "title": "Mọ Studio — Học vẽ cho người mới bắt đầu",
-        "description": "Khóa hội họa nền tảng & workshop nghệ thuật cho người lớn tại Hà Nội. Tám buổi, sĩ số tám, dụng cụ đầy đủ, không cần kinh nghiệm."
+        "description": "Lớp vẽ ôn luyện thi đại học cũng như học vẽ tranh cho người mới, người đã có kĩ năng và muốn phát triển thêm tại Đà Nẵng."
       }
     },
     "content": [
@@ -26,16 +26,16 @@
           "sticky": true,
           "nav": [
             {
-              "label": "Khóa học",
+              "label": "Khám phá",
               "href": "#trai-nghiem"
             },
             {
-              "label": "Giáo viên",
-              "href": "#giao-vien"
+              "label": "Về studio",
+              "href": "#ghe-tham"
             },
             {
-              "label": "Cảm nhận",
-              "href": "#cam-nhan"
+              "label": "Kỷ niệm",
+              "href": "#cong-dong"
             },
             {
               "label": "Hỏi đáp",
@@ -51,14 +51,14 @@
         "type": "Hero",
         "props": {
           "anchor": "",
-          "eyebrow": "Mọ Studio · Hà Nội",
+          "eyebrow": "Mọ Studio ",
           "title": "Cầm cọ. Chạm vào sắc màu.",
           "accent": "Mang câu chuyện về nhà.",
           "lede": "Khóa hội họa nền tảng & workshop nghệ thuật cho người lớn. Tám buổi, sĩ số tám, dụng cụ đầy đủ, không cần kinh nghiệm.",
-          "primaryLabel": "Xem các khóa học",
+          "primaryLabel": "Khám phá các trải nghiệm",
           "primaryHref": "#trai-nghiem",
-          "secondaryLabel": "Gặp giáo viên",
-          "secondaryHref": "#giao-vien",
+          "secondaryLabel": "Ghé thăm xưởng",
+          "secondaryHref": "#ghe-tham",
           "image": "/hero-painting.jpg",
           "imageAlt": "Góc Mọ Studio Hà Nội",
           "imageCaption": "Không gian Mọ Studio · Tây Hồ",
@@ -68,7 +68,15 @@
           "id": "Hero-seed",
           "slides": [
             {
-              "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794052502333-5aea42bc.jpg",
+              "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794536317104-12e7607c.jpg",
+              "imageAlt": "Ảnh banner"
+            },
+            {
+              "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794536334644-4378d85f.jpg",
+              "imageAlt": "Ảnh banner"
+            },
+            {
+              "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794640665469-babd0987.jpg",
               "imageAlt": "Tranh phong cảnh "
             },
             {
@@ -86,10 +94,12 @@
         "type": "IntroSplit",
         "props": {
           "anchor": "",
-          "headline": "Học vẽ từ nét cọ đầu tiên, cùng một nhóm nhỏ",
-          "lede": "Khóa hội họa nền tảng và workshop cuối tuần cho người lớn. Dụng cụ đầy đủ, không cần kinh nghiệm. Lớp nhỏ không quá tám học viên để giảng viên theo sát từng nét vẽ của bạn. Sau mỗi khóa, bạn sẽ mang về ít nhất một bức tranh tự tay hoàn thiện.",
+          "headline": "Học vẽ từ nét cọ đầu tiên",
+          "lede": "Lớp học dành cho những bạn mốn ôn luyện để thi đại học, cũng như những người mới muốn tìm hiểu thêm về các thể loại và phong cách vẽ tranh khác nhau.",
           "primaryLabel": "",
           "primaryHref": "#dang-ky",
+          "secondaryLabel": "Xem lịch",
+          "secondaryHref": "#ghe-tham",
           "id": "IntroSplit-seed"
         }
       },
@@ -97,52 +107,129 @@
         "type": "ExperienceCatalog",
         "props": {
           "anchor": "trai-nghiem",
-          "eyebrow": "CÁC KHÓA HỌC",
-          "title": "Chọn khóa học phù hợp và bắt đầu vẽ cùng một nhóm nhỏ",
-          "lede": "Mỗi khóa gồm dụng cụ, màu vẽ và hướng dẫn trực tiếp từ giáo viên. Bạn chỉ cần mang theo sự tò mò.",
+          "eyebrow": "CÁC TRẢI NGHIỆM TẠI XƯỞNG",
+          "title": "Chọn một trải nghiệm và biến nó thành một phần ký ức Hà Nội",
+          "lede": "Mỗi buổi trải nghiệm được thiết kế trọn gói từ dụng cụ, màu vẽ cao cấp đến đóng khung tranh mang về.",
+          "columns": "1",
+          "imageRatio": "3:4",
+          "categories": "Background Digital Painting\nLớp chì \nTrang Trí Màu\nAcrylic và Gouache\n",
+          "items": [],
           "id": "ExperienceCatalog-seed",
           "courses": [
             {
               "name": "Background Digital Painting",
-              "sessions": "12-16 buổi",
+              "sessions": "12-16 buổi (2 buổi/tuần)",
               "teacher": "Đức Bùi",
               "price": "3.000.000 VNĐ",
               "audience": "Người mới muốn tiếp xúc với vẽ máy hoặc đã biết vẽ cơ bản và muốn nâng cao kĩ năng.",
               "program": "Phần nội dung trong khoá Newbie sẽ bao gồm các kiến thức sau:\n1, Hướng dẫn công cụ phần mềm Photoshop cần thiết để áp dụng trong Digital Painting\n2, Cách tạo Moodboard và bắt đầu thực hành quy trình cơ bản để tạo nên một bức Digital Background Painting\n3, Phương pháp dựng hình, đi nét, phác thảo ý tưởng từ Moodboard\n4, Hướng dẫn về những phối cảnh cơ bản trong digital background painting \n5, Hướng dẫn về các phương pháp đi màu, các khái niệm cần biết về màu sắc \n6, Thực hành vẽ vật liệu, chủ thể hay được sử dụng trong chủ đề phong cảnh, nội thất, đô thị\n",
               "works": [
                 {
-                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794052344388-2447232b.jpg",
-                  "artist": "Đức Bùi"
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794536555611-341fdbd3.jpg"
+                },
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794536477416-4bc8c21a.jpg"
+                },
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794536569709-9240d32f.jpg",
+                  "artist": "Bài vẽ của học viên Bảo Nguyên"
+                },
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794536613827-21c6205a.jpg"
+                },
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794536652299-39a5182f.jpg"
+                },
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794640964899-7b27f59c.jpg"
                 }
-              ]
+              ],
+              "schedule": "tùy theo từng khóa khai giảng và sắp xếp theo lịch của học viên"
             },
             {
-              "name": "Lớp chì",
-              "sessions": "8 buổi",
-              "teacher": "Đội ngũ giảng viên Mọ Studio",
-              "schedule": "Tự chọn lịch · 2–3 buổi/tuần",
+              "name": "Lớp chì ",
+              "sessions": "2-3 buổi/tuần",
+              "teacher": "Cô giáo Thu Hà",
+              "schedule": "Sáng thứ 3,4,5,6,7, chủ nhật: 8.30-11.00 Chiều thứ 3,4,5,6,7, chủ nhật: 14.00-17.00 Tối thứ 3,4,6,7 18.00-20.30 ",
               "capacity": "",
-              "price": "650.000đ / tháng",
-              "audience": "Học viên chưa bao giờ học vẽ\nĐam mê vẽ, học cho biết\n8 tuổi trở lên, không cần năng khiếu",
+              "price": "700.000đ / tháng",
+              "audience": "Học viên chưa bao giờ học vẽ\nĐam mê vẽ, học cho biết\n10 tuổi trở lên, không cần năng khiếu\nLuyện thi cho các  bạn có mục tiêu vào các trường đại học",
               "program": "Giới thiệu bút chì, giấy vẽ và tẩy\nCách gọt và cầm bút chì đúng chuẩn\nLuyện nét và sắc độ\nÁnh sáng, khối, mảng và vẽ hình khối\nVẽ tĩnh vật và phác thảo ý tưởng",
               "works": [
                 {
-                  "image": "/oil-painting-easel.jpg"
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794536931408-9ee527db.jpg"
+                },
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794536942980-a740d62d.jpg"
+                },
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794536952340-53d0b6e8.jpg"
+                },
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794536962104-2a453fe2.jpg"
+                },
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794536974678-c39aa144.jpg"
+                },
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794536990925-276c1d85.jpg"
+                },
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794537010713-250a1ded.jpg"
+                },
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794642925514-cb773910.jpg"
+                },
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794537021589-ca32077f.jpg"
+                },
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794642893894-aed8f27b.jpg"
+                },
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794642902787-f94db0d1.jpg"
+                },
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794642911820-61cef731.jpg"
                 }
               ]
             },
             {
               "name": "Trang trí màu",
-              "sessions": "2 buổi cuối tuần",
+              "sessions": "2-3 buổi/tuần",
               "teacher": "Đội ngũ giảng viên Mọ Studio",
-              "schedule": "Thứ 7 & Chủ nhật · 9:00–11:00",
+              "schedule": "Sáng thứ 3,4,5,6,7, chủ nhật: 8.30-11.00 Chiều thứ 3,4,5,6,7, chủ nhật: 14.00-17.00 Tối thứ 3,4,6,7 18.00-20.30 ",
               "capacity": "Tối đa 10 học viên",
-              "price": "890.000 VNĐ",
-              "audience": "Người muốn thử một buổi vẽ ngắn\nPhù hợp cho nhóm bạn",
-              "program": "Vẽ nón lá hoặc quạt giấy\nHọa tiết truyền thống\nMang về một món quà tự tay làm",
+              "price": "700.000 VNĐ",
+              "audience": "Dành cho những bạn muốn học môn trang trí màu để thi vào các trường đại học",
+              "program": "",
               "works": [
                 {
-                  "image": "/oil-painting-easel.jpg"
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794537342491-60818db9.jpg"
+                },
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794537369144-3cea9472.jpg"
+                },
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794537378800-d12d8ea2.jpg"
+                },
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794537389583-4a12409f.jpg"
+                },
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794537400532-f46d0117.jpg"
+                },
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794537410738-8a0a0a7b.jpg"
+                },
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794537420783-8d36ba81.jpg"
+                },
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794537441698-61a26be8.jpg"
+                },
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794537451184-4929ab63.jpg"
                 }
               ]
             },
@@ -150,14 +237,44 @@
               "name": "Acrylic và Gouache",
               "sessions": "2-3 Buổi mỗi tuần",
               "teacher": "Đội ngũ giảng viên Mọ Studio",
-              "schedule": "8:30–11:00",
+              "schedule": "Sáng thứ 3,4,5,6,7, chủ nhật: 8.30-11.00 Chiều thứ 3,4,5,6,7, chủ nhật: 14.00-17.00 Tối thứ 3,4,6,7 18.00-20.30 ",
               "capacity": "",
-              "price": "2.400.000 VNĐ",
-              "audience": "Người muốn học sơn dầu và acrylic từ đầu\nCó sẵn tinh thần tự tay pha màu",
-              "program": "Pha màu và độ dày của sơn\nVẽ tĩnh vật bằng sơn dầu\nHoàn thiện một bức tranh 30×40 để mang về",
+              "price": "900.000 VNĐ",
+              "audience": "Người muốn học acrylic và gouache từ đầu\n",
+              "program": "Lộ trình từ khối cơ bản đến những bức tranh phong cảnh cơ bản và nâng cao",
               "works": [
                 {
-                  "image": "/oil-painting-easel.jpg"
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794537623093-fbb661cb.jpg"
+                },
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794537633474-e31b0e0b.jpg"
+                },
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794537644350-b1388bcd.jpg"
+                },
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794537652508-363489a1.jpg"
+                },
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794537661254-b932e31f.jpg"
+                },
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794537802387-84cf21c9.jpg"
+                },
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794537812124-0b17d807.jpg"
+                },
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794537821794-ff9e1a32.jpg"
+                },
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794537830762-78d11006.jpg"
+                },
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794537840676-8964ecae.jpg"
+                },
+                {
+                  "image": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794537848900-5c3fb5a7.jpg"
                 }
               ]
             }
@@ -171,21 +288,21 @@
           "items": [
             {
               "name": "Nguyễn Thị Thu Hà",
-              "role": "GIÁO VIÊN",
+              "role": "Giáo viên",
               "bio": "Giới thiệu ngắn về giáo viên.",
               "linkLabel": "Xem hồ sơ",
               "linkHref": "#",
-              "photo": "/hero-illustration.jpg",
-              "accent": "/still-life-wine.jpg"
+              "photo": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794640534689-92bbb249.jpg",
+              "accent": ""
             },
             {
               "name": "Bùi Minh Đức",
-              "role": "Giáo viên màu nước",
+              "role": "Trợ giảng",
               "bio": "Chuyên về màu nước và phong cảnh Hà Nội. Hướng dẫn học viên kiểm soát độ loang và giữ sự trong trẻo trong từng nét vẽ.",
               "linkLabel": "",
               "linkHref": "#giao-vien",
-              "photo": "/oil-painting-easel.jpg",
-              "accent": "/sketch-sculptures.jpg"
+              "photo": "https://l1ot36xge1z3layg.public.blob.vercel-storage.com/uploads/1794538250060-c023339c.jpg",
+              "accent": ""
             }
           ],
           "label": "Đội ngũ giảng viên",
@@ -200,54 +317,24 @@
           "anchor": "cam-nhan",
           "eyebrow": "",
           "title": "Điều các bạn mang về.",
-          "lede": "Không phải lời khen, mà là thứ các bạn làm được sau khóa học. Mỗi học viên rời lớp với một bức tranh tự tay hoàn thiện, một cách nhìn mới về màu sắc và sự tự tin khi cầm cọ. Lớp nhỏ, giảng viên theo sát từng nét, nên mỗi tiến bộ đều đến từ chính những buổi vẽ của bạn.",
+          "lede": "Không phải lời khen, mà là thứ các bạn làm được sau khóa học. Mỗi học viên rời xưởng với một bức tranh tự tay hoàn thiện, một cách nhìn mới về màu sắc và sự tự tin khi cầm cọ. Lớp nhỏ, giảng viên theo sát từng nét, nên mỗi tiến bộ đều đến từ chính những buổi vẽ của bạn.",
           "items": [
             {
-              "quote": "Mình đăng ký vì muốn có một buổi tối không nhìn màn hình. Sau buổi thứ ba thì nhận ra mình thật sự có thể vẽ. Quan trọng hơn là cách Mây sửa bài: chỉ đúng chỗ sai, không làm hộ.",
+              "quote": "Mình đăng ký vì muốn có một buổi tối không nhìn màn hình. Sau buổi thứ ba thì nhận ra mình thật sự có thể vẽ. Quan trọng hơn là cách cô giáo sửa bài: chỉ đúng chỗ sai, không làm hộ.",
               "name": "Ngọc Anh",
-              "course": "Nền tảng · K12",
+              "course": "Nền tảng · K7",
               "avatar": ""
             },
             {
-              "quote": "Lớp tám người nên không ai bị bỏ lại. Mình vẽ chậm, được chờ, được hỏi lại. Tác phẩm cuối khóa đang treo ở phòng khách và mình vẫn thấy tự hào.",
+              "quote": " Mình vẽ chậm, được chờ, được hỏi lại. Tác phẩm cuối khóa đang treo ở phòng khách và mình vẫn thấy tự hào.",
               "name": "Minh Hoàng",
-              "course": "Nền tảng · K18",
+              "course": "Nền tảng · K8",
               "avatar": ""
             },
             {
               "quote": "Điều mình không ngờ là phần màu nước. Trước đây mình sợ nước vì nó loang. Giờ mình biết cách để nó loang đúng ý. Ba tháng mentoring sau khóa vẫn rất đáng.",
               "name": "Hà Linh",
-              "course": "Chuyên sâu · K15",
-              "avatar": ""
-            },
-            {
-              "quote": "Mình chưa từng cầm Photoshop, vậy mà sau vài buổi đã tự dựng được một bức background hoàn chỉnh. Thầy chia nhỏ từng bước nên không bị ngợp.",
-              "name": "Thu Trang",
-              "course": "Background Digital Painting",
-              "avatar": ""
-            },
-            {
-              "quote": "Rất đáng tiền!",
-              "name": "Quốc Bảo",
-              "course": "Lớp chì",
-              "avatar": ""
-            },
-            {
-              "quote": "Mình vẽ cho vui nhưng bị cuốn luôn. Cách thầy giảng về ánh sáng và khối khiến mình nhìn mọi thứ xung quanh khác hẳn. Giờ đi đâu mình cũng mang theo cuốn sổ phác thảo, thấy gì đẹp là ngồi vẽ lại ngay.",
-              "name": "Phương Thảo",
-              "course": "Lớp chì",
-              "avatar": ""
-            },
-            {
-              "quote": "Lớp nhỏ nên thầy xem bài của từng người rất kỹ. Mình hợp nhất là phần phối màu, trước đây mình hay bị bẩn màu, giờ đã biết cách giữ cho bức tranh sạch và tươi.",
-              "name": "Đức Anh",
-              "course": "Trang trí màu",
-              "avatar": ""
-            },
-            {
-              "quote": "Buổi nào mình cũng ra về với tâm trạng nhẹ nhõm. Acrylic và gouache hóa ra không khó như mình nghĩ, miễn là có người chỉ đúng cách ngay từ đầu.",
-              "name": "Mai Chi",
-              "course": "Acrylic và Gouache",
+              "course": "Chuyên sâu · K5",
               "avatar": ""
             }
           ],
@@ -260,27 +347,31 @@
           "anchor": "hoi-dap",
           "eyebrow": "",
           "title": "Những điều hay được hỏi.",
-          "lede": "Chưa thấy câu trả lời? Nhắn Zalo cho Mọ Studio, thường trả lời trong ngày.",
+          "lede": "Chưa thấy câu trả lời? Nhắn Zalo cho studio hoặc liên lạc qua Facebook của studio nhé!!",
           "items": [
             {
               "question": "Tôi chưa từng vẽ, có học được không?",
-              "answer": "Đây là lớp dành cho người bắt đầu. Bạn không cần biết pha màu hay dựng hình trước. Buổi đầu tiên bắt đầu từ cách cầm cọ và cách đo tỉ lệ."
+              "answer": "Được. Tất cả môn học đều dạy cho người mới bắt đầu."
             },
             {
               "question": "Tôi bận, có thể học bù không?",
-              "answer": "Gói Nền tảng được học bù 1 buổi trong cùng khóa nếu báo trước 24 giờ. Gói Chuyên sâu linh hoạt chọn lịch từng tuần."
+              "answer": "Có thể, các bạn có thể sắp xếp thời gian linh động để đi học.\n"
             },
             {
               "question": "Học phí đã gồm dụng cụ chưa?",
-              "answer": "Đã gồm toa, màu, cọ và khung cơ bản tại lớp. Bạn chỉ cần mang sổ ghi chép và quần áo có thể dính màu."
+              "answer": "Chưa, lớp vẽ sẽ có danh sách cụ thể để theo từng môn học cho các bạn."
             },
             {
               "question": "Có lớp cho trẻ em không?",
-              "answer": "Hiện lớp chỉ nhận học viên từ 16 tuổi. Lớp thiếu nhi sẽ mở vào năm sau, bạn có thể để lại email để nhận thông báo."
+              "answer": "Hiện lớp vẽ có nhận học viên từ 10 tuổi với số lượng giới hạn và dạy theo lộ trình riêng để xây dựng cơ bản cho việc ôn luyện thi đại học về sau.\n"
             },
             {
               "question": "Hủy khóa thì có được hoàn tiền?",
-              "answer": "Hoàn 100% nếu báo trước 7 ngày khai giảng, 50% nếu báo trước 48 giờ. Sau khi khóa bắt đầu, Mọ Studio giữ học phí và hỗ trợ chuyển sang khóa sau."
+              "answer": "chỉ có bảo lưu trong vòng 3 tháng chứ không được hoàn tiền"
+            },
+            {
+              "question": "Đăng ký 2 lớp chì và trang trí màu thì học phí là bao nhiêu?",
+              "answer": "Nếu các bạn đăng ký cùng lúc 2 lớp chì và trang trí màu để ôn thi đại học thì học phí là 900.000 VNĐ/ tháng và không giới hạn số buổi trong tuần."
             }
           ],
           "id": "Faq-seed"
@@ -296,25 +387,25 @@
               "title": "Khóa học",
               "links": [
                 {
-                  "label": "Sơn dầu & Acrylic",
+                  "label": "Background Digital Painting",
                   "href": "#trai-nghiem"
                 },
                 {
-                  "label": "Màu nước",
+                  "label": "Lớp chì",
                   "href": "#trai-nghiem"
                 },
                 {
-                  "label": "Workshop cuối tuần",
+                  "label": "Trang trí màu",
                   "href": "#trai-nghiem"
                 },
                 {
-                  "label": "Lớp chì cơ bản",
+                  "label": "Acrylic và Gouache",
                   "href": "#trai-nghiem"
                 }
               ]
             },
             {
-              "title": "Mọ Studio",
+              "title": "Xưởng",
               "links": [
                 {
                   "label": "Giảng viên",
@@ -338,12 +429,8 @@
                   "href": "tel:0359052044"
                 },
                 {
-                  "label": "ha264059@gmail.com",
-                  "href": "mailto:ha264059@gmail.com"
-                },
-                {
                   "label": "Zalo",
-                  "href": "https://zalo.me"
+                  "href": "0359052044"
                 },
                 {
                   "label": "Instagram",
@@ -360,9 +447,14 @@
               ]
             }
           ],
-          "address": "51 Xô Viết Nghệ Tĩnh, Đà Nẵng, Việt Nam",
-          "hours": "Thứ Ba – Chủ Nhật · 9:00 – 18:00",
-          "socials": [],
+          "address": "Tầng 7 51 Xô Viết Nghệ Tĩnh, Đà Nẵng, Việt Nam",
+          "hours": "Sáng thứ 3,4,5,6,7, chủ nhật: 8.30-11.00\nChiều thứ 3,4,5,6,7, chủ nhật: 14.00-17.00\nTối thứ 3,4,6,7 18.00-20.30 \n",
+          "socials": [
+            {
+              "label": "Facebook",
+              "href": "#https://www.facebook.com/profile.php?id=61589888953093&sk=photos"
+            }
+          ],
           "copyright": "",
           "id": "SiteFooter-seed"
         }
