@@ -41,12 +41,12 @@ export const Testimonials: ComponentConfig<TestimonialsProps> = {
       defaultItemProps: {
         quote: "",
         name: "Học viên",
-        course: "Nền tảng",
+        course: "Lớp chì cơ bản",
         avatar: "",
       },
       arrayFields: {
         quote: { type: "textarea", contentEditable: true, label: "Nội dung" },
-        name: { type: "text", contentEditable: true, label: "Tên" },
+        name: { type: "text", label: "Tên" },
         course: { type: "text", contentEditable: true, label: "Khóa" },
         avatar: imageField("Ảnh đại diện"),
       },
@@ -56,28 +56,27 @@ export const Testimonials: ComponentConfig<TestimonialsProps> = {
     anchor: "cam-nhan",
     eyebrow: "",
     title: "Điều các bạn mang về.",
-    lede:
-      "Không phải lời khen, mà là thứ các bạn làm được sau khóa học. Mỗi học viên rời xưởng với một bức tranh tự tay hoàn thiện, một cách nhìn mới về màu sắc và sự tự tin khi cầm cọ. Lớp nhỏ, giảng viên theo sát từng nét, nên mỗi tiến bộ đều đến từ chính những buổi vẽ của bạn.",
+    lede: "Không phải lời khen, mà là thứ các bạn làm được sau khóa học. Mỗi học viên rời xưởng với một bức tranh tự tay hoàn thiện, một cách nhìn mới về màu sắc và sự tự tin khi cầm cọ. Lớp nhỏ, giảng viên theo sát từng nét, nên mỗi tiến bộ đều đến từ chính những buổi vẽ của bạn.",
     items: [
       {
         quote:
-          "Mình đăng ký vì muốn có một buổi tối không nhìn màn hình. Sau buổi thứ ba thì nhận ra mình thật sự có thể vẽ. Quan trọng hơn là cách Mây sửa bài: chỉ đúng chỗ sai, không làm hộ.",
+          "Mình đăng ký vì muốn có một buổi tối không nhìn màn hình. Sau buổi thứ ba thì nhận ra mình thật sự có thể vẽ. Quan trọng hơn là cách chị Mây sửa bài: chỉ đúng chỗ sai, không làm hộ.",
         name: "Ngọc Anh",
-        course: "Nền tảng · K12",
+        course: "Lớp chì cơ bản",
         avatar: "",
       },
       {
         quote:
           "Lớp tám người nên không ai bị bỏ lại. Mình vẽ chậm, được chờ, được hỏi lại. Tác phẩm cuối khóa đang treo ở phòng khách và mình vẫn thấy tự hào.",
         name: "Minh Quân",
-        course: "Nền tảng · K18",
+        course: "Sơn dầu & Acrylic",
         avatar: "",
       },
       {
         quote:
-          "Điều mình không ngờ là phần màu nước. Trước đây mình sợ nước vì nó loang. Giờ mình biết cách để nó loang đúng ý. Ba tháng mentoring sau khóa vẫn rất đáng.",
+          "Điều mình không ngờ là phần màu nước. Trước đây mình sợ nước vì nó loang. Giờ mình biết cách để nó loang đúng ý. Sau khóa mình vẫn tự vẽ mỗi cuối tuần.",
         name: "Hà Linh",
-        course: "Chuyên sâu · K15",
+        course: "Màu nước",
         avatar: "",
       },
     ],
@@ -98,7 +97,6 @@ export const Testimonials: ComponentConfig<TestimonialsProps> = {
             as="blockquote"
             className="st-quote"
             key={`${item.name}-${index}`}
-            style={{ margin: 0 }}
             delay={index * 0.1}
           >
             <span className="st-quote__mark" aria-hidden="true">
@@ -114,7 +112,10 @@ export const Testimonials: ComponentConfig<TestimonialsProps> = {
                   alt={item.name}
                 />
               ) : (
-                <span className="st-quote__avatar st-quote__avatar--initials" aria-hidden="true">
+                <span
+                  className="st-quote__avatar st-quote__avatar--initials"
+                  aria-hidden="true"
+                >
                   {initialsOf(item.name)}
                 </span>
               )}

@@ -55,11 +55,23 @@ export const CourseCards: ComponentConfig<CourseCardsProps> = {
         subtitle: { type: "text", contentEditable: true, label: "Mô tả ngắn" },
         sessions: { type: "text", contentEditable: true, label: "Số buổi" },
         teacher: { type: "text", contentEditable: true, label: "Giáo viên" },
-        schedule: { type: "text", contentEditable: true, label: "Thời gian học" },
+        schedule: {
+          type: "text",
+          contentEditable: true,
+          label: "Thời gian học",
+        },
         capacity: { type: "text", contentEditable: true, label: "Sĩ số" },
         price: { type: "text", contentEditable: true, label: "Học phí" },
-        audience: { type: "textarea", contentEditable: true, label: "Dành cho (mỗi dòng một ý)" },
-        program: { type: "textarea", contentEditable: true, label: "Bạn sẽ học (mỗi dòng một ý)" },
+        audience: {
+          type: "textarea",
+          contentEditable: true,
+          label: "Dành cho (mỗi dòng một ý)",
+        },
+        program: {
+          type: "textarea",
+          contentEditable: true,
+          label: "Bạn sẽ học (mỗi dòng một ý)",
+        },
         image: imageField("Ảnh"),
         href: { type: "text", label: "Link" },
       },
@@ -72,15 +84,17 @@ export const CourseCards: ComponentConfig<CourseCardsProps> = {
     linkHref: "#khoa-hoc",
     items: [
       {
-        title: "LỚP CHÌ CƠ BẢN",
+        title: "Lớp chì cơ bản",
         subtitle: "Dành cho người chưa học vẽ, học từ nền tảng lên nâng cao",
         sessions: "8 buổi",
-        teacher: "Đội ngũ giảng viên Mọ Studio",
+        teacher: "Lê Thu Mây",
         schedule: "Tự chọn lịch · 2–3 buổi/tuần",
         capacity: "",
         price: "650.000đ / tháng",
-        audience: "Học viên chưa bao giờ học vẽ\nĐam mê vẽ, học cho biết\n8 tuổi trở lên, không cần năng khiếu",
-        program: "Giới thiệu bút chì, giấy vẽ và tẩy\nCách gọt và cầm bút chì đúng chuẩn\nLuyện nét và sắc độ\nÁnh sáng, khối, mảng và vẽ hình khối\nVẽ tĩnh vật và phác thảo ý tưởng",
+        audience:
+          "Học viên chưa bao giờ học vẽ\nĐam mê vẽ, học cho biết\nTừ 8 tuổi, không cần năng khiếu",
+        program:
+          "Giới thiệu bút chì, giấy vẽ và tẩy\nCách gọt và cầm bút chì đúng chuẩn\nLuyện nét và sắc độ\nÁnh sáng, khối, mảng và vẽ hình khối\nVẽ tĩnh vật và phác thảo ý tưởng",
         image: "/sketch-sculptures.jpg",
         href: "#dang-ky",
       },
@@ -96,26 +110,62 @@ export const CourseCards: ComponentConfig<CourseCardsProps> = {
           <article key={`${item.title}-${index}`} className="st-courses__card">
             <span className="st-courses__caption">• {item.title}</span>
             {item.image ? (
-              <img className="st-courses__image" src={item.image} alt={item.title} />
+              <img
+                className="st-courses__image"
+                src={item.image}
+                alt={item.title}
+              />
             ) : (
-              <div className="st-courses__image st-placeholder" role="img" aria-label={item.title} />
+              <div
+                className="st-courses__image st-placeholder"
+                role="img"
+                aria-label={item.title}
+              />
             )}
             <div className="st-courses__body">
               <p className="st-courses__subtitle">{item.subtitle}</p>
               <dl className="st-courses__facts">
-                {item.sessions && <div><dt>Số buổi</dt><dd>{item.sessions}</dd></div>}
-                {item.teacher && <div><dt>Giáo viên</dt><dd>{item.teacher}</dd></div>}
-                {item.schedule && <div><dt>Thời gian</dt><dd>{item.schedule}</dd></div>}
-                {item.capacity && <div><dt>Sĩ số</dt><dd>{item.capacity}</dd></div>}
-                {item.price && <div><dt>Học phí</dt><dd>{item.price}</dd></div>}
+                {item.sessions && (
+                  <div>
+                    <dt>Số buổi</dt>
+                    <dd>{item.sessions}</dd>
+                  </div>
+                )}
+                {item.teacher && (
+                  <div>
+                    <dt>Giáo viên</dt>
+                    <dd>{item.teacher}</dd>
+                  </div>
+                )}
+                {item.schedule && (
+                  <div>
+                    <dt>Thời gian</dt>
+                    <dd>{item.schedule}</dd>
+                  </div>
+                )}
+                {item.capacity && (
+                  <div>
+                    <dt>Sĩ số</dt>
+                    <dd>{item.capacity}</dd>
+                  </div>
+                )}
+                {item.price && (
+                  <div>
+                    <dt>Học phí</dt>
+                    <dd>{item.price}</dd>
+                  </div>
+                )}
               </dl>
               {item.audience && (
                 <div className="st-courses__list">
                   <h4>Dành cho</h4>
                   <ul>
-                    {item.audience.split("\n").filter(Boolean).map((l, i) => (
-                      <li key={`a-${i}`}>{l}</li>
-                    ))}
+                    {item.audience
+                      .split("\n")
+                      .filter(Boolean)
+                      .map((l, i) => (
+                        <li key={`a-${i}`}>{l}</li>
+                      ))}
                   </ul>
                 </div>
               )}
@@ -123,9 +173,12 @@ export const CourseCards: ComponentConfig<CourseCardsProps> = {
                 <div className="st-courses__list">
                   <h4>Bạn sẽ học</h4>
                   <ul>
-                    {item.program.split("\n").filter(Boolean).map((l, i) => (
-                      <li key={`p-${i}`}>{l}</li>
-                    ))}
+                    {item.program
+                      .split("\n")
+                      .filter(Boolean)
+                      .map((l, i) => (
+                        <li key={`p-${i}`}>{l}</li>
+                      ))}
                   </ul>
                 </div>
               )}

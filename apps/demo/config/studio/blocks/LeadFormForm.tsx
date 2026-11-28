@@ -121,7 +121,12 @@ export const LeadFormForm = ({
             >
               <label className="st-field__label" htmlFor={id}>
                 {field.label}
-                {field.required ? " *" : ""}
+                {field.required && (
+                  <span className="st-field__required" aria-hidden="true">
+                    {" "}
+                    *
+                  </span>
+                )}
               </label>
 
               {field.type === "textarea" ? (

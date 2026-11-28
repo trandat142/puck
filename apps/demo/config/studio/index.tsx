@@ -48,13 +48,7 @@ export const conf: UserConfig = {
     },
     convert: {
       title: "Chuyển đổi",
-      components: [
-        "VisitInfo",
-        "ScenicBanner",
-        "CtaBanner",
-        "LeadForm",
-        "Faq",
-      ],
+      components: ["VisitInfo", "ScenicBanner", "CtaBanner", "LeadForm", "Faq"],
     },
   },
   components: {

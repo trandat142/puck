@@ -43,7 +43,7 @@ export const Faq: ComponentConfig<FaqProps> = {
       {
         question: "Tôi bận, có thể học bù không?",
         answer:
-          "Gói Nền tảng được học bù 1 buổi trong cùng khóa nếu báo trước 24 giờ. Gói Chuyên sâu linh hoạt chọn lịch từng tuần.",
+          "Lớp Sơn dầu & Acrylic và Lớp chì cơ bản được học bù 1 buổi trong cùng khóa nếu báo trước 24 giờ. Lớp chì cơ bản linh hoạt chọn lịch từng tuần.",
       },
       {
         question: "Học phí đã gồm dụng cụ chưa?",
@@ -53,7 +53,7 @@ export const Faq: ComponentConfig<FaqProps> = {
       {
         question: "Có lớp cho trẻ em không?",
         answer:
-          "Hiện xưởng chỉ nhận học viên từ 16 tuổi. Lớp thiếu nhi sẽ mở vào năm sau, bạn có thể để lại email để nhận thông báo.",
+          "Có. Xưởng nhận học viên từ 8 tuổi. Lớp chì cơ bản dành cho các em từ 8 đến 12 tuổi, người lớn có thể đi cùng để hỗ trợ.",
       },
       {
         question: "Hủy khóa thì có được hoàn tiền?",

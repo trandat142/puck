@@ -58,7 +58,7 @@ export const SiteFooter: ComponentConfig<SiteFooterProps> = {
   defaultProps: {
     brand: "Mọ Studio",
     tagline:
-      "Lớp hội họa nền tảng cho người lớn tại Mọ Studio. Lớp nhỏ, dụng cụ đầy đủ, không cần kinh nghiệm.",
+      "Mọ Studio — xưởng hội họa của Lê Thu Mây tại Đà Nẵng. Lớp nhỏ, dụng cụ đầy đủ, không cần kinh nghiệm.",
     columns: [
       {
         title: "Khóa học",
@@ -73,6 +73,8 @@ export const SiteFooter: ComponentConfig<SiteFooterProps> = {
         title: "Xưởng",
         links: [
           { label: "Giảng viên", href: "#giao-vien" },
+          { label: "Ghé thăm xưởng", href: "#ghe-tham" },
+          { label: "Kỷ niệm học viên", href: "#cong-dong" },
           { label: "Cảm nhận học viên", href: "#cam-nhan" },
           { label: "Hỏi đáp", href: "#hoi-dap" },
         ],
@@ -80,23 +82,25 @@ export const SiteFooter: ComponentConfig<SiteFooterProps> = {
       {
         title: "Liên hệ",
         links: [
-          { label: "035 905 2044", href: "tel:0359052044" },
+          { label: "035 905 2044", href: "tel:+84359052044" },
           { label: "ha264059@gmail.com", href: "mailto:ha264059@gmail.com" },
           { label: "Zalo", href: "https://zalo.me" },
           { label: "Instagram", href: "https://instagram.com" },
-          { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61589888953093" },
-          { label: "Google Maps", href: "https://maps.google.com" },
+          {
+            label: "Facebook",
+            href: "https://www.facebook.com/profile.php?id=61589888953093",
+          },
+          {
+            label: "Google Maps",
+            href: "https://www.google.com/maps/search/?api=1&query=51+Xo+Viet+Nghe+Tinh+Da+Nang",
+          },
         ],
       },
     ],
     address: "51 Xô Viết Nghệ Tĩnh, Đà Nẵng, Việt Nam",
     hours: "Thứ Ba – Chủ Nhật · 9:00 – 18:00",
-    socials: [
-      { label: "Zalo", href: "https://zalo.me" },
-      { label: "Instagram", href: "https://instagram.com" },
-      { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61589888953093" },
-    ],
-    copyright: "© 2026 Mọ Studio · Điều khoản & Chính sách",
+    socials: [],
+    copyright: "",
   },
   render: ({
     brand,
@@ -148,20 +152,22 @@ export const SiteFooter: ComponentConfig<SiteFooterProps> = {
           ))}
         </div>
 
-        <div className="st-footer__bottom">
-          <span>{copyright}</span>
-          <nav className="st-footer__socials" aria-label="Mạng xã hội">
-            {socials.map((social, index) => (
-              <Link
-                key={`${social.label}-${index}`}
-                href={social.href}
-                editing={puck.isEditing}
-              >
-                {social.label}
-              </Link>
-            ))}
-          </nav>
-        </div>
+        {(copyright || socials.length > 0) && (
+          <div className="st-footer__bottom">
+            <span>{copyright}</span>
+            <nav className="st-footer__socials" aria-label="Mạng xã hội">
+              {socials.map((social, index) => (
+                <Link
+                  key={`${social.label}-${index}`}
+                  href={social.href}
+                  editing={puck.isEditing}
+                >
+                  {social.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+        )}
       </div>
     </footer>
   ),

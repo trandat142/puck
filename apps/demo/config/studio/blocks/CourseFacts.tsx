@@ -26,9 +26,9 @@ export const CourseFacts: ComponentConfig<CourseFactsProps> = {
     anchor: "khoa-hoc",
     items: [
       { label: "Hình thức", value: "Offline tại xưởng" },
-      { label: "Thời lượng", value: "8 tuần · 2 giờ/buổi" },
+      { label: "Thời lượng", value: "2 đến 8 buổi · 2 giờ/buổi" },
       { label: "Sĩ số", value: "Tối đa 8 người" },
-      { label: "Phù hợp", value: "Người lớn, 16+" },
+      { label: "Phù hợp", value: "Người lớn và trẻ từ 8 tuổi" },
     ],
   },
   render: ({ anchor, items }) => (

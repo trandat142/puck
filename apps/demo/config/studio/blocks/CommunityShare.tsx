@@ -70,13 +70,13 @@ export const CommunityShare: ComponentConfig<CommunityShareProps> = {
   },
   defaultProps: {
     anchor: "cong-dong",
-    title: "TỪNG ĐẾN VỚI XƯỞNG MÂY?",
+    title: "TỪNG ĐẾN VỚI MỌ STUDIO?",
     description:
       "Hãy chia sẻ cảm nhận và hình ảnh về buổi vẽ của bạn. Mỗi câu chuyện đều giúp xưởng hoàn thiện hơn mỗi ngày.",
-    photo1: "/oil-painting-easel.jpg",
-    photo2: "/sketch-sculptures.jpg",
-    photo3: "/still-life-wine.jpg",
-    photo4: "/city-rain-illustration.jpg",
+    photo1: "/student-art-3.png",
+    photo2: "/student-art-5.png",
+    photo3: "/student-start.png",
+    photo4: "/student-art-4.png",
     photoRatio: "3:4",
     ctaLabel: "Chia sẻ cảm nhận của bạn",
     ctaHref: "#dang-ky",

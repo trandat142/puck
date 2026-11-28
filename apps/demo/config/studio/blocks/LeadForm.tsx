@@ -126,14 +126,14 @@ export const LeadForm: ComponentConfig<LeadFormProps> = {
         required: true,
         placeholder: "Chọn khóa",
         options:
-          "Nhập môn · 4 buổi\nNền tảng · 8 buổi\nChuyên sâu · 12 buổi\nHọc thử",
+          "Sơn dầu & Acrylic\nMàu nước\nWorkshop cuối tuần\nLớp chì cơ bản",
       },
       {
         label: "Bạn muốn bắt đầu khi nào?",
         name: "note",
         type: "textarea",
         required: false,
-        placeholder: "Ví dụ: tối thứ Ba hoặc cuối tuần",
+        placeholder: "Ví dụ: cuối tuần này hoặc thứ Bảy tuần sau",
         options: "",
       },
     ],
