@@ -12,18 +12,30 @@
   --st-ink: #1B1915;
   --st-ink-soft: #4A463E;
   --st-muted: #7A7468;
-  --st-canvas: #F5F2EA;
-  --st-canvas-deep: #EDE8DC;
-  --st-paper: #FBF9F4;
-  --st-sand: #E6E0D2;
-  --st-accent: #C7A46A;
-  --st-accent-hover: #B38E55;
-  --st-badge-bg: #EFE8D8;
-  --st-sage: #C7A46A;
-  --st-sage-deep: #B38E55;
+  --st-canvas: var(--color-old-rose-50);
+  --st-canvas-deep: var(--color-old-rose-100);
+  --st-paper: #fffdfd;
+  --st-sand: var(--color-old-rose-200);
+  /* Primary: old rose scale. accent = 600 (white text 4.9:1), hover = 700, badge = 100. */
+  --color-old-rose-50: #faf6f6;
+  --color-old-rose-100: #f6eded;
+  --color-old-rose-200: #eeddde;
+  --color-old-rose-300: #dfc2c4;
+  --color-old-rose-400: #cd9fa3;
+  --color-old-rose-500: #bc8389;
+  --color-old-rose-600: #a05e68;
+  --color-old-rose-700: #854b55;
+  --color-old-rose-800: #70414b;
+  --color-old-rose-900: #613a43;
+  --color-old-rose-950: #341d22;
+  --st-accent: var(--color-old-rose-600);
+  --st-accent-hover: var(--color-old-rose-700);
+  --st-badge-bg: var(--color-old-rose-100);
+  --st-sage: var(--color-old-rose-600);
+  --st-sage-deep: var(--color-old-rose-700);
   --st-blue: #2F4B8F;
-  --st-line: #DDD6C7;
-  --st-line-strong: #C9C1B0;
+  --st-line: var(--color-old-rose-200);
+  --st-line-strong: var(--color-old-rose-300);
 
   --st-font-display: var(--st-font-display-family), var(--st-font-family), "Helvetica Neue", Arial, sans-serif;
   --st-font-body: var(--st-font-family), -apple-system, BlinkMacSystemFont,
@@ -168,7 +180,7 @@
 }
 
 .st-swatches i:nth-child(1) {
-  background: var(--st-ink);
+  background: var(--color-old-rose-950);
 }
 
 .st-swatches i:nth-child(2) {
@@ -198,6 +210,12 @@
 .st-h2 {
   font-size: clamp(32px, 4.4vw, 54px);
   line-height: 1.02;
+  color: var(--st-accent);
+}
+
+/* The CTA banner sits on a dark fill, so its heading keeps the light text. */
+.st-cta .st-h2 {
+  color: inherit;
 }
 
 .st-h3 {
@@ -256,12 +274,12 @@
 }
 
 .st-btn--primary {
-  background: var(--st-ink);
-  color: var(--st-canvas);
+  background: var(--st-accent);
+  color: #ffffff;
 }
 
 .st-btn--primary:hover {
-  background: var(--st-accent);
+  background: var(--st-accent-hover);
 }
 
 .st-btn--accent {
@@ -316,7 +334,7 @@
 /* ------------------------------------------------------------- announcement */
 
 .st-announce {
-  background: var(--st-ink);
+  background: var(--color-old-rose-950);
   color: var(--st-canvas);
   font-size: 11px;
   letter-spacing: 0.14em;
@@ -417,12 +435,17 @@
 .st-header .st-header__cta {
   grid-column: 3;
   justify-self: end;
-  background: var(--st-ink);
-  color: var(--st-canvas);
-  border-color: var(--st-ink);
+  background: var(--st-accent);
+  color: #ffffff;
+  border-color: var(--st-accent);
   border-radius: 0;
   min-height: 36px;
   padding: 6px 20px;
+}
+
+.st-header .st-header__cta:hover {
+  background: var(--st-accent-hover);
+  border-color: var(--st-accent-hover);
 }
 
 /* Hamburger: only on small screens (see the 720px block). */
@@ -652,6 +675,7 @@
 }
 
 .st-module__title {
+  color: var(--st-accent);
   margin: 0 0 6px;
   font-family: var(--st-font-display);
   font-size: clamp(20px, 2vw, 26px);
@@ -706,9 +730,9 @@
 }
 
 .st-tier--featured {
-  background: var(--st-ink);
+  background: var(--color-old-rose-950);
   color: var(--st-canvas);
-  border-color: var(--st-ink);
+  border-color: var(--color-old-rose-950);
 }
 
 .st-tier__flag {
@@ -1045,6 +1069,7 @@
 }
 
 .st-faq__q {
+  color: var(--st-accent);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1088,7 +1113,7 @@
 .st-cta {
   position: relative;
   overflow: hidden;
-  background: var(--st-ink);
+  background: var(--color-old-rose-950);
   color: var(--st-canvas);
 }
 
@@ -1345,7 +1370,7 @@
   justify-content: center;
   padding: 8px 18px;
   border-radius: 0;
-  border: 1px solid var(--st-ink);
+  border: 1px solid var(--st-accent);
   background: transparent;
   color: var(--st-ink);
   font-family: var(--st-font-body);
@@ -1362,23 +1387,23 @@
 
 .st-pill:hover {
   background: var(--st-badge-bg);
-  border-color: var(--st-ink);
+  border-color: var(--st-accent-hover);
   color: var(--st-ink);
 }
 
 .st-pill--active,
 .st-pill.is-active,
 .st-pill[aria-pressed="true"] {
-  background: var(--st-ink);
-  border-color: var(--st-ink);
-  color: var(--st-canvas);
+  background: var(--st-accent);
+  border-color: var(--st-accent);
+  color: #ffffff;
 }
 
 .st-pill--active:hover,
 .st-pill.is-active:hover {
-  background: var(--st-ink);
-  border-color: var(--st-ink);
-  color: var(--st-canvas);
+  background: var(--st-accent-hover);
+  border-color: var(--st-accent-hover);
+  color: #ffffff;
 }
 
 /* ------------------------------------------------------------------- badges */
@@ -1444,7 +1469,7 @@
   font-weight: 400;
   line-height: 1.08;
   letter-spacing: -0.02em;
-  color: var(--st-ink);
+  color: var(--st-accent);
 }
 
 .st-intro__aside {
@@ -1504,7 +1529,7 @@
   font-size: clamp(30px, 3.6vw, 50px);
   font-weight: 500;
   line-height: 1.15;
-  color: var(--st-ink);
+  color: var(--st-accent);
   max-width: 16ch;
 }
 
@@ -1759,7 +1784,7 @@
   font-weight: 300;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--st-ink);
+  color: var(--st-accent);
 }
 
 .st-visit-card__list {
@@ -1848,7 +1873,7 @@
   font-weight: 300;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--st-ink);
+  color: var(--st-accent);
 }
 
 .st-community__desc {
@@ -2051,7 +2076,7 @@
   .st-header__toggle span {
     display: block;
     height: 2px;
-    background: var(--st-ink);
+    background: var(--color-old-rose-950);
     transition: transform 200ms ease, opacity 200ms ease;
   }
 
@@ -2293,8 +2318,8 @@
   align-items: center;
   gap: 8px;
   padding: 12px 22px;
-  background: var(--st-ink);
-  color: var(--st-canvas);
+  background: var(--st-accent);
+  color: #ffffff;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -2401,7 +2426,7 @@
   font-size: clamp(32px, 3.4vw, 48px);
   font-weight: 400;
   line-height: 1.1;
-  color: var(--st-ink);
+  color: var(--st-accent);
 }
 
 .st-teacher__bio {
@@ -2438,7 +2463,7 @@
 }
 
 .st-teacher__dot.is-active {
-  background: var(--st-ink);
+  background: var(--st-accent);
 }
 
 .st-teacher__accent {
@@ -2485,7 +2510,7 @@
   font-size: clamp(24px, 2.6vw, 34px);
   font-weight: 400;
   line-height: 1.15;
-  color: var(--st-ink);
+  color: var(--st-accent);
 }
 
 .st-catalog__course-foot {
@@ -2748,7 +2773,7 @@
 }
 
 .st-teacher-carousel__dot.is-active {
-  background: var(--st-ink);
+  background: var(--st-accent);
 }
 
 @media (max-width: 980px) {
@@ -2794,7 +2819,7 @@
   line-height: 1.08;
   letter-spacing: -0.02em;
   text-transform: none;
-  color: var(--st-ink);
+  color: var(--st-accent);
 }
 
 .st-teacher-section .st-teacher-section__lede {
@@ -2867,7 +2892,7 @@
   line-height: 1.08;
   letter-spacing: -0.02em;
   text-transform: none;
-  color: var(--st-ink);
+  color: var(--st-accent);
 }
 
 .st-teacher-section .st-teacher-section__head .st-teacher-section__lede {
@@ -3050,6 +3075,7 @@
 }
 
 .st-modal__title {
+  color: var(--st-accent);
   margin: 0 40px 8px 0;
   font-family: var(--st-font-display);
   font-size: clamp(26px, 4vw, 34px);
